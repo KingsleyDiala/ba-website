@@ -10,7 +10,7 @@ import {
   CardFooter,
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { MapPin, Phone, Mail, ArrowRight } from "lucide-react";
+import { PiMapPin, PiPhone, PiEnvelope, PiArrowRight } from "react-icons/pi";
 
 const branches = [
   {
@@ -67,6 +67,9 @@ export default async function LocationsPage({
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Header */}
           <AnimatedSection className="text-center">
+            <div className="mx-auto mb-4 flex size-12 items-center justify-center rounded-xl bg-primary/10">
+              <PiMapPin className="size-6 text-primary" />
+            </div>
             <h1 className="text-3xl font-bold text-foreground sm:text-4xl lg:text-5xl">
               {t("title")}
             </h1>
@@ -79,19 +82,19 @@ export default async function LocationsPage({
           <div className="mt-12 grid gap-6 md:grid-cols-2">
             {branches.map((branch, index) => (
               <AnimatedSection key={branch.slug} delay={0.1 * index}>
-                <Card className="h-full">
+                <Card className="h-full rounded-xl border border-border transition-shadow duration-300 hover:shadow-lg">
                   <CardHeader>
                     <CardTitle className="text-xl">{branch.name}</CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-3">
                     <div className="flex items-start gap-2">
-                      <MapPin className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+                      <PiMapPin className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
                       <span className="text-sm text-muted-foreground">
                         {branch.address}, {branch.postcode} {branch.city}
                       </span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Phone className="size-4 shrink-0 text-muted-foreground" />
+                      <PiPhone className="size-4 shrink-0 text-muted-foreground" />
                       <a
                         href={`tel:${branch.phone.replace(/\s/g, "")}`}
                         className="text-sm text-muted-foreground hover:text-primary"
@@ -100,7 +103,7 @@ export default async function LocationsPage({
                       </a>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Mail className="size-4 shrink-0 text-muted-foreground" />
+                      <PiEnvelope className="size-4 shrink-0 text-muted-foreground" />
                       <a
                         href={`mailto:${branch.email}`}
                         className="text-sm text-muted-foreground hover:text-primary"
@@ -114,9 +117,9 @@ export default async function LocationsPage({
                       href={`/standorte/${branch.slug}`}
                       className="w-full"
                     >
-                      <Button variant="outline" className="w-full">
+                      <Button variant="outline" className="w-full rounded-full">
                         {t("details")}
-                        <ArrowRight className="ml-2 size-4" />
+                        <PiArrowRight className="ml-2 size-4" />
                       </Button>
                     </Link>
                   </CardFooter>
@@ -129,7 +132,7 @@ export default async function LocationsPage({
           <AnimatedSection className="mt-12" delay={0.3}>
             <div className="flex h-64 items-center justify-center rounded-2xl border-2 border-dashed border-muted-foreground/20 bg-muted/50">
               <div className="text-center">
-                <MapPin className="mx-auto size-8 text-muted-foreground/40" />
+                <PiMapPin className="mx-auto size-8 text-muted-foreground/40" />
                 <p className="mt-2 text-sm text-muted-foreground">
                   {t("mapPlaceholder")}
                 </p>
@@ -140,7 +143,7 @@ export default async function LocationsPage({
       </section>
 
       {/* CTA Section */}
-      <section className="py-16">
+      <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <AnimatedSection>
             <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand-500 via-brand-600 to-brand-700 px-6 py-16 text-center sm:px-12 sm:py-20">
@@ -157,10 +160,10 @@ export default async function LocationsPage({
                   <Link href="/anmeldung">
                     <Button
                       size="lg"
-                      className="h-12 bg-white px-8 text-base font-semibold text-brand-700 hover:bg-white/90"
+                      className="h-12 rounded-full bg-foreground px-8 text-base font-semibold text-background hover:bg-secondary hover:text-secondary-foreground"
                     >
                       {t("readyTitle")}
-                      <ArrowRight className="ml-2 size-4" />
+                      <PiArrowRight className="ml-2 size-4" />
                     </Button>
                   </Link>
                 </div>

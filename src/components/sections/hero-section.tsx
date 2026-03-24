@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { motion } from "motion/react";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { PiArrowRight, PiCaretDown } from "react-icons/pi";
 
 export function HeroSection() {
   const t = useTranslations("home.hero");
@@ -25,7 +25,7 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, ease: "easeOut" }}
-              className="text-3xl font-bold tracking-tight text-white sm:text-4xl md:text-5xl lg:text-6xl"
+              className="text-4xl font-black text-white sm:text-5xl lg:text-6xl"
             >
               {t("title")}
             </motion.h1>
@@ -34,7 +34,7 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, ease: "easeOut", delay: 0.15 }}
-              className="mt-6 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg lg:max-w-none"
+              className="mt-6 max-w-xl text-lg font-medium leading-relaxed text-white/90 sm:text-lg lg:max-w-none"
             >
               {t("subtitle")}
             </motion.p>
@@ -48,20 +48,20 @@ export function HeroSection() {
               <Link href="/anmeldung">
                 <Button
                   size="lg"
-                  className="h-12 w-full bg-white px-6 text-base font-semibold text-brand-700 hover:bg-white/90 sm:w-auto"
+                  className="h-12 w-full rounded-full bg-foreground px-6 text-base font-semibold text-background hover:bg-secondary hover:text-secondary-foreground sm:w-auto"
                 >
                   {t("cta")}
-                  <ArrowRight className="ml-2 size-4" data-icon="inline-end" />
+                  <PiArrowRight className="ml-2 size-4" data-icon="inline-end" />
                 </Button>
               </Link>
               <Link href="/fuehrerscheine">
                 <Button
                   size="lg"
                   variant="outline"
-                  className="h-12 w-full border-white/30 bg-transparent px-6 text-base font-semibold text-white hover:bg-white/10 hover:text-white sm:w-auto"
+                  className="h-12 w-full rounded-full border border-white/20 bg-white/10 px-6 text-base font-semibold text-white backdrop-blur-sm hover:bg-white/20 hover:text-white sm:w-auto"
                 >
                   {t("learnMore")}
-                  <ChevronDown className="ml-2 size-4" data-icon="inline-end" />
+                  <PiCaretDown className="ml-2 size-4" data-icon="inline-end" />
                 </Button>
               </Link>
             </motion.div>

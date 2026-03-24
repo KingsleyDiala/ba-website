@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { AnimatedSection } from "@/components/shared/animated-section";
 import { ContactForm } from "@/components/forms/contact-form";
 import { FaqSubset } from "@/components/sections/faq-content";
-import { Phone, Mail, MapPin, Clock } from "lucide-react";
+import { PiPhone, PiEnvelope, PiMapPin, PiClock } from "react-icons/pi";
 
 export default async function ContactPage({
   params,
@@ -32,7 +32,9 @@ export default async function ContactPage({
         <div className="mt-12 grid gap-12 lg:grid-cols-2">
           {/* Left: Contact Form */}
           <AnimatedSection delay={0.1}>
-            <ContactForm />
+            <div className="rounded-xl border border-border p-6 transition-shadow duration-300 hover:shadow-lg sm:p-8">
+              <ContactForm />
+            </div>
           </AnimatedSection>
 
           {/* Right: Contact Info */}
@@ -43,8 +45,10 @@ export default async function ContactPage({
                   {t("info.title")}
                 </h2>
                 <div className="mt-4 space-y-4">
-                  <div className="flex items-start gap-3">
-                    <Phone className="mt-0.5 size-5 shrink-0 text-primary" />
+                  <div className="flex items-start gap-3 rounded-xl border border-border p-4 transition-shadow duration-300 hover:shadow-lg">
+                    <div className="flex size-10 items-center justify-center rounded-xl bg-primary/10">
+                      <PiPhone className="size-5 text-primary" />
+                    </div>
                     <div>
                       <p className="text-sm font-medium text-foreground">
                         Telefon
@@ -57,8 +61,10 @@ export default async function ContactPage({
                       </a>
                     </div>
                   </div>
-                  <div className="flex items-start gap-3">
-                    <Mail className="mt-0.5 size-5 shrink-0 text-primary" />
+                  <div className="flex items-start gap-3 rounded-xl border border-border p-4 transition-shadow duration-300 hover:shadow-lg">
+                    <div className="flex size-10 items-center justify-center rounded-xl bg-primary/10">
+                      <PiEnvelope className="size-5 text-primary" />
+                    </div>
                     <div>
                       <p className="text-sm font-medium text-foreground">
                         E-Mail
@@ -71,8 +77,10 @@ export default async function ContactPage({
                       </a>
                     </div>
                   </div>
-                  <div className="flex items-start gap-3">
-                    <MapPin className="mt-0.5 size-5 shrink-0 text-primary" />
+                  <div className="flex items-start gap-3 rounded-xl border border-border p-4 transition-shadow duration-300 hover:shadow-lg">
+                    <div className="flex size-10 items-center justify-center rounded-xl bg-primary/10">
+                      <PiMapPin className="size-5 text-primary" />
+                    </div>
                     <div>
                       <p className="text-sm font-medium text-foreground">
                         Adresse
@@ -82,8 +90,10 @@ export default async function ContactPage({
                       </p>
                     </div>
                   </div>
-                  <div className="flex items-start gap-3">
-                    <Clock className="mt-0.5 size-5 shrink-0 text-primary" />
+                  <div className="flex items-start gap-3 rounded-xl border border-border p-4 transition-shadow duration-300 hover:shadow-lg">
+                    <div className="flex size-10 items-center justify-center rounded-xl bg-primary/10">
+                      <PiClock className="size-5 text-primary" />
+                    </div>
                     <div>
                       <p className="text-sm font-medium text-foreground">
                         {t("info.hours")}

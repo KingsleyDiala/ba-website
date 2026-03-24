@@ -2,8 +2,8 @@
 
 import { useLocale } from "next-intl";
 import { useRouter, usePathname } from "@/i18n/navigation";
-import { Globe } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { PiGlobe } from "react-icons/pi";
+import { cn } from "@/lib/utils";
 import {
   DropdownMenu,
   DropdownMenuTrigger,
@@ -42,12 +42,13 @@ export function LanguageSwitcher({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        render={
-          <Button variant="ghost" size={variant === "icon" ? "icon" : "default"} className={className} />
-        }
+        className={cn(
+          "inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors hover:bg-muted outline-none",
+          className
+        )}
       >
         {variant === "icon" ? (
-          <Globe className="size-4" />
+          <PiGlobe className="size-4" />
         ) : (
           <>
             <span>{currentLanguage.flag}</span>
@@ -60,7 +61,10 @@ export function LanguageSwitcher({
           <DropdownMenuItem
             key={lang.code}
             onSelect={() => handleLocaleChange(lang.code)}
-            className={locale === lang.code ? "bg-accent" : ""}
+            className={cn(
+              "cursor-pointer",
+              locale === lang.code && "bg-accent"
+            )}
           >
             <span className="mr-2">{lang.flag}</span>
             <span>{lang.name}</span>

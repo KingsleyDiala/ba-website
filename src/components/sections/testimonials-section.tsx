@@ -5,9 +5,8 @@ import { useTranslations } from "next-intl";
 import { motion } from "motion/react";
 import { AnimatedSection } from "@/components/shared/animated-section";
 import { Card, CardContent } from "@/components/ui/card";
-import { Star, ChevronLeft, ChevronRight } from "lucide-react";
+import { PiStar, PiStarFill, PiCaretLeft, PiCaretRight } from "react-icons/pi";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 
 const testimonials = [
   {
@@ -75,7 +74,7 @@ export function TestimonialsSection() {
             onClick={() => scroll("left")}
             aria-label="Previous testimonials"
           >
-            <ChevronLeft className="size-4" />
+            <PiCaretLeft className="size-4" />
           </Button>
           <Button
             variant="outline"
@@ -83,7 +82,7 @@ export function TestimonialsSection() {
             onClick={() => scroll("right")}
             aria-label="Next testimonials"
           >
-            <ChevronRight className="size-4" />
+            <PiCaretRight className="size-4" />
           </Button>
         </div>
 
@@ -101,21 +100,23 @@ export function TestimonialsSection() {
               viewport={{ once: true, margin: "-50px" }}
               transition={{ delay: 0.1 * index, duration: 0.5 }}
             >
-              <Card className="h-full">
+              <Card className="h-full rounded-xl border border-border transition-shadow duration-300 hover:shadow-lg">
                 <CardContent className="flex h-full flex-col">
                   {/* Stars */}
                   <div className="mb-3 flex gap-0.5">
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <Star
-                        key={i}
-                        className={cn(
-                          "size-4",
-                          i < testimonial.rating
-                            ? "fill-yellow-400 text-yellow-400"
-                            : "text-muted-foreground/30"
-                        )}
-                      />
-                    ))}
+                    {Array.from({ length: 5 }).map((_, i) =>
+                      i < testimonial.rating ? (
+                        <PiStarFill
+                          key={i}
+                          className="size-4 text-yellow-400"
+                        />
+                      ) : (
+                        <PiStar
+                          key={i}
+                          className="size-4 text-muted-foreground/30"
+                        />
+                      )
+                    )}
                   </div>
 
                   {/* Quote */}

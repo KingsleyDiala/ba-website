@@ -15,7 +15,7 @@ import {
 } from "@/components/ui/sheet";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
-import { Settings } from "lucide-react";
+import { PiGear } from "react-icons/pi";
 
 type CookiePreferences = {
   essential: boolean;
@@ -44,20 +44,19 @@ export function CookieConsent() {
   const t = useTranslations("cookie");
   const [visible, setVisible] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
-  const [preferences, setPreferences] = useState<CookiePreferences>({
-    essential: true,
-    analytics: false,
-    marketing: false,
+  const [preferences, setPreferences] = useState<CookiePreferences>(() => {
+    if (typeof window === "undefined") {
+      return { essential: true, analytics: false, marketing: false };
+    }
+    return getStoredPreferences() ?? { essential: true, analytics: false, marketing: false };
   });
 
   useEffect(() => {
     const stored = getStoredPreferences();
     if (!stored) {
-      // Show banner after short delay for smoother experience
       const timer = setTimeout(() => setVisible(true), 1000);
       return () => clearTimeout(timer);
     }
-    setPreferences(stored);
   }, []);
 
   const handleAcceptAll = () => {
@@ -115,7 +114,7 @@ export function CookieConsent() {
                   <SheetTrigger
                     render={
                       <Button variant="outline" size="sm">
-                        <Settings className="mr-1.5 size-3.5" />
+                        <PiGear className="mr-1.5 size-3.5" />
                         {t("settings")}
                       </Button>
                     }

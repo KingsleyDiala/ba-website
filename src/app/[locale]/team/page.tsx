@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { AnimatedSection } from "@/components/shared/animated-section";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardHeader, CardContent } from "@/components/ui/card";
-import { MapPin } from "lucide-react";
+import { PiMapPin } from "react-icons/pi";
 
 const instructors = [
   {
@@ -77,7 +77,7 @@ export default async function TeamPage({
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {instructors.map((instructor, index) => (
             <AnimatedSection key={instructor.name} delay={0.1 * index}>
-              <Card className="h-full">
+              <Card className="h-full rounded-xl border border-border transition-shadow duration-300 hover:shadow-lg">
                 <CardHeader className="flex flex-col items-center text-center">
                   {/* Avatar placeholder */}
                   <div className="flex size-20 items-center justify-center rounded-full bg-muted">
@@ -92,7 +92,7 @@ export default async function TeamPage({
                     {instructor.name}
                   </h3>
                   <div className="flex items-center gap-1 text-sm text-muted-foreground">
-                    <MapPin className="size-3.5" />
+                    <PiMapPin className="size-3.5" />
                     {instructor.branch}
                   </div>
                 </CardHeader>

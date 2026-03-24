@@ -8,28 +8,24 @@ import {
   CardTitle,
   CardDescription,
 } from "@/components/ui/card";
-import { GraduationCap, Car, Clock, Trophy } from "lucide-react";
+import { PiGraduationCap, PiCar, PiClock, PiTrophy } from "react-icons/pi";
 
 const features = [
   {
     key: "experience" as const,
-    icon: GraduationCap,
-    color: "bg-brand-100 text-brand-600",
+    icon: PiGraduationCap,
   },
   {
     key: "vehicles" as const,
-    icon: Car,
-    color: "bg-accent-brand-100 text-accent-brand-600",
+    icon: PiCar,
   },
   {
     key: "flexibility" as const,
-    icon: Clock,
-    color: "bg-brand-100 text-brand-600",
+    icon: PiClock,
   },
   {
     key: "success" as const,
-    icon: Trophy,
-    color: "bg-accent-brand-100 text-accent-brand-600",
+    icon: PiTrophy,
   },
 ];
 
@@ -53,14 +49,12 @@ export function WhyUsSection() {
             const Icon = feature.icon;
             return (
               <AnimatedSection key={feature.key} delay={0.1 * index}>
-                <Card className="group/feature h-full transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+                <Card className="group/feature h-full rounded-xl border border-border transition-shadow duration-300 hover:shadow-lg">
                   <CardHeader>
-                    <div
-                      className={`mb-3 flex size-12 items-center justify-center rounded-xl ${feature.color}`}
-                    >
+                    <div className="mb-3 flex size-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
                       <Icon className="size-6" />
                     </div>
-                    <CardTitle className="text-lg">
+                    <CardTitle className="text-lg font-bold">
                       {t(`${feature.key}.title`)}
                     </CardTitle>
                     <CardDescription className="text-sm leading-relaxed">

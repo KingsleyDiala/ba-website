@@ -15,7 +15,7 @@ import {
   SheetFooter,
 } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
-import { Menu } from "lucide-react";
+import { PiList } from "react-icons/pi";
 import { LanguageSwitcher } from "./language-switcher";
 
 const navLinks = [
@@ -47,7 +47,7 @@ export function MobileMenu({ open, onOpenChange }: MobileMenuProps) {
           <Button variant="ghost" size="icon" className="md:hidden" aria-label="Menu" />
         }
       >
-        <Menu className="size-5" />
+        <PiList className="size-5" />
       </SheetTrigger>
       <SheetContent side="right" className="flex flex-col">
         <SheetHeader>

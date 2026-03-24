@@ -6,7 +6,7 @@ import { AnimatedSection } from "@/components/shared/animated-section";
 import { Card, CardHeader, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { MapPin, Phone, Mail, ArrowLeft, ArrowRight } from "lucide-react";
+import { PiMapPin, PiPhone, PiEnvelope, PiArrowLeft, PiArrowRight } from "react-icons/pi";
 
 type BranchData = {
   slug: string;
@@ -129,7 +129,7 @@ export default async function LocationDetailPage({
             href="/standorte"
             className="inline-flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-primary"
           >
-            <ArrowLeft className="size-4" />
+            <PiArrowLeft className="size-4" />
             {t("backToLocations")}
           </Link>
         </AnimatedSection>
@@ -144,8 +144,10 @@ export default async function LocationDetailPage({
         {/* Contact Info */}
         <AnimatedSection className="mt-8" delay={0.15}>
           <div className="grid gap-4 sm:grid-cols-3">
-            <div className="flex items-start gap-3">
-              <MapPin className="mt-0.5 size-5 shrink-0 text-primary" />
+            <div className="flex items-start gap-3 rounded-xl border border-border p-4 transition-shadow duration-300 hover:shadow-lg">
+              <div className="flex size-10 items-center justify-center rounded-xl bg-primary/10">
+                <PiMapPin className="size-5 text-primary" />
+              </div>
               <div>
                 <p className="text-sm font-medium text-foreground">
                   {t("address")}
@@ -157,8 +159,10 @@ export default async function LocationDetailPage({
                 </p>
               </div>
             </div>
-            <div className="flex items-start gap-3">
-              <Phone className="mt-0.5 size-5 shrink-0 text-primary" />
+            <div className="flex items-start gap-3 rounded-xl border border-border p-4 transition-shadow duration-300 hover:shadow-lg">
+              <div className="flex size-10 items-center justify-center rounded-xl bg-primary/10">
+                <PiPhone className="size-5 text-primary" />
+              </div>
               <div>
                 <p className="text-sm font-medium text-foreground">
                   {t("phone")}
@@ -171,8 +175,10 @@ export default async function LocationDetailPage({
                 </a>
               </div>
             </div>
-            <div className="flex items-start gap-3">
-              <Mail className="mt-0.5 size-5 shrink-0 text-primary" />
+            <div className="flex items-start gap-3 rounded-xl border border-border p-4 transition-shadow duration-300 hover:shadow-lg">
+              <div className="flex size-10 items-center justify-center rounded-xl bg-primary/10">
+                <PiEnvelope className="size-5 text-primary" />
+              </div>
               <div>
                 <p className="text-sm font-medium text-foreground">
                   {t("email")}
@@ -192,7 +198,7 @@ export default async function LocationDetailPage({
         <AnimatedSection className="mt-10" delay={0.2}>
           <div className="flex h-64 items-center justify-center rounded-2xl border-2 border-dashed border-muted-foreground/20 bg-muted/50">
             <div className="text-center">
-              <MapPin className="mx-auto size-8 text-muted-foreground/40" />
+              <PiMapPin className="mx-auto size-8 text-muted-foreground/40" />
               <p className="mt-2 text-sm text-muted-foreground">
                 {t("mapPlaceholder")}
               </p>
@@ -210,7 +216,7 @@ export default async function LocationDetailPage({
         <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {branch.instructors.map((instructor, index) => (
             <AnimatedSection key={instructor.name} delay={0.3 + 0.1 * index}>
-              <Card className="h-full">
+              <Card className="h-full rounded-xl border border-border transition-shadow duration-300 hover:shadow-lg">
                 <CardHeader className="flex flex-col items-center text-center">
                   <div className="flex size-16 items-center justify-center rounded-full bg-muted">
                     <span className="text-lg font-semibold text-muted-foreground">
@@ -271,10 +277,10 @@ export default async function LocationDetailPage({
                 <Link href="/anmeldung">
                   <Button
                     size="lg"
-                    className="h-12 bg-white px-8 text-base font-semibold text-brand-700 hover:bg-white/90"
+                    className="h-12 rounded-full bg-foreground px-8 text-base font-semibold text-background hover:bg-secondary hover:text-secondary-foreground"
                   >
                     {t("readyTitle")}
-                    <ArrowRight className="ml-2 size-4" />
+                    <PiArrowRight className="ml-2 size-4" />
                   </Button>
                 </Link>
               </div>

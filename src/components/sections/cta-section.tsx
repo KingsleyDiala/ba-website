@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { AnimatedSection } from "@/components/shared/animated-section";
 import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
+import { PiArrowRight } from "react-icons/pi";
 
 export function CtaSection() {
   const t = useTranslations("home.cta");
@@ -29,10 +29,10 @@ export function CtaSection() {
                 <Link href="/anmeldung">
                   <Button
                     size="lg"
-                    className="h-12 bg-white px-8 text-base font-semibold text-brand-700 hover:bg-white/90"
+                    className="h-12 rounded-full bg-foreground px-8 text-base font-semibold text-background hover:bg-secondary hover:text-secondary-foreground"
                   >
                     {t("button")}
-                    <ArrowRight className="ml-2 size-4" data-icon="inline-end" />
+                    <PiArrowRight className="ml-2 size-4" data-icon="inline-end" />
                   </Button>
                 </Link>
               </div>

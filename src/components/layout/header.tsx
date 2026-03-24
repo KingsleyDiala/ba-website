@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { motion, useMotionValueEvent, useScroll } from "motion/react";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { LanguageSwitcher } from "./language-switcher";
@@ -39,15 +40,14 @@ export function Header() {
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2">
-          <div className="flex items-center gap-2">
-            <div className="flex size-9 items-center justify-center rounded-lg bg-primary">
-              <span className="text-sm font-bold text-primary-foreground">BA</span>
-            </div>
-            <span className="text-lg font-bold text-foreground">
-              Fahrschule
-            </span>
-          </div>
+        <Link href="/" className="flex items-center">
+          <Image
+            src="/images/logo.svg"
+            alt="BA Fahrschule"
+            width={140}
+            height={42}
+            priority
+          />
         </Link>
 
         {/* Desktop Navigation */}
@@ -59,7 +59,7 @@ export function Header() {
                 key={link.key}
                 href={link.href}
                 className={cn(
-                  "relative rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:text-primary",
+                  "relative rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:text-secondary",
                   isActive
                     ? "text-primary"
                     : "text-muted-foreground"

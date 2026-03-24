@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { toast } from "sonner";
 import { Link } from "@/i18n/navigation";
@@ -21,16 +22,14 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Card, CardContent } from "@/components/ui/card";
 import {
-  ArrowLeft,
-  ArrowRight,
-  Upload,
-  CheckCircle,
-  Home,
-} from "lucide-react";
+  PiArrowLeft,
+  PiArrowRight,
+  PiUpload,
+  PiCheckCircle,
+  PiHouse,
+} from "react-icons/pi";
 import { cn } from "@/lib/utils";
-
-const API_BASE =
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1";
+import { submitRegistration } from "@/lib/actions";
 
 const branchOptions = [
   { value: "erfurt", label: "Erfurt" },
@@ -93,7 +92,9 @@ export function RegistrationWizard() {
     handleSubmit,
     getValues,
     formState: { errors },
-  } = useForm<Step2Data>();
+  } = useForm<Step2Data>({
+    resolver: zodResolver(step2Schema),
+  });
 
   const progressValue = step === 1 ? 33 : step === 2 ? 66 : 100;
 
@@ -129,25 +130,29 @@ export function RegistrationWizard() {
     const formData = getValues();
 
     try {
-      const res = await fetch(`${API_BASE}/website/public/register`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          branch,
-          licenseClass,
-          ...formData,
-          privacyAccepted,
-        }),
+      const result = await submitRegistration({
+        first_name: formData.firstName,
+        last_name: formData.lastName,
+        email: formData.email,
+        phone: formData.phone,
+        birthday: formData.birthday || undefined,
+        address: formData.address || undefined,
+        city: formData.city || undefined,
+        postcode: formData.postcode || undefined,
+        class_id: licenseClass || undefined,
+        branch_id: branch || undefined,
+        message: formData.message || undefined,
+        privacy_accepted: privacyAccepted,
+        language: "de",
       });
 
-      if (res.ok) {
+      if (result.success) {
         setIsSuccess(true);
       } else {
-        toast.error(t("validation.emailInvalid"));
+        toast.error(result.message || t("validation.emailInvalid"));
       }
     } catch {
-      // API not available yet, show success anyway for demo
-      setIsSuccess(true);
+      toast.error(t("validation.emailInvalid"));
     } finally {
       setIsSubmitting(false);
     }
@@ -157,7 +162,7 @@ export function RegistrationWizard() {
     return (
       <div className="flex flex-col items-center py-16 text-center">
         <div className="flex size-20 items-center justify-center rounded-full bg-primary/10">
-          <CheckCircle className="size-10 text-primary" />
+          <PiCheckCircle className="size-10 text-primary" />
         </div>
         <h2 className="mt-6 text-2xl font-bold text-foreground">
           {t("success.title")}
@@ -167,7 +172,7 @@ export function RegistrationWizard() {
         </p>
         <Link href="/" className="mt-8">
           <Button variant="outline">
-            <Home className="mr-2 size-4" />
+            <PiHouse className="mr-2 size-4" />
             {t("success.backHome")}
           </Button>
         </Link>
@@ -257,7 +262,7 @@ export function RegistrationWizard() {
             <div className="flex justify-end">
               <Button onClick={handleStep1Next}>
                 {t("next")}
-                <ArrowRight className="ml-2 size-4" />
+                <PiArrowRight className="ml-2 size-4" />
               </Button>
             </div>
           </CardContent>
@@ -405,12 +410,12 @@ export function RegistrationWizard() {
 
             <div className="flex justify-between">
               <Button variant="outline" onClick={() => setStep(1)}>
-                <ArrowLeft className="mr-2 size-4" />
+                <PiArrowLeft className="mr-2 size-4" />
                 {t("back")}
               </Button>
               <Button onClick={handleStep2Next}>
                 {t("next")}
-                <ArrowRight className="ml-2 size-4" />
+                <PiArrowRight className="ml-2 size-4" />
               </Button>
             </div>
           </CardContent>
@@ -434,7 +439,7 @@ export function RegistrationWizard() {
             <div>
               <Label>{t("step3.upload")}</Label>
               <div className="mt-2 flex min-h-32 cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-muted-foreground/20 bg-muted/30 p-6 transition-colors hover:border-primary/30 hover:bg-muted/50">
-                <Upload className="size-8 text-muted-foreground/40" />
+                <PiUpload className="size-8 text-muted-foreground/40" />
                 <p className="mt-2 text-sm text-muted-foreground">
                   {t("step3.dropzone")}
                 </p>
@@ -521,7 +526,7 @@ export function RegistrationWizard() {
 
             <div className="flex justify-between">
               <Button variant="outline" onClick={() => setStep(2)}>
-                <ArrowLeft className="mr-2 size-4" />
+                <PiArrowLeft className="mr-2 size-4" />
                 {t("back")}
               </Button>
               <Button onClick={handleSubmitRegistration} disabled={isSubmitting}>

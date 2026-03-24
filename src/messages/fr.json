@@ -71,18 +71,37 @@
       "subtitle": "Finde die passende Führerscheinklasse für deine Bedürfnisse."
     },
     "categories": {
+      "all": "Alle",
       "car": "PKW",
       "motorcycle": "Motorrad",
       "truck": "LKW",
       "bus": "Bus"
     },
+    "categoryDescriptions": {
+      "car": "Vom klassischen PKW-Führerschein bis zum Anhängerführerschein",
+      "motorcycle": "Zweirad-Führerscheine für jede Leistungsklasse",
+      "truck": "Berufskraftfahrer-Ausbildung für den Güterverkehr",
+      "bus": "Personenbeförderung mit Bus und Kleinbus"
+    },
     "basePrice": "Grundgebühr",
+    "baseFee": "GRUNDGEBÜHR",
+    "perLesson": "Fahrstunde ab",
     "learnMore": "Mehr erfahren",
     "register": "Jetzt Anmelden",
     "includes": "Inklusive",
     "minAge": "Mindestalter",
     "years": "Jahre",
-    "description": "Beschreibung"
+    "description": "Beschreibung",
+    "theoryHours": "{count} Theoriestunden",
+    "highwayDrives": "{count} Autobahnfahrten",
+    "ruralDrives": "{count} Überlandfahrten",
+    "nightDrives": "{count} Nachtfahrten",
+    "mostPopular": "Beliebteste",
+    "transmission": {
+      "manual": "Schaltung",
+      "automatic": "Automatik",
+      "both": "Beides"
+    }
   },
   "team": {
     "title": "Unser Team",

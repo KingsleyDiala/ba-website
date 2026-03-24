@@ -16,10 +16,8 @@ import {
   SelectItem,
 } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
-import { Send } from "lucide-react";
-
-const API_BASE =
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1";
+import { PiPaperPlaneTilt } from "react-icons/pi";
+import { submitContactForm } from "@/lib/actions";
 
 const subjects = [
   "general",
@@ -65,23 +63,19 @@ export function ContactForm() {
 
     setIsSubmitting(true);
     try {
-      const res = await fetch(`${API_BASE}/website/public/contact`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...data,
-          subject: selectedSubject,
-          branch: selectedBranch,
-        }),
+      const result2 = await submitContactForm({
+        ...data,
+        subject: selectedSubject || undefined,
+        branch_id: selectedBranch || undefined,
       });
 
-      if (res.ok) {
-        toast.success(t("success"));
+      if (result2.success) {
+        toast.success(result2.message || t("success"));
         reset();
         setSelectedSubject("");
         setSelectedBranch("");
       } else {
-        toast.error(t("error"));
+        toast.error(result2.message || t("error"));
       }
     } catch {
       toast.error(t("error"));
@@ -192,7 +186,7 @@ export function ContactForm() {
           t("sending")
         ) : (
           <>
-            <Send className="mr-2 size-4" />
+            <PiPaperPlaneTilt className="mr-2 size-4" />
             {t("submit")}
           </>
         )}

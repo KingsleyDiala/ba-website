@@ -1,8 +1,9 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import Image from "next/image";
 import { Link } from "@/i18n/navigation";
-import { Phone, Mail, MapPin } from "lucide-react";
+import { PiPhone, PiEnvelope, PiMapPin } from "react-icons/pi";
 
 const quickLinks = [
   { href: "/fuehrerscheine", key: "courses" as const },
@@ -49,15 +50,13 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {/* Column 1: Logo + Description */}
           <div className="sm:col-span-2 lg:col-span-1">
-            <Link href="/" className="flex items-center gap-2">
-              <div className="flex size-9 items-center justify-center rounded-lg bg-primary">
-                <span className="text-sm font-bold text-primary-foreground">
-                  BA
-                </span>
-              </div>
-              <span className="text-lg font-bold text-foreground">
-                Fahrschule
-              </span>
+            <Link href="/" className="flex items-center">
+              <Image
+                src="/images/logo.svg"
+                alt="BA Fahrschule"
+                width={120}
+                height={36}
+              />
             </Link>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
               {t("description")}
@@ -74,7 +73,7 @@ export function Footer() {
                 <li key={link.key}>
                   <Link
                     href={link.href}
-                    className="text-sm text-muted-foreground transition-colors hover:text-primary"
+                    className="text-sm text-muted-foreground transition-colors hover:text-secondary"
                   >
                     {t(link.key)}
                   </Link>
@@ -90,25 +89,25 @@ export function Footer() {
             </h3>
             <ul className="mt-4 space-y-3">
               <li className="flex items-start gap-2">
-                <Phone className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+                <PiPhone className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
                 <a
                   href="tel:+491234567890"
-                  className="text-sm text-muted-foreground transition-colors hover:text-primary"
+                  className="text-sm text-muted-foreground transition-colors hover:text-secondary"
                 >
                   +49 123 456 7890
                 </a>
               </li>
               <li className="flex items-start gap-2">
-                <Mail className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+                <PiEnvelope className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
                 <a
                   href="mailto:info@ba-fahrschule.de"
-                  className="text-sm text-muted-foreground transition-colors hover:text-primary"
+                  className="text-sm text-muted-foreground transition-colors hover:text-secondary"
                 >
                   info@ba-fahrschule.de
                 </a>
               </li>
               <li className="flex items-start gap-2">
-                <MapPin className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+                <PiMapPin className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
                 <span className="text-sm text-muted-foreground">
                   Musterstraße 1, 12345 Berlin
                 </span>
@@ -128,7 +127,7 @@ export function Footer() {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex size-10 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-accent hover:text-primary"
+                  className="flex size-10 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-accent hover:text-secondary"
                   aria-label={social.name}
                 >
                   {social.icon}
@@ -146,13 +145,13 @@ export function Footer() {
           <div className="flex gap-4">
             <Link
               href="/impressum"
-              className="text-xs text-muted-foreground transition-colors hover:text-primary"
+              className="text-xs text-muted-foreground transition-colors hover:text-secondary"
             >
               {t("impressum")}
             </Link>
             <Link
               href="/datenschutz"
-              className="text-xs text-muted-foreground transition-colors hover:text-primary"
+              className="text-xs text-muted-foreground transition-colors hover:text-secondary"
             >
               {t("datenschutz")}
             </Link>

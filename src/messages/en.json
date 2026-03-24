@@ -70,18 +70,37 @@
       "subtitle": "Find the right license class for your needs."
     },
     "categories": {
+      "all": "All",
       "car": "Car",
       "motorcycle": "Motorcycle",
       "truck": "Truck",
       "bus": "Bus"
     },
+    "categoryDescriptions": {
+      "car": "From the classic car license to trailer endorsements",
+      "motorcycle": "Two-wheel licenses for every performance class",
+      "truck": "Professional driver training for freight transport",
+      "bus": "Passenger transport with buses and minibuses"
+    },
     "basePrice": "Base Fee",
+    "baseFee": "BASE FEE",
+    "perLesson": "Lesson from",
     "learnMore": "Learn More",
     "register": "Register Now",
     "includes": "Includes",
     "minAge": "Minimum Age",
     "years": "years",
-    "description": "Description"
+    "description": "Description",
+    "theoryHours": "{count} Theory Hours",
+    "highwayDrives": "{count} Highway Drives",
+    "ruralDrives": "{count} Rural Drives",
+    "nightDrives": "{count} Night Drives",
+    "mostPopular": "Most Popular",
+    "transmission": {
+      "manual": "Manual",
+      "automatic": "Automatic",
+      "both": "Both"
+    }
   },
   "team": {
     "title": "Our Team",
