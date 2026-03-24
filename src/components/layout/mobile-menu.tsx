@@ -1,0 +1,109 @@
+"use client";
+
+import { useEffect } from "react";
+import { useTranslations } from "next-intl";
+import { usePathname, Link } from "@/i18n/navigation";
+import { motion } from "motion/react";
+import {
+  Sheet,
+  SheetTrigger,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetDescription,
+  SheetClose,
+  SheetFooter,
+} from "@/components/ui/sheet";
+import { Button } from "@/components/ui/button";
+import { Menu } from "lucide-react";
+import { LanguageSwitcher } from "./language-switcher";
+
+const navLinks = [
+  { href: "/fuehrerscheine", key: "courses" as const },
+  { href: "/team", key: "team" as const },
+  { href: "/standorte", key: "locations" as const },
+  { href: "/faq", key: "faq" as const },
+  { href: "/kontakt", key: "contact" as const },
+];
+
+interface MobileMenuProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}
+
+export function MobileMenu({ open, onOpenChange }: MobileMenuProps) {
+  const t = useTranslations("nav");
+  const pathname = usePathname();
+
+  // Close on route change
+  useEffect(() => {
+    onOpenChange(false);
+  }, [pathname, onOpenChange]);
+
+  return (
+    <Sheet open={open} onOpenChange={onOpenChange}>
+      <SheetTrigger
+        render={
+          <Button variant="ghost" size="icon" className="md:hidden" aria-label="Menu" />
+        }
+      >
+        <Menu className="size-5" />
+      </SheetTrigger>
+      <SheetContent side="right" className="flex flex-col">
+        <SheetHeader>
+          <SheetTitle className="text-lg font-bold text-primary">
+            BA Fahrschule
+          </SheetTitle>
+          <SheetDescription className="sr-only">
+            Navigation
+          </SheetDescription>
+        </SheetHeader>
+
+        <nav className="flex flex-1 flex-col gap-1 px-4 pt-4">
+          {navLinks.map((link, index) => (
+            <motion.div
+              key={link.key}
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.05 * index, duration: 0.3, ease: "easeOut" }}
+            >
+              <SheetClose
+                render={
+                  <Link
+                    href={link.href}
+                    className="flex items-center rounded-lg px-3 py-3 text-base font-medium text-foreground transition-colors hover:bg-accent"
+                  />
+                }
+              >
+                {t(link.key)}
+              </SheetClose>
+            </motion.div>
+          ))}
+
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{
+              delay: 0.05 * navLinks.length,
+              duration: 0.3,
+              ease: "easeOut",
+            }}
+            className="pt-4"
+          >
+            <LanguageSwitcher variant="full" className="w-full justify-start" />
+          </motion.div>
+        </nav>
+
+        <SheetFooter className="px-4 pb-6">
+          <SheetClose
+            render={
+              <Link href="/anmeldung" className="w-full" />
+            }
+          >
+            <Button className="w-full h-11 text-base">{t("register")}</Button>
+          </SheetClose>
+        </SheetFooter>
+      </SheetContent>
+    </Sheet>
+  );
+}

@@ -1,4 +1,9 @@
 import { setRequestLocale } from "next-intl/server";
+import { HeroSection } from "@/components/sections/hero-section";
+import { WhyUsSection } from "@/components/sections/why-us-section";
+import { CoursesPreviewSection } from "@/components/sections/courses-preview-section";
+import { TestimonialsSection } from "@/components/sections/testimonials-section";
+import { CtaSection } from "@/components/sections/cta-section";
 
 export default async function HomePage({
   params,
@@ -9,11 +14,12 @@ export default async function HomePage({
   setRequestLocale(locale);
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center">
-      <h1 className="text-4xl font-bold text-primary">BA Fahrschule</h1>
-      <p className="mt-4 text-lg text-muted-foreground">
-        Website coming soon...
-      </p>
-    </main>
+    <>
+      <HeroSection />
+      <WhyUsSection />
+      <CoursesPreviewSection />
+      <TestimonialsSection />
+      <CtaSection />
+    </>
   );
 }

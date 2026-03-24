@@ -1,1 +1,268 @@
-{}
+{
+  "nav": {
+    "home": "Home",
+    "courses": "Licenses",
+    "team": "Team",
+    "locations": "Locations",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "register": "Register Now",
+    "login": "Login"
+  },
+  "footer": {
+    "courses": "Licenses",
+    "quickLinks": "Quick Links",
+    "contact": "Contact",
+    "social": "Social Media",
+    "impressum": "Legal Notice",
+    "datenschutz": "Privacy Policy",
+    "rights": "All rights reserved.",
+    "faq": "FAQ",
+    "team": "Our Team",
+    "locations": "Locations",
+    "description": "Your professional driving school with experienced instructors and modern vehicles. Successfully training drivers for over 20 years."
+  },
+  "home": {
+    "hero": {
+      "title": "Start Your Driving Education Today",
+      "subtitle": "Professional driving education with experienced instructors and modern vehicles. We guide you on your path to a driver's license.",
+      "cta": "Register Now",
+      "learnMore": "Learn More"
+    },
+    "whyUs": {
+      "title": "Why BA Fahrschule?",
+      "subtitle": "Successfully training driving students for over 20 years.",
+      "experience": {
+        "title": "Experienced Instructors",
+        "description": "Our qualified instructors guide you with patience and expertise to your driver's license."
+      },
+      "vehicles": {
+        "title": "Modern Vehicles",
+        "description": "Train in modern vehicles with the latest safety technology."
+      },
+      "flexibility": {
+        "title": "Flexible Schedules",
+        "description": "We adapt to your schedule — whether morning, noon, or evening."
+      },
+      "success": {
+        "title": "High Pass Rate",
+        "description": "Our students have an above-average pass rate on the exam."
+      }
+    },
+    "courses": {
+      "title": "Our License Classes",
+      "subtitle": "We offer training for all common license classes.",
+      "viewAll": "View All Licenses"
+    },
+    "testimonials": {
+      "title": "What Our Students Say",
+      "subtitle": "Experiences from students who got their license with us."
+    },
+    "cta": {
+      "title": "Ready for Your License?",
+      "subtitle": "Register now and start your driving education at BA Fahrschule.",
+      "button": "Register Now"
+    }
+  },
+  "courses": {
+    "hero": {
+      "title": "Our License Classes",
+      "subtitle": "Find the right license class for your needs."
+    },
+    "categories": {
+      "car": "Car",
+      "motorcycle": "Motorcycle",
+      "truck": "Truck",
+      "bus": "Bus"
+    },
+    "basePrice": "Base Fee",
+    "learnMore": "Learn More",
+    "register": "Register Now",
+    "includes": "Includes",
+    "minAge": "Minimum Age",
+    "years": "years",
+    "description": "Description"
+  },
+  "team": {
+    "title": "Our Team",
+    "subtitle": "Meet our experienced driving instructors.",
+    "languages": "Languages",
+    "specializations": "Specializations",
+    "classes": "License Classes",
+    "branch": "Location"
+  },
+  "locations": {
+    "title": "Our Locations",
+    "subtitle": "Visit us at one of our locations.",
+    "address": "Address",
+    "phone": "Phone",
+    "email": "Email",
+    "viewOnMap": "View on Map",
+    "readyTitle": "Ready to Drive?",
+    "readySubtitle": "Visit us at one of our locations or register directly online.",
+    "instructorsHere": "Instructors at this location",
+    "details": "Details",
+    "mapPlaceholder": "Map will be displayed here",
+    "backToLocations": "All Locations"
+  },
+  "contact": {
+    "title": "Contact",
+    "subtitle": "We're here for you. Send us a message or give us a call.",
+    "form": {
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone",
+      "subject": "Subject",
+      "message": "Message",
+      "branch": "Select Location",
+      "submit": "Send Message",
+      "sending": "Sending...",
+      "success": "Your message has been sent. We'll get back to you as soon as possible.",
+      "error": "An error occurred. Please try again.",
+      "subjects": {
+        "general": "General Inquiry",
+        "registration": "Registration",
+        "pricing": "Pricing & Costs",
+        "lesson": "Driving Lessons",
+        "other": "Other"
+      }
+    },
+    "info": {
+      "title": "Contact Information",
+      "hours": "Opening Hours",
+      "hoursValue": "Mon-Fri: 09:00 AM - 06:00 PM\nSat: 10:00 AM - 02:00 PM"
+    },
+    "faqTitle": "Frequently Asked Questions"
+  },
+  "faq": {
+    "title": "Frequently Asked Questions",
+    "subtitle": "Find answers to the most common questions about driving education.",
+    "categories": {
+      "general": "General",
+      "registration": "Registration",
+      "pricing": "Pricing",
+      "theory": "Theory",
+      "practical": "Practical"
+    },
+    "all": "All"
+  },
+  "registration": {
+    "title": "Online Registration",
+    "subtitle": "Register for your driving education in just a few steps.",
+    "steps": {
+      "course": "Course Selection",
+      "personal": "Personal Details",
+      "documents": "Documents & Confirmation"
+    },
+    "step1": {
+      "title": "Choose Your License",
+      "subtitle": "Select the license class and location.",
+      "branch": "Location",
+      "class": "License Class",
+      "branchPlaceholder": "Select location",
+      "classPlaceholder": "Select class"
+    },
+    "step2": {
+      "title": "Personal Details",
+      "subtitle": "Enter your personal information.",
+      "firstName": "First Name",
+      "lastName": "Last Name",
+      "email": "Email",
+      "phone": "Phone",
+      "birthday": "Date of Birth",
+      "address": "Street & House Number",
+      "city": "City",
+      "postcode": "Postal Code",
+      "message": "Notes (optional)"
+    },
+    "step3": {
+      "title": "Documents & Confirmation",
+      "subtitle": "Optionally upload documents and confirm your registration.",
+      "upload": "Upload Documents (optional)",
+      "uploadHint": "e.g. ID card, eye test, first aid certificate",
+      "dropzone": "Drag files here or click to select",
+      "privacy": "I have read and agree to the privacy policy.",
+      "submit": "Submit Registration",
+      "submitting": "Submitting...",
+      "summary": "Summary"
+    },
+    "success": {
+      "title": "Registration Received!",
+      "message": "Thank you for your registration. We will review your information and get back to you shortly.",
+      "backHome": "Back to Home"
+    },
+    "back": "Back",
+    "next": "Next",
+    "progress": "Progress",
+    "validation": {
+      "branchRequired": "Please select a location.",
+      "classRequired": "Please select a license class.",
+      "firstNameRequired": "First name is required.",
+      "lastNameRequired": "Last name is required.",
+      "emailRequired": "Email is required.",
+      "emailInvalid": "Please enter a valid email address.",
+      "phoneRequired": "Phone number is required.",
+      "privacyRequired": "You must agree to the privacy policy."
+    }
+  },
+  "impressum": {
+    "title": "Legal Notice",
+    "companyName": "BA Fahrschule GmbH",
+    "represented": "Represented by",
+    "representedValue": "Max Mustermann, Managing Director",
+    "addressLabel": "Address",
+    "addressValue": "Musterstraße 1\n99084 Erfurt\nGermany",
+    "contactLabel": "Contact",
+    "phone": "Phone: +49 123 456 7890",
+    "email": "Email: info@ba-fahrschule.de",
+    "registerLabel": "Commercial Register",
+    "registerValue": "District Court Erfurt, HRB 12345",
+    "vatLabel": "VAT ID",
+    "vatValue": "DE 123 456 789",
+    "responsibleLabel": "Responsible for Content",
+    "responsibleValue": "Max Mustermann\nMusterstraße 1\n99084 Erfurt",
+    "disputeLabel": "Dispute Resolution",
+    "disputeValue": "The European Commission provides a platform for online dispute resolution (OS). We are not willing or obliged to participate in dispute resolution proceedings before a consumer arbitration board."
+  },
+  "datenschutz": {
+    "title": "Privacy Policy",
+    "intro": "The protection of your personal data is of particular concern to us. We process your data exclusively on the basis of legal provisions (GDPR, TKG 2003).",
+    "section1Title": "1. Data Controller",
+    "section1Content": "The party responsible for data processing on this website is:\n\nBA Fahrschule GmbH\nMusterstraße 1\n99084 Erfurt\nEmail: info@ba-fahrschule.de\nPhone: +49 123 456 7890",
+    "section2Title": "2. Collection and Storage of Personal Data",
+    "section2Content": "When visiting our website, information of a general nature is automatically collected. This information (server log files) includes the type of web browser, the operating system used, the domain name of your Internet service provider, and similar.",
+    "section3Title": "3. Contact Form",
+    "section3Content": "If you send us inquiries via the contact form, your details from the inquiry form including the contact details you provided will be stored for the purpose of processing the inquiry and for follow-up questions.",
+    "section4Title": "4. Cookies",
+    "section4Content": "Our website uses cookies. Cookies are text files stored in the internet browser or by the internet browser on the user's computer system. You can configure your browser settings according to your preferences.",
+    "section5Title": "5. Your Rights",
+    "section5Content": "You generally have the rights to information, correction, deletion, restriction, data portability, revocation, and objection. If you believe that the processing of your data violates data protection law, you can file a complaint with the supervisory authority."
+  },
+  "cookie": {
+    "title": "Cookie Settings",
+    "description": "We use cookies to improve your experience.",
+    "essential": "Essential",
+    "essentialDesc": "These cookies are required for the basic functions of the website.",
+    "analytics": "Analytics",
+    "analyticsDesc": "Help us understand how visitors use the website.",
+    "marketing": "Marketing",
+    "marketingDesc": "Used to display relevant advertisements.",
+    "acceptAll": "Accept All",
+    "rejectAll": "Reject All",
+    "save": "Save Selection",
+    "settings": "Settings"
+  },
+  "common": {
+    "learnMore": "Learn More",
+    "getStarted": "Get Started",
+    "from": "from",
+    "perUnit": "per unit"
+  },
+  "validation": {
+    "required": "This field is required.",
+    "emailInvalid": "Please enter a valid email address.",
+    "nameRequired": "Name is required.",
+    "messageRequired": "Message is required.",
+    "subjectRequired": "Please select a subject."
+  }
+}
