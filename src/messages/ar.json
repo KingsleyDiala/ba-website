@@ -1,288 +1,664 @@
 {
-  "_note": "PLACEHOLDER: Needs Arabic translation. Currently using German text.",
   "nav": {
-    "home": "Startseite",
-    "courses": "Führerscheine",
-    "team": "Team",
-    "locations": "Standorte",
-    "faq": "FAQ",
-    "contact": "Kontakt",
-    "register": "Jetzt Anmelden",
-    "login": "Anmelden"
+    "home": "الرئيسية",
+    "courses": "رخص القيادة",
+    "team": "الفريق",
+    "locations": "المواقع",
+    "faq": "الأسئلة الشائعة",
+    "contact": "اتصل بنا",
+    "successStories": "قصص النجاح",
+    "register": "سجّل الآن",
+    "login": "تسجيل الدخول"
   },
   "footer": {
-    "courses": "Führerscheine",
-    "quickLinks": "Schnellzugriff",
-    "contact": "Kontakt",
-    "social": "Soziale Medien",
-    "impressum": "Impressum",
-    "datenschutz": "Datenschutz",
-    "rights": "Alle Rechte vorbehalten.",
-    "faq": "FAQ",
-    "team": "Unser Team",
-    "locations": "Standorte",
-    "description": "Ihre professionelle Fahrschule mit erfahrenen Fahrlehrern und modernen Fahrzeugen. Seit über 20 Jahren erfolgreich in der Fahrausbildung."
+    "courses": "رخص القيادة",
+    "quickLinks": "روابط سريعة",
+    "contact": "اتصل بنا",
+    "social": "وسائل التواصل الاجتماعي",
+    "impressum": "البيانات القانونية",
+    "datenschutz": "سياسة الخصوصية",
+    "rights": "جميع الحقوق محفوظة.",
+    "faq": "الأسئلة الشائعة",
+    "team": "فريقنا",
+    "locations": "المواقع",
+    "successStories": "قصص النجاح",
+    "description": "مدرسة القيادة الاحترافية الخاصة بك مع مدربين ذوي خبرة ومركبات حديثة. نرافقك بأمان في طريقك للحصول على رخصة القيادة.",
+    "legal": "قانوني",
+    "contactLink": "اتصل بنا"
   },
   "home": {
+    "meta": {
+      "title": "Your Driving School in Thuringia",
+      "description": "Professional driving school with experienced instructors and modern vehicles. Locations in Erfurt, Artern, Sömmerda and Bad Frankenhausen."
+    },
     "hero": {
-      "title": "Starte deine Fahrausbildung heute",
-      "subtitle": "Professionelle Fahrausbildung mit erfahrenen Fahrlehrern und modernen Fahrzeugen. Wir begleiten dich auf dem Weg zum Führerschein.",
-      "cta": "Jetzt Anmelden",
-      "learnMore": "Mehr erfahren"
+      "title": "ابدأ تعليم القيادة اليوم",
+      "subtitle": "تعليم قيادة احترافي مع مدربين ذوي خبرة ومركبات حديثة. نرافقك في طريقك للحصول على رخصة القيادة.",
+      "cta": "سجّل الآن",
+      "learnMore": "اعرف المزيد"
     },
     "whyUs": {
-      "title": "Warum BA Fahrschule?",
-      "subtitle": "Seit über 20 Jahren bilden wir erfolgreich Fahrschüler aus.",
+      "title": "لماذا BA Fahrschule؟",
+      "subtitle": "نرافقك بأمان في طريقك للحصول على رخصة القيادة.",
       "experience": {
-        "title": "Erfahrene Fahrlehrer",
-        "description": "Unsere qualifizierten Fahrlehrer begleiten dich mit Geduld und Kompetenz zum Führerschein."
+        "title": "مدربون ذوو خبرة",
+        "description": "يرافقك مدربونا المؤهلون بصبر وكفاءة للحصول على رخصة القيادة."
       },
       "vehicles": {
-        "title": "Moderne Fahrzeuge",
-        "description": "Trainiere in modernen Fahrzeugen mit der neuesten Sicherheitstechnik."
+        "title": "مركبات حديثة",
+        "description": "تدرّب في مركبات حديثة مزودة بأحدث تقنيات السلامة."
       },
       "flexibility": {
-        "title": "Flexible Zeiten",
-        "description": "Wir passen uns deinem Zeitplan an — ob morgens, mittags oder abends."
+        "title": "أوقات مرنة",
+        "description": "نتكيف مع جدولك الزمني — سواء صباحًا أو ظهرًا أو مساءً."
       },
       "success": {
-        "title": "Hohe Bestehensquote",
-        "description": "Unsere Schüler haben eine überdurchschnittliche Bestehensquote bei der Prüfung."
+        "title": "نسبة نجاح عالية",
+        "description": "يتمتع طلابنا بنسبة نجاح أعلى من المتوسط في الامتحان."
+      },
+      "multilingual": {
+        "title": "دروس متعددة اللغات",
+        "description": "النظري والعملي بالألمانية والإنجليزية والعربية والأوكرانية والفرنسية — لن تكون اللغة عائقًا."
+      },
+      "locations": {
+        "title": "4 فروع في تورينغن",
+        "description": "مدارس قيادة في إرفورت وأرتيرن وزومِردا وباد فرانكنهاوزن — دائمًا بالقرب منك."
       }
     },
+    "benefits": {
+      "title": "مزاياك في BA Fahrschule",
+      "subtitle": "كل ما تحتاجه لتعليم قيادة ناجح — في مكان واحد.",
+      "safety": {
+        "title": "السلامة أولاً",
+        "description": "تقنيات أمان حديثة وأساليب تعليمية مُثبتة لتعليم قيادة آمن."
+      },
+      "practice": {
+        "title": "تدريب عملي",
+        "description": "من أول درس حتى الامتحان — تتعلم في مواقف مرورية حقيقية."
+      },
+      "teachers": {
+        "title": "مدربون مؤهلون",
+        "description": "مدربون صبورون وذوو خبرة يركزون على احتياجاتك الفردية."
+      },
+      "certificate": {
+        "title": "تدريب معتمد",
+        "description": "تدريب معترف به رسمياً وفقاً لأحدث المعايير والإرشادات."
+      },
+      "community": {
+        "title": "مجتمع قوي",
+        "description": "انضم إلى مجتمع مدرسة القيادة وتواصل مع متعلمين آخرين."
+      },
+      "support": {
+        "title": "دعم شامل",
+        "description": "إرشاد ودعم شخصي من التسجيل حتى اجتياز الامتحان."
+      },
+      "label": "مزاياك في BA Fahrschule",
+      "cta": "ابدأ تعليم القيادة الآن",
+      "imageAlt": "تدريب مدرسة القيادة"
+    },
     "courses": {
-      "title": "Unsere Führerscheinklassen",
-      "subtitle": "Wir bieten Ausbildung für alle gängigen Führerscheinklassen an.",
-      "viewAll": "Alle Führerscheine anzeigen"
+      "title": "فئات رخص القيادة لدينا",
+      "subtitle": "نقدم التدريب لجميع فئات رخص القيادة الشائعة.",
+      "viewAll": "عرض جميع رخص القيادة"
     },
     "testimonials": {
-      "title": "Das sagen unsere Schüler",
-      "subtitle": "Erfahrungen von Fahrschülern, die bei uns ihren Führerschein gemacht haben."
+      "title": "ماذا يقول طلابنا",
+      "subtitle": "تجارب طلاب القيادة الذين حصلوا على رخصة القيادة لدينا."
     },
     "cta": {
-      "title": "Bereit für den Führerschein?",
-      "subtitle": "Melde dich jetzt an und starte deine Fahrausbildung bei BA Fahrschule.",
-      "button": "Jetzt Anmelden"
+      "title": "مستعد للحصول على رخصة القيادة؟",
+      "subtitle": "سجّل الآن وابدأ تعليم القيادة في BA Fahrschule.",
+      "button": "سجّل الآن",
+      "call": "اتصل بنا",
+      "callPhone": "+49 123 456 7890"
+    },
+    "howItWorks": {
+      "label": "بهذه السهولة",
+      "title": "رخصتك في 3 خطوات",
+      "subtitle": "من التسجيل حتى اجتياز الامتحان — نرافقك في كل خطوة.",
+      "choose": {
+        "title": "اختر الدورة وسجّل",
+        "description": "اختر فئة رخصتك وسجّل بسهولة عبر الإنترنت."
+      },
+      "start": {
+        "title": "تعلّم النظري والعملي",
+        "description": "احضر دروس النظري واكتسب خبرة القيادة مع مدربين ذوي خبرة."
+      },
+      "pass": {
+        "title": "اجتز الامتحان وانطلق",
+        "description": "اجتز امتحانك واحصل على رخصتك — نحضّرك بشكل مثالي."
+      }
     }
   },
   "courses": {
+    "meta": {
+      "title": "Driving License Classes",
+      "description": "Overview of all driving license classes — car, motorcycle, truck and more. Find the right class for you."
+    },
     "hero": {
-      "title": "Unsere Führerscheinklassen",
-      "subtitle": "Finde die passende Führerscheinklasse für deine Bedürfnisse."
+      "title": "فئات رخص القيادة لدينا",
+      "subtitle": "اعثر على فئة رخصة القيادة المناسبة لاحتياجاتك."
     },
     "categories": {
-      "all": "Alle",
-      "car": "PKW",
-      "motorcycle": "Motorrad",
-      "truck": "LKW",
-      "bus": "Bus"
+      "all": "الكل",
+      "car": "سيارة",
+      "motorcycle": "دراجة نارية",
+      "truck": "شاحنة",
+      "bus": "حافلة"
     },
     "categoryDescriptions": {
-      "car": "Vom klassischen PKW-Führerschein bis zum Anhängerführerschein",
-      "motorcycle": "Zweirad-Führerscheine für jede Leistungsklasse",
-      "truck": "Berufskraftfahrer-Ausbildung für den Güterverkehr",
-      "bus": "Personenbeförderung mit Bus und Kleinbus"
+      "car": "من رخصة السيارة الكلاسيكية إلى رخصة المقطورة",
+      "motorcycle": "رخص الدراجات ذات العجلتين لكل فئة أداء",
+      "truck": "تدريب السائقين المحترفين لنقل البضائع",
+      "bus": "نقل الركاب بالحافلات والحافلات الصغيرة"
     },
-    "basePrice": "Grundgebühr",
-    "baseFee": "GRUNDGEBÜHR",
-    "perLesson": "Fahrstunde ab",
-    "learnMore": "Mehr erfahren",
-    "register": "Jetzt Anmelden",
-    "includes": "Inklusive",
-    "minAge": "Mindestalter",
-    "years": "Jahre",
-    "description": "Beschreibung",
-    "theoryHours": "{count} Theoriestunden",
-    "highwayDrives": "{count} Autobahnfahrten",
-    "ruralDrives": "{count} Überlandfahrten",
-    "nightDrives": "{count} Nachtfahrten",
-    "mostPopular": "Beliebteste",
+    "basePrice": "الرسوم الأساسية",
+    "baseFee": "الرسوم الأساسية",
+    "perLesson": "الدرس ابتداءً من",
+    "learnMore": "اعرف المزيد",
+    "register": "سجّل الآن",
+    "includes": "يشمل",
+    "minAge": "الحد الأدنى للعمر",
+    "years": "سنة",
+    "description": "الوصف",
+    "theoryHours": "{count} ساعات نظرية",
+    "highwayDrives": "{count} قيادة على الطريق السريع",
+    "ruralDrives": "{count} قيادة على الطرق الريفية",
+    "nightDrives": "{count} قيادة ليلية",
+    "mostPopular": "الأكثر شعبية",
     "transmission": {
-      "manual": "Schaltung",
-      "automatic": "Automatik",
-      "both": "Beides"
+      "manual": "يدوي",
+      "automatic": "أوتوماتيك",
+      "both": "كلاهما"
     }
   },
   "team": {
-    "title": "Unser Team",
-    "subtitle": "Lerne unsere erfahrenen Fahrlehrer kennen.",
-    "languages": "Sprachen",
-    "specializations": "Spezialisierungen",
-    "classes": "Führerscheinklassen",
-    "branch": "Standort"
+    "meta": {
+      "title": "Our Team",
+      "description": "Meet our experienced driving instructors and the BA Fahrschule team."
+    },
+    "title": "فريقنا",
+    "subtitle": "تعرّف على مدربي القيادة ذوي الخبرة لدينا — أكفاء ومتعددو اللغات ودائمًا في خدمتك.",
+    "languages": "اللغات",
+    "specializations": "التخصصات",
+    "classes": "فئات رخص القيادة",
+    "branch": "الموقع",
+    "filterLicense": "الرخصة:",
+    "filterLanguage": "اللغة:",
+    "filterAll": "الكل",
+    "filterPKW": "سيارة",
+    "filterMotorrad": "دراجة نارية",
+    "filterLKW": "شاحنة",
+    "filterBus": "حافلة",
+    "filterDeutsch": "ألمانية",
+    "filterEnglisch": "إنجليزية",
+    "filterArabisch": "عربية",
+    "filterUkrainisch": "أوكرانية",
+    "filterFranzoesisch": "فرنسية",
+    "yearsExperience": "{count} سنوات خبرة",
+    "bookWith": "حجز موعد",
+    "transmissionBoth": "يدوي وأوتوماتيك",
+    "classesLabel": "الفئات: {classes}",
+    "role": {
+      "pkw": "مدرب سيارات",
+      "motorcycle": "مدرب دراجات نارية",
+      "truck": "مدرب شاحنات",
+      "bus": "مدرب حافلات",
+      "multi": "مدرب {types}"
+    }
   },
   "locations": {
-    "title": "Unsere Standorte",
-    "subtitle": "Besuche uns an einem unserer Standorte.",
-    "address": "Adresse",
-    "phone": "Telefon",
-    "email": "E-Mail",
-    "viewOnMap": "Auf Karte anzeigen",
-    "readyTitle": "Bereit loszufahren?",
-    "readySubtitle": "Besuche uns an einem unserer Standorte oder melde dich direkt online an.",
-    "instructorsHere": "Fahrlehrer an diesem Standort",
-    "details": "Details",
-    "mapPlaceholder": "Karte wird hier angezeigt",
-    "backToLocations": "Alle Standorte"
+    "meta": {
+      "title": "Our Locations",
+      "description": "Find your nearest BA Fahrschule — locations in Erfurt, Artern, Sömmerda and Bad Frankenhausen.",
+      "branchTitle": "Driving School {name}",
+      "branchDescription": "BA Fahrschule in {name} — address, opening hours and contact."
+    },
+    "title": "مواقعنا",
+    "subtitle": "قم بزيارتنا في أحد مواقعنا.",
+    "address": "العنوان",
+    "phone": "الهاتف",
+    "email": "البريد الإلكتروني",
+    "viewOnMap": "عرض على الخريطة",
+    "readyTitle": "مستعد للانطلاق؟",
+    "readySubtitle": "قم بزيارتنا في أحد مواقعنا أو سجّل مباشرة عبر الإنترنت.",
+    "instructorsHere": "المدربون في هذا الموقع",
+    "details": "التفاصيل",
+    "mapPlaceholder": "سيتم عرض الخريطة هنا",
+    "backToLocations": "جميع المواقع",
+    "mainHub": "الموقع الرئيسي",
+    "getDirections": "احصل على الاتجاهات",
+    "bookConsultation": "حجز موعد",
+    "openingHours": "ساعات العمل",
+    "defaultHours": "الإثنين - الجمعة: 09:00 - 18:00",
+    "defaultSatHours": "السبت: 10:00 - 14:00",
+    "mapComingSoon": "خريطة تفاعلية — قريبًا"
   },
   "contact": {
-    "title": "Kontakt",
-    "subtitle": "Wir sind für dich da. Schreib uns eine Nachricht oder ruf uns an.",
+    "meta": {
+      "title": "Contact",
+      "description": "Contact BA Fahrschule — phone, email or contact form. We're happy to help."
+    },
+    "title": "اتصل بنا",
+    "subtitle": "نحن هنا من أجلك. أرسل لنا رسالة أو اتصل بنا.",
+    "hero": {
+      "title": "تواصل معنا",
+      "subtitle": "يسعدنا مساعدتك. أرسل لنا رسالة أو اتصل بنا مباشرة.",
+      "faqButton": "عرض الأسئلة الشائعة"
+    },
     "form": {
-      "name": "Name",
-      "email": "E-Mail",
-      "phone": "Telefon",
-      "subject": "Betreff",
-      "message": "Nachricht",
-      "branch": "Standort auswählen",
-      "submit": "Nachricht senden",
-      "sending": "Wird gesendet...",
-      "success": "Deine Nachricht wurde gesendet. Wir melden uns schnellstmöglich bei dir.",
-      "error": "Es ist ein Fehler aufgetreten. Bitte versuche es erneut.",
+      "title": "أرسل لنا رسالة",
+      "subtitle": "املأ النموذج أدناه وسيتواصل فريقنا معك خلال 24 ساعة.",
+      "firstName": "الاسم الأول",
+      "lastName": "اسم العائلة",
+      "name": "الاسم",
+      "email": "البريد الإلكتروني",
+      "phone": "الهاتف",
+      "subject": "الموضوع",
+      "message": "الرسالة",
+      "branch": "اختر الموقع",
+      "submit": "إرسال الرسالة",
+      "sending": "جارٍ الإرسال...",
+      "success": "تم إرسال رسالتك. سنتواصل معك في أقرب وقت ممكن.",
+      "error": "حدث خطأ. يرجى المحاولة مرة أخرى.",
       "subjects": {
-        "general": "Allgemeine Anfrage",
-        "registration": "Anmeldung",
-        "pricing": "Preise & Kosten",
-        "lesson": "Fahrstunden",
-        "other": "Sonstiges"
+        "general": "استفسار عام",
+        "registration": "التسجيل",
+        "pricing": "الأسعار والتكاليف",
+        "lesson": "دروس القيادة",
+        "other": "أخرى"
       }
     },
     "info": {
-      "title": "Kontaktinformationen",
-      "hours": "Öffnungszeiten",
-      "hoursValue": "Mo-Fr: 09:00 - 18:00 Uhr\nSa: 10:00 - 14:00 Uhr"
+      "title": "معلومات الاتصال",
+      "hours": "ساعات العمل",
+      "hoursValue": "الاثنين-الجمعة: 09:00 - 18:00\nالسبت: 10:00 - 14:00"
     },
-    "faqTitle": "Häufig gestellte Fragen"
+    "sidebar": {
+      "title": "معلومات الاتصال",
+      "registration": "تسجيل الطلاب الجدد",
+      "billing": "الفواتير والحسابات",
+      "general": "استفسارات عامة",
+      "hours": "ساعات العمل",
+      "monFri": "الاثنين - الجمعة",
+      "saturday": "السبت",
+      "sunday": "الأحد",
+      "closed": "مغلق",
+      "followUs": "تابعنا",
+      "getDirections": "الحصول على الاتجاهات"
+    },
+    "faq": {
+      "title": "مساعدة سريعة (FAQ)",
+      "viewAll": "عرض جميع الأسئلة الشائعة"
+    },
+    "faqTitle": "الأسئلة الشائعة"
   },
   "faq": {
-    "title": "Häufig gestellte Fragen",
-    "subtitle": "Hier findest du Antworten auf die häufigsten Fragen rund um die Fahrausbildung.",
-    "categories": {
-      "general": "Allgemein",
-      "registration": "Anmeldung",
-      "pricing": "Preise",
-      "theory": "Theorie",
-      "practical": "Praxis"
+    "meta": {
+      "title": "Frequently Asked Questions",
+      "description": "Answers to the most common questions about driving education, registration, exams and more."
     },
-    "all": "Alle"
+    "title": "الأسئلة الشائعة",
+    "subtitle": "هنا تجد إجابات على أكثر الأسئلة شيوعًا حول تعليم القيادة.",
+    "categories": {
+      "general": "عام",
+      "registration": "التسجيل",
+      "pricing": "الأسعار",
+      "theory": "النظري",
+      "practical": "العملي"
+    },
+    "all": "الكل",
+    "search": {
+      "placeholder": "ابحث عن إجابات (مثل التسجيل، الأسعار، النظري...)",
+      "popular": "شائع:",
+      "popularLinks": {
+        "0": "التسجيل",
+        "1": "الأسعار",
+        "2": "الامتحان النظري"
+      }
+    },
+    "sidebar": {
+      "title": "الفئات"
+    },
+    "categoryDescriptions": {
+      "general": "أسئلة عامة حول تعليم القيادة في BA Fahrschule.",
+      "registration": "كل ما تحتاج معرفته عن التسجيل والمستندات المطلوبة.",
+      "pricing": "معلومات حول التكاليف وخيارات الدفع والتمويل.",
+      "theory": "أسئلة حول التدريب النظري والامتحان النظري.",
+      "practical": "أسئلة حول دروس القيادة والامتحان العملي."
+    },
+    "cta": {
+      "title": "لديك أسئلة أخرى؟",
+      "subtitle": "فريق الدعم لدينا سعيد بمساعدتك.",
+      "phone": "+49 361 7101 4601",
+      "email": "info@ba-fahrschule.de",
+      "button": "تواصل معنا",
+      "chatTitle": "دعم الدردشة المباشرة",
+      "chatDescription": "تحدث مباشرة مع فريقنا. متاح من الإثنين إلى الجمعة، 09:00 - 18:00.",
+      "chatButton": "ابدأ الدردشة الآن",
+      "chatDescriptionBase": "تحدث مباشرة مع فريقنا. متاح"
+    },
+    "noResults": "لا توجد نتائج لـ \"{query}\". جرب مصطلح بحث مختلف.",
+    "resources": {
+      "checklist": {
+        "title": "قائمة التحقق من المستندات",
+        "description": "اكتشف المستندات المطلوبة لفئة رخصتك. قائمة تفاعلية للتحقق.",
+        "action": "إلى القائمة"
+      },
+      "schedule": {
+        "title": "جدول دروس النظري",
+        "description": "اطلع على جدول دروس النظري القادمة لتخطيط جلساتك.",
+        "action": "عرض الجدول"
+      }
+    }
   },
   "registration": {
-    "title": "Online-Anmeldung",
-    "subtitle": "Melde dich in wenigen Schritten für deine Fahrausbildung an.",
+    "meta": {
+      "title": "Online Registration",
+      "description": "Register online at BA Fahrschule — quick, easy and straightforward."
+    },
+    "title": "التسجيل عبر الإنترنت",
+    "subtitle": "سجّل في تعليم القيادة في بضع خطوات بسيطة.",
+    "stepper": {
+      "stepOf": "الخطوة {current} من {total}",
+      "complete": "مكتمل"
+    },
     "steps": {
-      "course": "Kursauswahl",
-      "personal": "Persönliche Daten",
-      "documents": "Dokumente & Bestätigung"
+      "course": "اختيار الدورة",
+      "personal": "البيانات الشخصية",
+      "documents": "المستندات",
+      "confirmation": "التأكيد"
     },
     "step1": {
-      "title": "Wähle deinen Führerschein",
-      "subtitle": "Wähle die Führerscheinklasse und den Standort.",
-      "branch": "Standort",
-      "class": "Führerscheinklasse",
-      "branchPlaceholder": "Standort auswählen",
-      "classPlaceholder": "Klasse auswählen"
+      "title": "اختر رخصة القيادة",
+      "subtitle": "اختر الموقع وفئة الرخصة الأنسب لك.",
+      "branch": "الموقع",
+      "class": "فئة الرخصة",
+      "branchPlaceholder": "اختر الموقع",
+      "classPlaceholder": "اختر الفئة",
+      "filterAll": "الكل",
+      "filterPKW": "سيارة",
+      "filterMotorcycle": "دراجة نارية",
+      "filterTruck": "شاحنة",
+      "filterBus": "حافلة"
     },
     "step2": {
-      "title": "Persönliche Daten",
-      "subtitle": "Gib deine persönlichen Daten ein.",
-      "firstName": "Vorname",
-      "lastName": "Nachname",
-      "email": "E-Mail",
-      "phone": "Telefon",
-      "birthday": "Geburtsdatum",
-      "address": "Straße & Hausnummer",
-      "city": "Stadt",
-      "postcode": "PLZ",
-      "message": "Anmerkungen (optional)"
+      "title": "البيانات الشخصية",
+      "subtitle": "أدخل بيانات الاتصال الخاصة بك حتى نتمكن من الوصول إليك.",
+      "firstName": "الاسم الأول",
+      "lastName": "اسم العائلة",
+      "email": "البريد الإلكتروني",
+      "phone": "الهاتف",
+      "birthday": "تاريخ الميلاد",
+      "address": "الشارع ورقم المنزل",
+      "city": "المدينة",
+      "postcode": "الرمز البريدي",
+      "message": "ملاحظات (اختياري)"
     },
     "step3": {
-      "title": "Dokumente & Bestätigung",
-      "subtitle": "Lade optional Dokumente hoch und bestätige deine Anmeldung.",
-      "upload": "Dokumente hochladen (optional)",
-      "uploadHint": "z.B. Personalausweis, Sehtest, Erste-Hilfe-Bescheinigung",
-      "dropzone": "Dateien hierher ziehen oder klicken zum Auswählen",
-      "privacy": "Ich habe die Datenschutzerklärung gelesen und stimme ihr zu.",
-      "submit": "Anmeldung absenden",
-      "submitting": "Wird gesendet...",
-      "summary": "Zusammenfassung"
+      "title": "المستندات والخصوصية",
+      "subtitle": "قم بتحميل المستندات اختياريًا وأكّد سياسة الخصوصية.",
+      "upload": "تحميل المستندات (اختياري)",
+      "uploadHint": "مثلاً: بطاقة الهوية، فحص النظر، شهادة الإسعافات الأولية",
+      "dropzone": "اسحب الملفات إلى هنا أو انقر للاختيار",
+      "privacy": "لقد قرأت سياسة الخصوصية وأوافق عليها.",
+      "privacyRich": "لقد قرأت <link>سياسة الخصوصية</link> وأوافق عليها.",
+      "termsNote": "بإرسال هذا النموذج، فإنك توافق على معالجة بياناتك لغرض التسجيل.",
+      "submit": "إرسال التسجيل",
+      "submitting": "جارٍ الإرسال...",
+      "summary": "ملخص"
     },
     "success": {
-      "title": "Anmeldung eingegangen!",
-      "message": "Vielen Dank für deine Anmeldung. Wir prüfen deine Daten und melden uns in Kürze bei dir.",
-      "backHome": "Zur Startseite"
+      "title": "تم استلام التسجيل!",
+      "message": "شكرًا لتسجيلك. سيراجع فريقنا بياناتك ويرسل لك رابط الدفع قريبًا.",
+      "backHome": "العودة إلى الصفحة الرئيسية"
     },
-    "back": "Zurück",
-    "next": "Weiter",
-    "progress": "Fortschritt",
+    "sidebar": {
+      "title": "ملخص الدورة",
+      "selectedClass": "الفئة المختارة",
+      "selectedBranch": "الموقع المختار",
+      "notSelected": "لم يتم الاختيار بعد",
+      "includedServices": "الخدمات المشمولة",
+      "theoryInstruction": "التعليم النظري",
+      "learningApp": "الوصول إلى تطبيق التعلم",
+      "adminHandling": "المعاملات الإدارية",
+      "pricing": "تفاصيل الأسعار",
+      "baseRegistration": "الرسوم الأساسية",
+      "studyMaterials": "المواد الدراسية",
+      "included": "مشمولة",
+      "total": "المجموع",
+      "drivingHoursNote": "يتم احتساب ساعات القيادة بشكل منفصل.",
+      "priceGuarantee": "سعر أساسي ثابت مضمون لمدة 12 شهرًا.",
+      "registrationComplete": "تم تقديم تسجيلك بنجاح."
+    },
+    "back": "رجوع",
+    "next": "التالي",
+    "progress": "التقدم",
     "validation": {
-      "branchRequired": "Bitte wähle einen Standort.",
-      "classRequired": "Bitte wähle eine Führerscheinklasse.",
-      "firstNameRequired": "Vorname ist erforderlich.",
-      "lastNameRequired": "Nachname ist erforderlich.",
-      "emailRequired": "E-Mail ist erforderlich.",
-      "emailInvalid": "Bitte gib eine gültige E-Mail-Adresse ein.",
-      "phoneRequired": "Telefonnummer ist erforderlich.",
-      "privacyRequired": "Du musst der Datenschutzerklärung zustimmen."
+      "branchRequired": "يرجى اختيار موقع.",
+      "classRequired": "يرجى اختيار فئة رخصة القيادة.",
+      "firstNameRequired": "الاسم الأول مطلوب.",
+      "lastNameRequired": "اسم العائلة مطلوب.",
+      "emailRequired": "البريد الإلكتروني مطلوب.",
+      "emailInvalid": "يرجى إدخال عنوان بريد إلكتروني صالح.",
+      "phoneRequired": "رقم الهاتف مطلوب.",
+      "privacyRequired": "يجب أن توافق على سياسة الخصوصية.",
+      "submitError": "تعذر إرسال التسجيل. يرجى المحاولة مرة أخرى.",
+      "networkError": "خطأ في الاتصال. يرجى التحقق من اتصالك بالإنترنت والمحاولة مرة أخرى."
     }
   },
   "impressum": {
-    "title": "Impressum",
-    "companyName": "BA Fahrschule GmbH",
-    "represented": "Vertreten durch",
-    "representedValue": "Max Mustermann, Geschäftsführer",
-    "addressLabel": "Anschrift",
-    "addressValue": "Musterstraße 1\n99084 Erfurt\nDeutschland",
-    "contactLabel": "Kontakt",
-    "phone": "Telefon: +49 123 456 7890",
-    "email": "E-Mail: info@ba-fahrschule.de",
-    "registerLabel": "Handelsregister",
-    "registerValue": "Amtsgericht Erfurt, HRB 12345",
-    "vatLabel": "Umsatzsteuer-ID",
-    "vatValue": "DE 123 456 789",
-    "responsibleLabel": "Verantwortlich für den Inhalt",
-    "responsibleValue": "Max Mustermann\nMusterstraße 1\n99084 Erfurt",
-    "disputeLabel": "Streitbeilegung",
-    "disputeValue": "Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit. Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen."
+    "meta": {
+      "title": "Imprint",
+      "description": "Legal notice of BA Fahrschule — information according to § 5 TMG."
+    },
+    "title": "البيانات القانونية",
+    "legalBasis": "معلومات وفقاً للمادة 5 من قانون الإعلام الإلكتروني",
+    "companyName": "BA Bildungsakademie GmbH",
+    "represented": "المدير العام",
+    "representedValue": "Benjamin Anthony",
+    "addressLabel": "مقر الشركة",
+    "addressValue": "Leipziger Platz 15\n10117 Berlin\nألمانيا",
+    "contactLabel": "الاتصال",
+    "phone": "الهاتف: +49 361 7101 4601",
+    "fax": "الفاكس: +49 361 7101 4602",
+    "email": "البريد الإلكتروني: service@ba-fahrschule.de",
+    "registerLabel": "السجل التجاري",
+    "registerValue": "Amtsgericht Berlin (Charlottenburg), HRB 282336",
+    "vatLabel": "رقم التعريف الضريبي",
+    "vatValue": "DE815748199",
+    "responsibleLabel": "المسؤول عن المحتوى",
+    "responsibleValue": "Benjamin Anthony\nMittelhäuser Straße 70\n99089 Erfurt",
+    "trainingLabel": "موقع التدريب",
+    "trainingValue": "Berliner Platz 7\n99091 Erfurt",
+    "certifierLabel": "الاعتماد",
+    "certifierValue": "GUT Certifizierungsgesellschaft für Managementsysteme mbH\nEichenstraße 3b, 12435 Berlin",
+    "disputeLabel": "تسوية النزاعات",
+    "disputeValue": "توفر المفوضية الأوروبية منصة لتسوية النزاعات عبر الإنترنت (OS): https://ec.europa.eu/consumers/odr\n\nنحن غير مستعدين أو ملزمين بالمشاركة في إجراءات تسوية النزاعات أمام هيئة تحكيم المستهلكين.",
+    "liabilityLabel": "إشعار المسؤولية",
+    "liabilityValue": "على الرغم من الرقابة الدقيقة على المحتوى، لا نتحمل أي مسؤولية عن محتوى الروابط الخارجية. مشغلو الصفحات المرتبطة هم وحدهم المسؤولون عن محتواها."
   },
   "datenschutz": {
-    "title": "Datenschutzerklärung",
-    "intro": "Der Schutz Ihrer persönlichen Daten ist uns ein besonderes Anliegen. Wir verarbeiten Ihre Daten daher ausschließlich auf Grundlage der gesetzlichen Bestimmungen (DSGVO, TKG 2003).",
-    "section1Title": "1. Verantwortlicher",
-    "section1Content": "Verantwortlich für die Datenverarbeitung auf dieser Website ist:\n\nBA Fahrschule GmbH\nMusterstraße 1\n99084 Erfurt\nE-Mail: info@ba-fahrschule.de\nTelefon: +49 123 456 7890",
-    "section2Title": "2. Erhebung und Speicherung personenbezogener Daten",
-    "section2Content": "Beim Besuch unserer Website werden automatisch Informationen allgemeiner Natur erfasst. Diese Informationen (Server-Logfiles) beinhalten die Art des Webbrowsers, das verwendete Betriebssystem, den Domainnamen Ihres Internet-Service-Providers und Ähnliches.",
-    "section3Title": "3. Kontaktformular",
-    "section3Content": "Wenn Sie uns per Kontaktformular Anfragen zukommen lassen, werden Ihre Angaben aus dem Anfrageformular inklusive der von Ihnen dort angegebenen Kontaktdaten zwecks Bearbeitung der Anfrage und für den Fall von Anschlussfragen bei uns gespeichert.",
-    "section4Title": "4. Cookies",
-    "section4Content": "Unsere Website verwendet Cookies. Bei Cookies handelt es sich um Textdateien, die im Internetbrowser bzw. vom Internetbrowser auf dem Computersystem des Nutzers gespeichert werden. Sie können Ihre Browser-Einstellung entsprechend Ihren Wünschen konfigurieren.",
-    "section5Title": "5. Ihre Rechte",
-    "section5Content": "Ihnen stehen grundsätzlich die Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit, Widerruf und Widerspruch zu. Wenn Sie glauben, dass die Verarbeitung Ihrer Daten gegen das Datenschutzrecht verstößt, können Sie sich bei der Aufsichtsbehörde beschweren."
+    "meta": {
+      "title": "Privacy Policy",
+      "description": "Privacy policy of BA Fahrschule — information about how we handle your data."
+    },
+    "title": "سياسة الخصوصية",
+    "intro": "حماية بياناتك الشخصية أمر يهمنا بشكل خاص. تسري سياسة الخصوصية هذه على نطاقي ba-fahrschule.de و ba-bildungsakademie.de بما في ذلك جميع النطاقات الفرعية. نعالج بياناتك حصريًا على أساس الأحكام القانونية (اللائحة العامة لحماية البيانات DSGVO).",
+    "section1Title": "1. المسؤول عن البيانات",
+    "section1Content": "المسؤول عن معالجة البيانات على هذا الموقع هو:\n\nBA Bildungsakademie GmbH\nLeipziger Platz 15\n10117 Berlin\n\nالهاتف: +49 361 7101 4601\nالفاكس: +49 361 7101 4602\nالبريد الإلكتروني: service@ba-fahrschule.de",
+    "section2Title": "2. جمع البيانات الشخصية وتخزينها",
+    "section2Content": "عند زيارة موقعنا الإلكتروني، يتم تسجيل معلومات ذات طبيعة عامة تلقائيًا. تتضمن هذه المعلومات (ملفات سجل الخادم) نوع متصفح الويب ونظام التشغيل المستخدم واسم نطاق مزود خدمة الإنترنت الخاص بك ووقت الوصول وما شابه ذلك.\n\nلا يمكن إسناد هذه البيانات إلى أشخاص محددين ويتم تقييمها حصريًا لأغراض إحصائية لضمان التشغيل السلس وتحسين عروضنا.",
+    "section3Title": "3. نموذج الاتصال والتسجيل",
+    "section3Content": "إذا أرسلت إلينا استفسارات عبر نموذج الاتصال أو نموذج التسجيل عبر الإنترنت، فسيتم تخزين بياناتك بما في ذلك بيانات الاتصال التي قدمتها بغرض معالجة الاستفسار وللاستفسارات اللاحقة.\n\nيتم تخزين البيانات حتى تطلب حذفها أو تسحب موافقتك على التخزين أو ينتفي الغرض من تخزين البيانات.",
+    "section4Title": "4. ملفات تعريف الارتباط",
+    "section4Content": "يستخدم موقعنا ملفات تعريف الارتباط (كوكيز). وهي ملفات نصية يتم تخزينها في متصفح الإنترنت أو بواسطة متصفح الإنترنت على نظام الكمبيوتر الخاص بك.\n\nنستخدم ملفات تعريف ارتباط الجلسة (Session-Cookies) للوظائف الأساسية وملفات تعريف الارتباط الدائمة للتعرف عليك. يمكنك تكوين إعدادات المتصفح وفقًا لتفضيلاتك ورفض أو تقييد قبول ملفات تعريف الارتباط.\n\nيتم تعيين ملفات تعريف الارتباط الضرورية على أساس المادة 6 الفقرة 1 الحرف f من اللائحة العامة لحماية البيانات. لا يتم تعيين ملفات تعريف الارتباط التحليلية والتسويقية إلا بموافقتك الصريحة.",
+    "section5Title": "5. المحتوى المضمّن",
+    "section5Content": "يستخدم موقعنا إضافات YouTube. عند زيارة صفحة تحتوي على إضافة YouTube، يتم إنشاء اتصال بخوادم YouTube. يتلقى YouTube معلومات حول الصفحات التي تزورها.\n\nإذا كنت مسجلاً الدخول إلى حسابك على YouTube، فقد يربط YouTube سلوك تصفحك بملفك الشخصي. يمكنك منع ذلك عن طريق تسجيل الخروج من حسابك على YouTube قبل زيارة موقعنا.",
+    "section6Title": "6. حقوقك",
+    "section6Content": "لديك الحقوق التالية:\n\n• الاستعلام عن بياناتك المخزنة لدينا ومعالجتها (المادة 15 من اللائحة العامة لحماية البيانات)\n• تصحيح البيانات الشخصية غير الصحيحة (المادة 16 من اللائحة العامة لحماية البيانات)\n• حذف بياناتك المخزنة لدينا (المادة 17 من اللائحة العامة لحماية البيانات)\n• تقييد معالجة البيانات (المادة 18 من اللائحة العامة لحماية البيانات)\n• نقل البيانات (المادة 20 من اللائحة العامة لحماية البيانات)\n• الاعتراض على معالجة بياناتك (المادة 21 من اللائحة العامة لحماية البيانات)\n\nإذا كنت تعتقد أن معالجة بياناتك تنتهك قانون حماية البيانات، يمكنك تقديم شكوى إلى الجهة الرقابية المختصة.\n\nللاستفسارات والاقتراحات المتعلقة بحماية البيانات، يسعدنا تلقي رسالتك على service@ba-fahrschule.de."
   },
   "cookie": {
-    "title": "Cookie-Einstellungen",
-    "description": "Wir verwenden Cookies, um dein Erlebnis zu verbessern.",
-    "essential": "Notwendig",
-    "essentialDesc": "Diese Cookies sind für die Grundfunktionen der Website erforderlich.",
-    "analytics": "Analyse",
-    "analyticsDesc": "Helfen uns zu verstehen, wie Besucher die Website nutzen.",
-    "marketing": "Marketing",
-    "marketingDesc": "Werden verwendet, um relevante Werbung anzuzeigen.",
-    "acceptAll": "Alle akzeptieren",
-    "rejectAll": "Alle ablehnen",
-    "save": "Auswahl speichern",
-    "settings": "Einstellungen"
+    "title": "إعدادات ملفات تعريف الارتباط",
+    "description": "نستخدم ملفات تعريف الارتباط لتحسين تجربتك.",
+    "essential": "ضرورية",
+    "essentialDesc": "هذه الملفات ضرورية للوظائف الأساسية للموقع.",
+    "analytics": "تحليلات",
+    "analyticsDesc": "تساعدنا على فهم كيفية استخدام الزوار للموقع.",
+    "marketing": "تسويق",
+    "marketingDesc": "تُستخدم لعرض إعلانات ذات صلة.",
+    "acceptAll": "قبول الكل",
+    "rejectAll": "رفض الكل",
+    "save": "حفظ الاختيار",
+    "settings": "الإعدادات"
   },
   "common": {
-    "learnMore": "Mehr erfahren",
-    "getStarted": "Loslegen",
-    "from": "ab",
-    "perUnit": "pro Einheit"
+    "learnMore": "اعرف المزيد",
+    "getStarted": "ابدأ الآن",
+    "from": "من",
+    "perUnit": "لكل وحدة",
+    "mapUnavailable": "الخريطة غير متاحة",
+    "mapUnavailableNoLocations": "الخريطة غير متاحة — لا توجد مواقع بإحداثيات"
   },
   "validation": {
-    "required": "Dieses Feld ist erforderlich.",
-    "emailInvalid": "Bitte gib eine gültige E-Mail-Adresse ein.",
-    "nameRequired": "Name ist erforderlich.",
-    "messageRequired": "Nachricht ist erforderlich.",
-    "subjectRequired": "Bitte wähle einen Betreff."
+    "required": "هذا الحقل مطلوب.",
+    "emailInvalid": "يرجى إدخال عنوان بريد إلكتروني صالح.",
+    "nameRequired": "الاسم مطلوب.",
+    "firstNameRequired": "الاسم الأول مطلوب.",
+    "lastNameRequired": "اسم العائلة مطلوب.",
+    "messageRequired": "الرسالة مطلوبة.",
+    "subjectRequired": "يرجى اختيار موضوع."
+  },
+  "successStories": {
+    "title": "قصص نجاح طلابنا",
+    "subtitle": "اقرأ ما يقوله خريجونا عن تجربتهم في مدرسة BA لتعليم القيادة",
+    "heroTitle": "قصص النجاح",
+    "heroSubtitle": "قصص حقيقية من طلاب حقيقيين — تُشارك بشكل مجهول لإلهام الآخرين",
+    "viewAll": "عرض جميع القصص",
+    "classLabel": "الفئة",
+    "imageAlt": "قصة نجاح",
+    "noStories": "لا توجد قصص نجاح حتى الآن.",
+    "pageTitle": "قصص النجاح | مدرسة BA لتعليم القيادة",
+    "pageDescription": "اقرأ قصص نجاح طلاب مدرسة القيادة لدينا واستلهم منها"
+  },
+  "theorySchedule": {
+    "meta": {
+      "title": "Theory Schedule",
+      "description": "Current theory lesson schedule at BA Driving School — join anytime. All locations and sessions at a glance."
+    },
+    "title": "الدروس النظرية",
+    "subtitle": "جدول الدروس النظرية الحالي — يمكنك الانضمام في أي وقت",
+    "allBranches": "جميع الفروع",
+    "topicLabel": "الموضوع",
+    "grundstoff": "المادة الأساسية",
+    "zusatzstoffB": "مادة إضافية فئة B",
+    "zusatzstoffA": "مادة إضافية فئة A",
+    "kompaktkurs": "دورة مكثفة",
+    "infoTitle": "كيف تعمل الدروس النظرية؟",
+    "infoText": "يتم تدريس المواضيع الـ 14 في دورة مستمرة. يمكنك الانضمام في أي وقت وإكمال المواضيع بأي ترتيب. لرخصة الفئة B تحتاج 14 درسًا مزدوجًا (90 دقيقة لكل درس).",
+    "noSessions": "لا توجد دروس نظرية مجدولة حاليًا.",
+    "viewFullSchedule": "عرض جدول النظري الكامل",
+    "viewSchedule": "عرض الجدول",
+    "upcomingSessions": "المواعيد القادمة",
+    "pageTitle": "جدول الحصص النظرية",
+    "pageSubtitle": "اختر دورتك واطلع على الجدول الكامل",
+    "noCourses": "لا توجد دورات نظرية متاحة حاليًا.",
+    "card": {
+      "nextSession": "الموعد القادم",
+      "topics": "المواضيع",
+      "every": "كل",
+      "weeks": "أسابيع",
+      "weekly": "أسبوعيًا",
+      "biweekly": "كل أسبوعين",
+      "topicsPerDay": "{count} مواضيع لكل جلسة",
+      "sessionsInCycle": "{count} مواضيع في الدورة"
+    },
+    "detail": {
+      "backToCourses": "العودة إلى النظرة العامة",
+      "courseSchedule": "جدول الدورة",
+      "fullCycleFrom": "الدورة الكاملة من",
+      "topicsPerSession": "مواضيع لكل جلسة",
+      "totalTopics": "إجمالي المواضيع",
+      "interval": "التكرار",
+      "showNextCycle": "عرض الدورة التالية",
+      "hideNextCycle": "إخفاء الدورة التالية"
+    },
+    "days": {
+      "0": "الإثنين",
+      "1": "الثلاثاء",
+      "2": "الأربعاء",
+      "3": "الخميس",
+      "4": "الجمعة",
+      "5": "السبت",
+      "6": "الأحد"
+    },
+    "daysShort": {
+      "0": "إث",
+      "1": "ثل",
+      "2": "أر",
+      "3": "خم",
+      "4": "جم",
+      "5": "سب",
+      "6": "أح"
+    }
+  },
+  "checklist": {
+    "meta": {
+      "title": "Document Checklist",
+      "description": "Which documents do you need for your driving license? Our interactive checklist helps you."
+    },
+    "title": "قائمة التحقق من المستندات",
+    "subtitle": "ما هي المستندات التي تحتاجها لرخصة القيادة؟ اختر فئتك وتحقق مما لديك بالفعل.",
+    "selectClass": "اختر فئة الرخصة",
+    "classesIncluded": "الفئات",
+    "requiredDocuments": "المستندات المطلوبة",
+    "additionalDocuments": "مستندات إضافية",
+    "progress": "{checked} من {total} مستند",
+    "complete": "جميع المستندات مكتملة! يمكنك التسجيل الآن.",
+    "print": "طباعة القائمة",
+    "printTitle": "قائمة التحقق من المستندات",
+    "printCreatedAt": "تم الإنشاء في",
+    "printComplete": "مكتمل",
+    "printRequired": "المستندات المطلوبة",
+    "printAdditional": "مستندات إضافية",
+    "printNote": "ملاحظة:",
+    "printNoteText": "يرجى التأكد من أن جميع المستندات حديثة وكاملة. مدرسة القيادة ستساعدك بكل سرور في تقديم الطلب.",
+    "printAdditionalLabel": "(إضافي)",
+    "printClasses": "الفئات:",
+    "infoTitle": "ملاحظة",
+    "infoText": "مدة المعالجة في هيئة المرور حوالي 4-8 أسابيع. تأكد من أن جميع المستندات حديثة وكاملة.",
+    "categories": {
+      "pkw": "سيارة (B, B197, BA)",
+      "bf17": "القيادة المصحوبة (BF17)",
+      "anhaenger": "مقطورة (BE, B96)",
+      "motorrad": "دراجة نارية (A, A1, A2, AM)",
+      "mofa": "موفا",
+      "lkw": "شاحنة (C, C1, CE, C1E)",
+      "bus": "حافلة (D, D1, DE, D1E)",
+      "traktor": "جرار (L, T)"
+    },
+    "items": {
+      "ausweis": "بطاقة هوية أو جواز سفر (نسخة من الجانبين)",
+      "passbild": "صورة بيومترية (35 × 45 مم)",
+      "erstehilfe": "شهادة دورة الإسعافات الأولية (9 وحدات تعليمية)",
+      "sehtest": "شهادة فحص النظر (لا تزيد عن سنتين)",
+      "fahrschule": "تأكيد التسجيل في مدرسة القيادة",
+      "bf17Begleitausweis": "بطاقة هوية المرافق (نسخة)",
+      "bf17BegleitFs": "رخصة قيادة المرافق (نسخة)",
+      "bf17Einverstaendnis": "نموذج موافقة مع بيانات المرافق",
+      "vorbesitzB": "رخصة الفئة B مطلوبة مسبقاً",
+      "aerztlich": "شهادة اللياقة الطبية (لا تزيد عن سنة)",
+      "augenaerztlich": "تقرير طبيب العيون (لا يزيد عن سنتين)",
+      "vorbesitzBLkw": "رخصة الفئة B مطلوبة مسبقاً",
+      "fqn": "شهادة تأهيل السائق المهني",
+      "psycho": "تقرير نفسي (من سن 50)"
+    },
+    "notes": {
+      "sehtestNote": "يمكن إجراء فحص النظر عند أي طبيب عيون. التكلفة: حوالي 7 يورو.",
+      "aerztlichNote": "يجب إجراء الفحص الطبي من قبل طبيب من اختيارك.",
+      "augenaerztlichNote": "لرخص الشاحنات والحافلات، يجب إجراء فحص النظر من قبل طبيب عيون.",
+      "fqnNote": "مطلوب فقط للعمل كسائق محترف.",
+      "psychoNote": "من سن 50، مطلوب تقرير نفسي إضافي لرخص الحافلات."
+    }
   }
 }

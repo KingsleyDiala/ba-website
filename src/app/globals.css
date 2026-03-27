@@ -74,7 +74,7 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
+  --background: oklch(0.975 0.001 260);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
@@ -97,7 +97,7 @@
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  --radius: 0.5rem;
+  --radius: 0.375rem;
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
   --sidebar-primary: oklch(0.38 0.1 260);
@@ -150,12 +150,17 @@
     @apply bg-background text-foreground;
   }
   html {
-    @apply font-sans;
+    @apply scroll-smooth font-sans;
   }
-  h1,
-  h2,
-  h3 {
-    @apply tracking-tight;
+  h1 {
+    @apply font-black tracking-tight;
+  }
+  h2 {
+    @apply font-extrabold tracking-tight;
+  }
+  h3,
+  h4 {
+    @apply font-bold tracking-tight;
   }
   a,
   button,
@@ -170,4 +175,82 @@
   input[type="radio"] {
     cursor: pointer;
   }
+}
+
+/* Mapbox popup overrides */
+.mapboxgl-popup-content {
+  border-radius: 12px !important;
+  padding: 12px 14px !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12) !important;
+}
+
+.mapboxgl-popup-close-button {
+  font-size: 18px;
+  padding: 4px 8px;
+  color: #999;
+  right: 4px;
+  top: 4px;
+}
+
+.mapboxgl-popup-close-button:hover {
+  color: #333;
+  background: transparent;
+}
+
+.mapboxgl-popup-tip {
+  border-top-color: white !important;
+}
+
+/* CMS HTML content styling */
+.cms-content h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--foreground);
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+.cms-content h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--foreground);
+  margin-top: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.cms-content p {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.75rem;
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+}
+
+.cms-content a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.cms-content a:hover {
+  text-decoration: underline;
+}
+
+.cms-content ul {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.75rem;
+  list-style: disc;
+  padding-left: 1.5rem;
+  margin-top: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.cms-content li {
+  margin-bottom: 0.25rem;
+}
+
+.cms-content strong {
+  color: var(--foreground);
+  font-weight: 600;
 }

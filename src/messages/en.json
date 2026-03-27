@@ -6,6 +6,7 @@
     "locations": "Locations",
     "faq": "FAQ",
     "contact": "Contact",
+    "successStories": "Success Stories",
     "register": "Register Now",
     "login": "Login"
   },
@@ -20,9 +21,16 @@
     "faq": "FAQ",
     "team": "Our Team",
     "locations": "Locations",
-    "description": "Your professional driving school with experienced instructors and modern vehicles. Successfully training drivers for over 20 years."
+    "successStories": "Success Stories",
+    "description": "Your professional driving school with experienced instructors and modern vehicles. We guide you safely to your driving license.",
+    "legal": "Legal",
+    "contactLink": "Contact"
   },
   "home": {
+    "meta": {
+      "title": "Your Driving School in Thuringia",
+      "description": "Professional driving school with experienced instructors and modern vehicles. Locations in Erfurt, Artern, Sömmerda and Bad Frankenhausen."
+    },
     "hero": {
       "title": "Start Your Driving Education Today",
       "subtitle": "Professional driving education with experienced instructors and modern vehicles. We guide you on your path to a driver's license.",
@@ -31,7 +39,7 @@
     },
     "whyUs": {
       "title": "Why BA Fahrschule?",
-      "subtitle": "Successfully training driving students for over 20 years.",
+      "subtitle": "We guide you safely on the road to your driving license.",
       "experience": {
         "title": "Experienced Instructors",
         "description": "Our qualified instructors guide you with patience and expertise to your driver's license."
@@ -47,7 +55,46 @@
       "success": {
         "title": "High Pass Rate",
         "description": "Our students have an above-average pass rate on the exam."
+      },
+      "multilingual": {
+        "title": "Multilingual Lessons",
+        "description": "Theory and practice in German, English, Arabic, Ukrainian and French — so language is never a barrier."
+      },
+      "locations": {
+        "title": "4 Locations in Thuringia",
+        "description": "Driving schools in Erfurt, Artern, Sömmerda and Bad Frankenhausen — always nearby."
       }
+    },
+    "benefits": {
+      "title": "Your Benefits at BA Fahrschule",
+      "subtitle": "Everything you need for successful driving education — in one place.",
+      "safety": {
+        "title": "Safety First",
+        "description": "Modern safety technology and proven teaching methods for safe driving education."
+      },
+      "practice": {
+        "title": "Hands-on Training",
+        "description": "From your first lesson to the exam — you learn in real traffic situations."
+      },
+      "teachers": {
+        "title": "Qualified Instructors",
+        "description": "Patient and experienced instructors who focus on your individual needs."
+      },
+      "certificate": {
+        "title": "Certified Training",
+        "description": "Officially recognized training according to the latest standards and guidelines."
+      },
+      "community": {
+        "title": "Strong Community",
+        "description": "Join our driving school community and connect with other learners."
+      },
+      "support": {
+        "title": "Full Support",
+        "description": "Personal guidance and support from registration to passing your exam."
+      },
+      "label": "Your Benefits at BA Fahrschule",
+      "cta": "Start Your Driving Course",
+      "imageAlt": "Driving school training"
     },
     "courses": {
       "title": "Our License Classes",
@@ -61,10 +108,33 @@
     "cta": {
       "title": "Ready for Your License?",
       "subtitle": "Register now and start your driving education at BA Fahrschule.",
-      "button": "Register Now"
+      "button": "Register Now",
+      "call": "Call Us",
+      "callPhone": "+49 123 456 7890"
+    },
+    "howItWorks": {
+      "label": "It's that easy",
+      "title": "Your License in 3 Steps",
+      "subtitle": "From registration to passing your exam — we guide you every step of the way.",
+      "choose": {
+        "title": "Choose a Course & Register",
+        "description": "Pick your license class and register easily online."
+      },
+      "start": {
+        "title": "Learn Theory & Practice",
+        "description": "Attend theory classes and gain driving practice with experienced instructors."
+      },
+      "pass": {
+        "title": "Pass Your Exam & Drive",
+        "description": "Pass your exam and get your license — we prepare you thoroughly."
+      }
     }
   },
   "courses": {
+    "meta": {
+      "title": "Driving License Classes",
+      "description": "Overview of all driving license classes — car, motorcycle, truck and more. Find the right class for you."
+    },
     "hero": {
       "title": "Our License Classes",
       "subtitle": "Find the right license class for your needs."
@@ -103,14 +173,55 @@
     }
   },
   "team": {
+    "meta": {
+      "title": "Our Team",
+      "description": "Meet our experienced driving instructors and the BA Fahrschule team."
+    },
     "title": "Our Team",
-    "subtitle": "Meet our experienced driving instructors.",
+    "subtitle": "Meet our experienced driving instructors — skilled, multilingual, and always there for you.",
     "languages": "Languages",
     "specializations": "Specializations",
     "classes": "License Classes",
-    "branch": "Location"
+    "branch": "Location",
+    "noResults": "No instructors found for these filters.",
+    "filterLicense": "License:",
+    "filterLanguage": "Language:",
+    "filterAll": "All",
+    "filterPKW": "Car",
+    "filterMotorrad": "Motorcycle",
+    "filterLKW": "Truck",
+    "filterBus": "Bus",
+    "filterDeutsch": "German",
+    "filterEnglisch": "English",
+    "filterArabisch": "Arabic",
+    "filterUkrainisch": "Ukrainian",
+    "filterFranzoesisch": "French",
+    "yearsExperience": "{count} Years Experience",
+    "bookWith": "Book Appointment",
+    "transmissionBoth": "Manual & Automatic",
+    "classesLabel": "Classes: {classes}",
+    "role": {
+      "pkw": "Car Instructor",
+      "motorcycle": "Motorcycle Instructor",
+      "truck": "Truck Instructor",
+      "bus": "Bus Instructor",
+      "multi": "{types} Instructor"
+    },
+    "ceoSection": "Management",
+    "directorSection": "School Director",
+    "instructorSection": "Our Instructors",
+    "instructorSubtitle": "Our instructors get you on the road",
+    "adminSection": "Administration",
+    "contactEmail": "Email",
+    "contactPhone": "Phone"
   },
   "locations": {
+    "meta": {
+      "title": "Our Locations",
+      "description": "Find your nearest BA Fahrschule — locations in Erfurt, Artern, Sömmerda and Bad Frankenhausen.",
+      "branchTitle": "Driving School {name}",
+      "branchDescription": "BA Fahrschule in {name} — address, opening hours and contact."
+    },
     "title": "Our Locations",
     "subtitle": "Visit us at one of our locations.",
     "address": "Address",
@@ -122,12 +233,32 @@
     "instructorsHere": "Instructors at this location",
     "details": "Details",
     "mapPlaceholder": "Map will be displayed here",
-    "backToLocations": "All Locations"
+    "backToLocations": "All Locations",
+    "mainHub": "Main Hub",
+    "getDirections": "Get Directions",
+    "bookConsultation": "Book Consultation",
+    "openingHours": "Opening Hours",
+    "defaultHours": "Mon-Fri: 09:00 - 18:00",
+    "defaultSatHours": "Sat: 10:00 - 14:00",
+    "mapComingSoon": "Interactive Map — coming soon"
   },
   "contact": {
+    "meta": {
+      "title": "Contact",
+      "description": "Contact BA Fahrschule — phone, email or contact form. We're happy to help."
+    },
     "title": "Contact",
     "subtitle": "We're here for you. Send us a message or give us a call.",
+    "hero": {
+      "title": "Get in Touch",
+      "subtitle": "We're happy to help. Send us a message or call us directly.",
+      "faqButton": "View FAQs"
+    },
     "form": {
+      "title": "Send us a Message",
+      "subtitle": "Fill out the form below and our team will get back to you within 24 hours.",
+      "firstName": "First Name",
+      "lastName": "Last Name",
       "name": "Name",
       "email": "Email",
       "phone": "Phone",
@@ -151,9 +282,30 @@
       "hours": "Opening Hours",
       "hoursValue": "Mon-Fri: 09:00 AM - 06:00 PM\nSat: 10:00 AM - 02:00 PM"
     },
+    "sidebar": {
+      "title": "Contact Information",
+      "registration": "New Student Registration",
+      "billing": "Billing & Accounts",
+      "general": "General Inquiries",
+      "hours": "Office Hours",
+      "monFri": "Mon - Fri",
+      "saturday": "Saturday",
+      "sunday": "Sunday",
+      "closed": "Closed",
+      "followUs": "Follow Us",
+      "getDirections": "Get Directions"
+    },
+    "faq": {
+      "title": "Quick Help (FAQs)",
+      "viewAll": "View All FAQs"
+    },
     "faqTitle": "Frequently Asked Questions"
   },
   "faq": {
+    "meta": {
+      "title": "Frequently Asked Questions",
+      "description": "Answers to the most common questions about driving education, registration, exams and more."
+    },
     "title": "Frequently Asked Questions",
     "subtitle": "Find answers to the most common questions about driving education.",
     "categories": {
@@ -163,27 +315,84 @@
       "theory": "Theory",
       "practical": "Practical"
     },
-    "all": "All"
+    "all": "All",
+    "search": {
+      "placeholder": "Search for answers (e.g. Registration, Pricing, Theory...)",
+      "popular": "Popular:",
+      "popularLinks": {
+        "0": "Registration",
+        "1": "Pricing",
+        "2": "Theory Exam"
+      }
+    },
+    "sidebar": {
+      "title": "CATEGORIES"
+    },
+    "categoryDescriptions": {
+      "general": "General questions about driving education at BA Fahrschule.",
+      "registration": "Everything you need to know about registration and required documents.",
+      "pricing": "Information about costs, payment options, and financing.",
+      "theory": "Questions about theory training and the theory exam.",
+      "practical": "Questions about driving lessons and the practical exam."
+    },
+    "resources": {
+      "checklist": {
+        "title": "Document Checklist",
+        "description": "Find out which documents you need for your license class. Interactive checklist to check off.",
+        "action": "Go to Checklist"
+      },
+      "schedule": {
+        "title": "Theory Class Schedule",
+        "description": "View the upcoming theory lesson calendar to plan your sessions and track your progress.",
+        "action": "View Schedule"
+      }
+    },
+    "cta": {
+      "title": "Still Have Questions?",
+      "subtitle": "Our support team is ready to help you navigate your journey to getting a license. No question is too small.",
+      "phone": "+49 361 7101 4601",
+      "email": "info@ba-fahrschule.de",
+      "button": "Get in Touch",
+      "chatTitle": "Live Chat Support",
+      "chatDescription": "Chat directly with our team. Available Mon-Fri, 9am - 6pm.",
+      "chatButton": "Start Chat Now",
+      "chatDescriptionBase": "Chat directly with our team. Available"
+    },
+    "noResults": "No results for \"{query}\". Try a different search term."
   },
   "registration": {
+    "meta": {
+      "title": "Online Registration",
+      "description": "Register online at BA Fahrschule — quick, easy and straightforward."
+    },
     "title": "Online Registration",
     "subtitle": "Register for your driving education in just a few steps.",
+    "stepper": {
+      "stepOf": "STEP {current} OF {total}",
+      "complete": "Complete"
+    },
     "steps": {
       "course": "Course Selection",
-      "personal": "Personal Details",
-      "documents": "Documents & Confirmation"
+      "personal": "Personal Data",
+      "documents": "Documents",
+      "confirmation": "Confirmation"
     },
     "step1": {
       "title": "Choose Your License",
-      "subtitle": "Select the license class and location.",
+      "subtitle": "Select your location and the license class that suits you best.",
       "branch": "Location",
       "class": "License Class",
       "branchPlaceholder": "Select location",
-      "classPlaceholder": "Select class"
+      "classPlaceholder": "Select class",
+      "filterAll": "All",
+      "filterPKW": "Car",
+      "filterMotorcycle": "Motorcycle",
+      "filterTruck": "Truck",
+      "filterBus": "Bus"
     },
     "step2": {
       "title": "Personal Details",
-      "subtitle": "Enter your personal information.",
+      "subtitle": "Enter your contact details so we can reach you.",
       "firstName": "First Name",
       "lastName": "Last Name",
       "email": "Email",
@@ -195,23 +404,43 @@
       "message": "Notes (optional)"
     },
     "step3": {
-      "title": "Documents & Confirmation",
-      "subtitle": "Optionally upload documents and confirm your registration.",
+      "title": "Documents & Privacy",
+      "subtitle": "Optionally upload documents and confirm the privacy policy.",
       "upload": "Upload Documents (optional)",
       "uploadHint": "e.g. ID card, eye test, first aid certificate",
       "dropzone": "Drag files here or click to select",
       "privacy": "I have read and agree to the privacy policy.",
+      "privacyRich": "I have read and agree to the <link>Privacy Policy</link>.",
+      "termsNote": "By submitting this form, you consent to the processing of your data for the purpose of registration.",
       "submit": "Submit Registration",
       "submitting": "Submitting...",
       "summary": "Summary"
     },
     "success": {
       "title": "Registration Received!",
-      "message": "Thank you for your registration. We will review your information and get back to you shortly.",
+      "message": "Thank you for your registration. Our team will review your details and send you a payment link shortly.",
       "backHome": "Back to Home"
     },
+    "sidebar": {
+      "title": "Course Summary",
+      "selectedClass": "Selected Class",
+      "selectedBranch": "Selected Location",
+      "notSelected": "Not selected yet",
+      "includedServices": "Included Services",
+      "theoryInstruction": "Theoretical instruction",
+      "learningApp": "Learning app access",
+      "adminHandling": "Administrative handling",
+      "pricing": "Pricing Breakdown",
+      "baseRegistration": "Base Registration",
+      "studyMaterials": "Study Materials",
+      "included": "Included",
+      "total": "Total",
+      "drivingHoursNote": "Driving hours billed separately.",
+      "priceGuarantee": "Fixed base fee guaranteed for 12 months.",
+      "registrationComplete": "Your registration has been successfully submitted."
+    },
     "back": "Back",
-    "next": "Next",
+    "next": "Continue",
     "progress": "Progress",
     "validation": {
       "branchRequired": "Please select a location.",
@@ -221,41 +450,61 @@
       "emailRequired": "Email is required.",
       "emailInvalid": "Please enter a valid email address.",
       "phoneRequired": "Phone number is required.",
-      "privacyRequired": "You must agree to the privacy policy."
+      "privacyRequired": "You must agree to the privacy policy.",
+      "submitError": "Registration could not be submitted. Please try again.",
+      "networkError": "Connection error. Please check your internet and try again."
     }
   },
   "impressum": {
+    "meta": {
+      "title": "Imprint",
+      "description": "Legal notice of BA Fahrschule — information according to § 5 TMG."
+    },
     "title": "Legal Notice",
-    "companyName": "BA Fahrschule GmbH",
-    "represented": "Represented by",
-    "representedValue": "Max Mustermann, Managing Director",
-    "addressLabel": "Address",
-    "addressValue": "Musterstraße 1\n99084 Erfurt\nGermany",
+    "legalBasis": "Information according to § 5 TMG",
+    "companyName": "BA Bildungsakademie GmbH",
+    "represented": "Managing Director",
+    "representedValue": "Benjamin Anthony",
+    "addressLabel": "Registered Office",
+    "addressValue": "Leipziger Platz 15\n10117 Berlin\nGermany",
     "contactLabel": "Contact",
-    "phone": "Phone: +49 123 456 7890",
-    "email": "Email: info@ba-fahrschule.de",
+    "phone": "Phone: +49 361 7101 4601",
+    "fax": "Fax: +49 361 7101 4602",
+    "email": "Email: service@ba-fahrschule.de",
     "registerLabel": "Commercial Register",
-    "registerValue": "District Court Erfurt, HRB 12345",
+    "registerValue": "District Court Berlin (Charlottenburg), HRB 282336",
     "vatLabel": "VAT ID",
-    "vatValue": "DE 123 456 789",
+    "vatValue": "DE815748199",
     "responsibleLabel": "Responsible for Content",
-    "responsibleValue": "Max Mustermann\nMusterstraße 1\n99084 Erfurt",
+    "responsibleValue": "Benjamin Anthony\nMittelhäuser Straße 70\n99089 Erfurt",
+    "trainingLabel": "Training Location",
+    "trainingValue": "Berliner Platz 7\n99091 Erfurt",
+    "certifierLabel": "Certification",
+    "certifierValue": "GUT Certifizierungsgesellschaft für Managementsysteme mbH\nEichenstraße 3b, 12435 Berlin",
     "disputeLabel": "Dispute Resolution",
-    "disputeValue": "The European Commission provides a platform for online dispute resolution (OS). We are not willing or obliged to participate in dispute resolution proceedings before a consumer arbitration board."
+    "disputeValue": "The European Commission provides a platform for online dispute resolution (OS): https://ec.europa.eu/consumers/odr\n\nWe are not willing or obliged to participate in dispute resolution proceedings before a consumer arbitration board.",
+    "liabilityLabel": "Liability Notice",
+    "liabilityValue": "Despite careful content control, we assume no liability for the content of external links. The operators of the linked pages are solely responsible for their content."
   },
   "datenschutz": {
+    "meta": {
+      "title": "Privacy Policy",
+      "description": "Privacy policy of BA Fahrschule — information about how we handle your data."
+    },
     "title": "Privacy Policy",
-    "intro": "The protection of your personal data is of particular concern to us. We process your data exclusively on the basis of legal provisions (GDPR, TKG 2003).",
+    "intro": "The protection of your personal data is of particular concern to us. This privacy policy applies to the domains ba-fahrschule.de and ba-bildungsakademie.de including all subdomains. We process your data exclusively on the basis of legal provisions (GDPR).",
     "section1Title": "1. Data Controller",
-    "section1Content": "The party responsible for data processing on this website is:\n\nBA Fahrschule GmbH\nMusterstraße 1\n99084 Erfurt\nEmail: info@ba-fahrschule.de\nPhone: +49 123 456 7890",
+    "section1Content": "The party responsible for data processing on this website is:\n\nBA Bildungsakademie GmbH\nLeipziger Platz 15\n10117 Berlin\n\nPhone: +49 361 7101 4601\nFax: +49 361 7101 4602\nEmail: service@ba-fahrschule.de",
     "section2Title": "2. Collection and Storage of Personal Data",
-    "section2Content": "When visiting our website, information of a general nature is automatically collected. This information (server log files) includes the type of web browser, the operating system used, the domain name of your Internet service provider, and similar.",
-    "section3Title": "3. Contact Form",
-    "section3Content": "If you send us inquiries via the contact form, your details from the inquiry form including the contact details you provided will be stored for the purpose of processing the inquiry and for follow-up questions.",
+    "section2Content": "When visiting our website, information of a general nature is automatically collected. This information (server log files) includes the type of web browser, the operating system used, the domain name of your Internet service provider, the time of access, and similar.\n\nThis data cannot be attributed to specific persons and is evaluated exclusively for statistical purposes to ensure trouble-free operation and to improve our offering.",
+    "section3Title": "3. Contact Form & Registration",
+    "section3Content": "If you send us inquiries via the contact form or online registration form, your details including the contact information you provided will be stored for the purpose of processing the inquiry and for follow-up questions.\n\nThe data is stored until you request deletion, withdraw your consent to storage, or the purpose for data storage ceases to apply.",
     "section4Title": "4. Cookies",
-    "section4Content": "Our website uses cookies. Cookies are text files stored in the internet browser or by the internet browser on the user's computer system. You can configure your browser settings according to your preferences.",
-    "section5Title": "5. Your Rights",
-    "section5Content": "You generally have the rights to information, correction, deletion, restriction, data portability, revocation, and objection. If you believe that the processing of your data violates data protection law, you can file a complaint with the supervisory authority."
+    "section4Content": "Our website uses cookies. These are text files stored in or by the internet browser on your computer system.\n\nWe use session cookies for basic functionality and persistent cookies for recognition. You can configure your browser settings according to your preferences and, for example, decline or restrict the acceptance of cookies.\n\nNecessary cookies are set on the basis of Art. 6 (1) lit. f GDPR. Analytics and marketing cookies are only set with your explicit consent.",
+    "section5Title": "5. Embedded Content",
+    "section5Content": "Our website uses YouTube plugins. When you visit a page with a YouTube plugin, a connection is established to YouTube servers. YouTube receives information about which pages you visit.\n\nIf you are logged into your YouTube account, YouTube may associate your browsing behavior with your personal profile. You can prevent this by logging out of your YouTube account before visiting our website.",
+    "section6Title": "6. Your Rights",
+    "section6Content": "You have the following rights:\n\n• Information about your data stored with us and its processing (Art. 15 GDPR)\n• Correction of inaccurate personal data (Art. 16 GDPR)\n• Deletion of your data stored with us (Art. 17 GDPR)\n• Restriction of data processing (Art. 18 GDPR)\n• Data portability (Art. 20 GDPR)\n• Objection to the processing of your data (Art. 21 GDPR)\n\nIf you believe that the processing of your data violates data protection law, you can file a complaint with the competent supervisory authority.\n\nFor information and suggestions on data protection, please contact us at service@ba-fahrschule.de."
   },
   "cookie": {
     "title": "Cookie Settings",
@@ -275,13 +524,149 @@
     "learnMore": "Learn More",
     "getStarted": "Get Started",
     "from": "from",
-    "perUnit": "per unit"
+    "perUnit": "per unit",
+    "mapUnavailable": "Map unavailable",
+    "mapUnavailableNoLocations": "Map unavailable — no locations with coordinates"
   },
   "validation": {
     "required": "This field is required.",
     "emailInvalid": "Please enter a valid email address.",
     "nameRequired": "Name is required.",
+    "firstNameRequired": "First name is required.",
+    "lastNameRequired": "Last name is required.",
     "messageRequired": "Message is required.",
     "subjectRequired": "Please select a subject."
+  },
+  "successStories": {
+    "title": "Our Students' Success Stories",
+    "subtitle": "Read what our graduates say about their experience at BA Fahrschule",
+    "heroTitle": "Success Stories",
+    "heroSubtitle": "Real stories from real students — shared anonymously to inspire others",
+    "viewAll": "View all stories",
+    "classLabel": "Class",
+    "imageAlt": "Success story",
+    "noStories": "No success stories yet.",
+    "pageTitle": "Success Stories | BA Fahrschule",
+    "pageDescription": "Read the success stories of our driving school students and get inspired"
+  },
+  "theorySchedule": {
+    "meta": {
+      "title": "Theory Schedule",
+      "description": "Current theory lesson schedule at BA Driving School — join anytime. All locations and sessions at a glance."
+    },
+    "title": "Theory Lessons",
+    "subtitle": "Our current theory schedule — join anytime",
+    "allBranches": "All Locations",
+    "topicLabel": "Topic",
+    "grundstoff": "Basic Material",
+    "zusatzstoffB": "Class B Specific",
+    "zusatzstoffA": "Class A Specific",
+    "kompaktkurs": "Intensive Course",
+    "infoTitle": "How do theory lessons work?",
+    "infoText": "The 14 topics are taught in a continuous cycle. You can join at any time and complete the topics in any order. For a Class B license you need 14 double lessons (90 minutes each).",
+    "noSessions": "No theory sessions currently scheduled.",
+    "viewFullSchedule": "View full theory schedule",
+    "viewSchedule": "View schedule",
+    "upcomingSessions": "Upcoming Sessions",
+    "pageTitle": "Theory Schedule",
+    "pageSubtitle": "Choose your course and see the full schedule",
+    "noCourses": "No theory courses currently available.",
+    "card": {
+      "nextSession": "Next session",
+      "topics": "Topics",
+      "every": "Every",
+      "weeks": "weeks",
+      "weekly": "Weekly",
+      "biweekly": "Every 2 weeks",
+      "topicsPerDay": "{count} topics per session",
+      "sessionsInCycle": "{count} topics in cycle"
+    },
+    "detail": {
+      "backToCourses": "Back to overview",
+      "courseSchedule": "Course Schedule",
+      "fullCycleFrom": "Full cycle from",
+      "topicsPerSession": "Topics per session",
+      "totalTopics": "Total topics",
+      "interval": "Repeat",
+      "showNextCycle": "Show next cycle",
+      "hideNextCycle": "Hide next cycle"
+    },
+    "days": {
+      "0": "Monday",
+      "1": "Tuesday",
+      "2": "Wednesday",
+      "3": "Thursday",
+      "4": "Friday",
+      "5": "Saturday",
+      "6": "Sunday"
+    },
+    "daysShort": {
+      "0": "Mon",
+      "1": "Tue",
+      "2": "Wed",
+      "3": "Thu",
+      "4": "Fri",
+      "5": "Sat",
+      "6": "Sun"
+    }
+  },
+  "checklist": {
+    "meta": {
+      "title": "Document Checklist",
+      "description": "Which documents do you need for your driving license? Our interactive checklist helps you."
+    },
+    "title": "Document Checklist",
+    "subtitle": "What documents do you need for your driving license? Select your class and check off what you already have.",
+    "selectClass": "Select license class",
+    "classesIncluded": "Classes",
+    "requiredDocuments": "Required documents",
+    "additionalDocuments": "Additional documents",
+    "progress": "{checked} of {total} documents",
+    "complete": "All documents complete! You can now register.",
+    "print": "Print checklist",
+    "printTitle": "Document Checklist",
+    "printCreatedAt": "Created on",
+    "printComplete": "complete",
+    "printRequired": "Required Documents",
+    "printAdditional": "Additional Documents",
+    "printNote": "Note:",
+    "printNoteText": "Please make sure all documents are current and complete. Your driving school will be happy to help with the application.",
+    "printAdditionalLabel": "(additional)",
+    "printClasses": "Classes:",
+    "infoTitle": "Note",
+    "infoText": "Processing time at the traffic authority is approx. 4-8 weeks. Make sure all documents are current and complete. Your driving school will be happy to help with the application.",
+    "categories": {
+      "pkw": "Car (B, B197, BA)",
+      "bf17": "Accompanied Driving (BF17)",
+      "anhaenger": "Trailer (BE, B96)",
+      "motorrad": "Motorcycle (A, A1, A2, AM)",
+      "mofa": "Moped",
+      "lkw": "Truck (C, C1, CE, C1E)",
+      "bus": "Bus (D, D1, DE, D1E)",
+      "traktor": "Tractor (L, T)"
+    },
+    "items": {
+      "ausweis": "ID card or passport (copy, both sides)",
+      "passbild": "Biometric passport photo (35 × 45 mm)",
+      "erstehilfe": "First aid course certificate (9 teaching units)",
+      "sehtest": "Vision test certificate (max. 2 years old)",
+      "fahrschule": "Driving school registration confirmation",
+      "bf17Begleitausweis": "Accompanying person's ID card (copy)",
+      "bf17BegleitFs": "Accompanying person's driving license (copy)",
+      "bf17Einverstaendnis": "Consent form with accompanying person's details",
+      "vorbesitzB": "Existing Class B license required",
+      "aerztlich": "Medical fitness certificate (max. 1 year old)",
+      "augenaerztlich": "Ophthalmological assessment (max. 2 years old)",
+      "vorbesitzBLkw": "Existing Class B license required",
+      "fqn": "Driver Qualification Certificate (FQN) for professional drivers",
+      "psycho": "Performance psychology assessment (from age 50)"
+    },
+    "notes": {
+      "sehtestNote": "The vision test can be done at any optician or ophthalmologist. Cost: approx. €7.",
+      "aerztlichNote": "The medical examination must be performed by a doctor of your choice. It includes a general physical and mental fitness assessment.",
+      "augenaerztlichNote": "For truck and bus licenses, the vision test must be performed by an ophthalmologist or occupational physician. Stricter requirements than the standard vision test.",
+      "fqnNote": "Only required if you intend to work commercially as a professional driver. Basic qualification or accelerated basic qualification.",
+      "psychoNote": "From the age of 50, an additional performance psychology assessment is required for bus licenses."
+    }
   }
 }

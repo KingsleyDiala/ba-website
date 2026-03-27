@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import Image from "next/image";
 import { AnimatedSection } from "@/components/shared/animated-section";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -19,50 +20,13 @@ import {
   PiStar,
 } from "react-icons/pi";
 import type { IconType } from "react-icons";
+import { FALLBACK_COURSES, type CourseDisplay } from "@/lib/course-mapper";
 
 /* ------------------------------------------------------------------ */
 /* Course data                                                        */
 /* ------------------------------------------------------------------ */
 
-type Course = {
-  classId: string;
-  name: string;
-  description: string;
-  category: "car" | "motorcycle" | "truck" | "bus";
-  baseFee: number;
-  perLesson: number;
-  theory: number;
-  highway: number;
-  rural: number;
-  night: number;
-  transmission?: "manual" | "automatic" | "both";
-  popular?: boolean;
-};
-
-const courses: Course[] = [
-  // PKW
-  { classId: "B", name: "Klasse B", description: "PKW-Führerschein", category: "car", baseFee: 299, perLesson: 65, theory: 14, highway: 4, rural: 5, night: 3, transmission: "manual", popular: true },
-  { classId: "BA", name: "Klasse BA", description: "PKW mit Automatikgetriebe", category: "car", baseFee: 299, perLesson: 65, theory: 14, highway: 4, rural: 5, night: 3, transmission: "automatic" },
-  { classId: "B197", name: "Klasse B197", description: "PKW mit Schalt- und Automatikgetriebe", category: "car", baseFee: 299, perLesson: 65, theory: 14, highway: 4, rural: 5, night: 3, transmission: "both" },
-  { classId: "BF17", name: "Klasse BF17", description: "Begleitetes Fahren ab 17", category: "car", baseFee: 299, perLesson: 65, theory: 14, highway: 4, rural: 5, night: 3, transmission: "manual" },
-  { classId: "BE", name: "Klasse BE", description: "PKW mit Anhänger bis 7.000 kg", category: "car", baseFee: 299, perLesson: 65, theory: 0, highway: 1, rural: 3, night: 1 },
-  { classId: "B96", name: "Klasse B96", description: "PKW mit Anhänger bis 4.250 kg", category: "car", baseFee: 299, perLesson: 65, theory: 2, highway: 0, rural: 0, night: 0 },
-  // Motorrad
-  { classId: "A", name: "Klasse A", description: "Motorradführerschein für unbegrenzte Leistung", category: "motorcycle", baseFee: 299, perLesson: 65, theory: 16, highway: 4, rural: 5, night: 3 },
-  { classId: "A1", name: "Klasse A1", description: "Motorradführerschein bis 125 cm³", category: "motorcycle", baseFee: 299, perLesson: 65, theory: 16, highway: 4, rural: 5, night: 3 },
-  { classId: "A2", name: "Klasse A2", description: "Motorradführerschein bis 35 kW", category: "motorcycle", baseFee: 299, perLesson: 65, theory: 16, highway: 4, rural: 5, night: 3 },
-  { classId: "AM", name: "Klasse AM", description: "Rollerschein bis 45 km/h", category: "motorcycle", baseFee: 299, perLesson: 65, theory: 14, highway: 0, rural: 0, night: 0 },
-  { classId: "MO", name: "Mofa", description: "Mofa-Führerschein", category: "motorcycle", baseFee: 299, perLesson: 65, theory: 6, highway: 0, rural: 0, night: 0 },
-  // LKW
-  { classId: "C", name: "Klasse C", description: "LKW-Führerschein", category: "truck", baseFee: 399, perLesson: 115, theory: 16, highway: 2, rural: 5, night: 3 },
-  { classId: "C1", name: "Klasse C1", description: "LKW bis 7,5 t", category: "truck", baseFee: 399, perLesson: 115, theory: 12, highway: 1, rural: 3, night: 1 },
-  { classId: "CE", name: "Klasse CE", description: "LKW mit Anhänger", category: "truck", baseFee: 399, perLesson: 115, theory: 4, highway: 2, rural: 5, night: 3 },
-  { classId: "C1E", name: "Klasse C1E", description: "LKW bis 7,5 t mit Anhänger", category: "truck", baseFee: 399, perLesson: 115, theory: 4, highway: 1, rural: 3, night: 1 },
-  // Bus
-  { classId: "D", name: "Klasse D", description: "Bus-Führerschein", category: "bus", baseFee: 449, perLesson: 125, theory: 24, highway: 4, rural: 8, night: 4 },
-  { classId: "D1", name: "Klasse D1", description: "Kleinbus bis 16 Plätze", category: "bus", baseFee: 449, perLesson: 125, theory: 16, highway: 2, rural: 4, night: 2 },
-  { classId: "DE", name: "Klasse DE", description: "Bus mit Anhänger", category: "bus", baseFee: 449, perLesson: 125, theory: 4, highway: 2, rural: 4, night: 2 },
-];
+export type { CourseDisplay };
 
 type CategoryKey = "car" | "motorcycle" | "truck" | "bus";
 
@@ -107,7 +71,7 @@ function CategoryPills({
             key={pill.value}
             onClick={() => onChange(pill.value)}
             className={cn(
-              "inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-all duration-200",
+              "inline-flex h-10 items-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium transition-all duration-200 sm:px-5",
               isActive
                 ? "bg-white font-bold text-primary shadow-lg ring-2 ring-white"
                 : "border border-white/10 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20"
@@ -140,7 +104,7 @@ function TransmissionBadge({ type }: { type: "manual" | "automatic" | "both" }) 
   );
 }
 
-function CourseCard({ course }: { course: Course }) {
+function CourseCard({ course }: { course: CourseDisplay }) {
   const t = useTranslations("courses");
   const catIcon = categoryMeta.find((c) => c.key === course.category);
   const CatIcon = catIcon?.icon ?? PiCar;
@@ -162,7 +126,7 @@ function CourseCard({ course }: { course: Course }) {
       )}
 
       {/* Card top */}
-      <div className="flex items-start justify-between p-5 pb-0">
+      <div className="flex items-start justify-between p-4 pb-0 sm:p-5 sm:pb-0">
         <div className="space-y-1">
           {course.transmission && (
             <TransmissionBadge type={course.transmission} />
@@ -177,12 +141,12 @@ function CourseCard({ course }: { course: Course }) {
       </div>
 
       {/* Description */}
-      <p className="px-5 pt-1 text-sm text-muted-foreground">
+      <p className="px-4 pt-1 text-sm text-muted-foreground sm:px-5">
         {course.description}
       </p>
 
       {/* Features */}
-      <div className="flex flex-1 flex-col px-5 pt-4">
+      <div className="flex flex-1 flex-col px-4 pt-4 sm:px-5">
         <ul className="space-y-2">
           {features.map((f) => {
             const FIcon = f.icon;
@@ -197,7 +161,7 @@ function CourseCard({ course }: { course: Course }) {
       </div>
 
       {/* Price section */}
-      <div className="mt-4 border-t border-border p-5 pt-4">
+      <div className="mt-4 border-t border-border p-4 pt-4 sm:p-5 sm:pt-4">
         <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
           {t("baseFee")}
         </p>
@@ -228,12 +192,20 @@ function CourseCard({ course }: { course: Course }) {
 /* Category Section                                                   */
 /* ------------------------------------------------------------------ */
 
-function CategorySection({ categoryKey }: { categoryKey: CategoryKey }) {
+function CategorySection({
+  categoryKey,
+  courses,
+}: {
+  categoryKey: CategoryKey;
+  courses: CourseDisplay[];
+}) {
   const tc = useTranslations("courses.categories");
   const td = useTranslations("courses.categoryDescriptions");
   const catMeta = categoryMeta.find((c) => c.key === categoryKey);
   const CatIcon = catMeta?.icon ?? PiCar;
   const categoryCourses = courses.filter((c) => c.category === categoryKey);
+
+  if (categoryCourses.length === 0) return null;
 
   return (
     <section id={categoryKey}>
@@ -243,7 +215,7 @@ function CategorySection({ categoryKey }: { categoryKey: CategoryKey }) {
             <CatIcon className="size-5 text-primary" />
           </div>
           <div>
-            <h2 className="text-2xl font-bold text-foreground md:text-3xl">
+            <h2 className="text-xl font-bold text-foreground sm:text-2xl md:text-3xl">
               {tc(categoryKey)}
             </h2>
             <p className="text-sm text-muted-foreground">
@@ -253,7 +225,7 @@ function CategorySection({ categoryKey }: { categoryKey: CategoryKey }) {
         </div>
       </AnimatedSection>
 
-      <div className="grid grid-cols-1 gap-8 md:grid-cols-2 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2 lg:gap-8 xl:grid-cols-3">
         {categoryCourses.map((course, index) => (
           <AnimatedSection key={course.classId} delay={0.05 * index}>
             <CourseCard course={course} />
@@ -268,8 +240,16 @@ function CategorySection({ categoryKey }: { categoryKey: CategoryKey }) {
 /* Main export — CourseTabs                                           */
 /* ------------------------------------------------------------------ */
 
-export function CourseTabs() {
+export function CourseTabs({
+  courses,
+  heroImageUrl,
+}: {
+  courses?: CourseDisplay[];
+  heroImageUrl?: string;
+}) {
   const [activeCategory, setActiveCategory] = useState<"all" | CategoryKey>("all");
+
+  const allCourses = courses && courses.length > 0 ? courses : FALLBACK_COURSES;
 
   const visibleCategories =
     activeCategory === "all"
@@ -279,8 +259,23 @@ export function CourseTabs() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-foreground/90 to-primary/80 py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
+      <section className={cn("relative overflow-hidden min-h-[280px] py-16 sm:min-h-[340px] sm:py-20", heroImageUrl ? "bg-foreground" : "bg-linear-to-br from-foreground/90 to-primary/80")}>
+        {/* Background image (if available) */}
+        {heroImageUrl && (
+          <Image
+            src={heroImageUrl}
+            alt="BA Fahrschule Führerscheinklassen"
+            fill
+            className="object-cover"
+            priority
+          />
+        )}
+        {/* Gradient overlay (ensures text readability when image is present) */}
+        {heroImageUrl && (
+          <div className="absolute inset-0 bg-linear-to-br from-foreground/85 to-primary/75" />
+        )}
+
+        <div className="relative z-10 mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
           <AnimatedSection>
             <CoursesHeroContent />
           </AnimatedSection>
@@ -297,7 +292,7 @@ export function CourseTabs() {
       <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-7xl space-y-20 px-4 sm:px-6 lg:px-8">
           {visibleCategories.map((cat) => (
-            <CategorySection key={cat} categoryKey={cat} />
+            <CategorySection key={cat} categoryKey={cat} courses={allCourses} />
           ))}
         </div>
       </section>
@@ -310,10 +305,10 @@ function CoursesHeroContent() {
   const t = useTranslations("courses.hero");
   return (
     <>
-      <h1 className="text-4xl font-black text-white md:text-5xl lg:text-6xl">
+      <h1 className="text-3xl font-black text-white sm:text-4xl md:text-5xl lg:text-6xl">
         {t("title")}
       </h1>
-      <p className="mx-auto mt-4 max-w-2xl text-lg font-medium text-white/90 md:text-xl">
+      <p className="mx-auto mt-4 max-w-2xl text-base font-medium text-white/90 sm:text-lg md:text-xl">
         {t("subtitle")}
       </p>
     </>

@@ -9,10 +9,12 @@
  */
 
 const API_BASE = process.env.API_URL || "http://localhost:8000/api/v1";
+const isDev = process.env.NODE_ENV === "development";
 
 /**
  * Fetch from the public website API (server-side only).
  * Uses Next.js ISR via the `next` fetch options.
+ * In development, caching is disabled (revalidate: 0) for fresh data.
  */
 export async function fetchPublic<T>(
   path: string,
@@ -21,14 +23,15 @@ export async function fetchPublic<T>(
   try {
     const res = await fetch(`${API_BASE}/website/public${path}`, {
       next: {
-        revalidate: options?.revalidate ?? 3600,
+        revalidate: isDev ? 0 : (options?.revalidate ?? 3600),
         tags: options?.tags,
       },
     });
     if (!res.ok) return null;
     const json = await res.json();
     return json.data ?? json;
-  } catch {
+  } catch (error) {
+    console.error(`[API] Failed to fetch ${path}:`, error instanceof Error ? error.message : error);
     return null;
   }
 }
@@ -53,7 +56,8 @@ export async function postPublic<T>(
       data: json.data,
       message: json.message,
     };
-  } catch {
-    return { success: false, message: "Network error" };
+  } catch (error) {
+    console.error(`[API] Failed to POST ${path}:`, error instanceof Error ? error.message : error);
+    return { success: false, message: "Network error connecting to API" };
   }
 }

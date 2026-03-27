@@ -1,14 +1,9 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { motion } from "motion/react";
 import { AnimatedSection } from "@/components/shared/animated-section";
-import {
-  Card,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-} from "@/components/ui/card";
-import { PiGraduationCap, PiCar, PiClock, PiTrophy } from "react-icons/pi";
+import { PiGraduationCap, PiCar, PiClock, PiTrophy, PiTranslate, PiMapPinArea } from "react-icons/pi";
 
 const features = [
   {
@@ -27,6 +22,14 @@ const features = [
     key: "success" as const,
     icon: PiTrophy,
   },
+  {
+    key: "multilingual" as const,
+    icon: PiTranslate,
+  },
+  {
+    key: "locations" as const,
+    icon: PiMapPinArea,
+  },
 ];
 
 export function WhyUsSection() {
@@ -44,24 +47,30 @@ export function WhyUsSection() {
           </p>
         </AnimatedSection>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:mt-16">
+        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
           {features.map((feature, index) => {
             const Icon = feature.icon;
             return (
-              <AnimatedSection key={feature.key} delay={0.1 * index}>
-                <Card className="group/feature h-full rounded-xl border border-border transition-shadow duration-300 hover:shadow-lg">
-                  <CardHeader>
-                    <div className="mb-3 flex size-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                      <Icon className="size-6" />
-                    </div>
-                    <CardTitle className="text-lg font-bold">
-                      {t(`${feature.key}.title`)}
-                    </CardTitle>
-                    <CardDescription className="text-sm leading-relaxed">
-                      {t(`${feature.key}.description`)}
-                    </CardDescription>
-                  </CardHeader>
-                </Card>
+              <AnimatedSection key={feature.key} delay={0.15 * index}>
+                <motion.div
+                  className="flex h-full flex-col items-center rounded-xl border border-border bg-card p-8 text-center shadow-sm transition-shadow duration-300 hover:shadow-md"
+                  whileHover={{ y: -6 }}
+                  transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                >
+                  <motion.div
+                    className="mb-6 flex size-16 items-center justify-center rounded-full bg-primary/10 text-primary"
+                    whileHover={{ scale: 1.1, rotate: 5 }}
+                    transition={{ type: "spring", stiffness: 400, damping: 15 }}
+                  >
+                    <Icon className="size-8" />
+                  </motion.div>
+                  <h3 className="text-lg font-bold text-foreground">
+                    {t(`${feature.key}.title`)}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    {t(`${feature.key}.description`)}
+                  </p>
+                </motion.div>
               </AnimatedSection>
             );
           })}

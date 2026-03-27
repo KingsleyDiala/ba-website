@@ -27,7 +27,7 @@ export function WhatsAppButton({
       rel="noopener noreferrer"
       aria-label="WhatsApp"
       className={cn(
-        "fixed bottom-6 right-6 z-50 flex size-14 items-center justify-center rounded-full shadow-lg transition-shadow hover:shadow-xl",
+        "fixed bottom-4 right-4 z-50 flex size-14 items-center justify-center rounded-full shadow-lg transition-shadow hover:shadow-xl sm:bottom-6 sm:right-6",
         "bg-[#25D366] text-white"
       )}
       initial={{ scale: 0, opacity: 0 }}

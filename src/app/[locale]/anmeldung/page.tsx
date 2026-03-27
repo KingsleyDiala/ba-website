@@ -1,7 +1,20 @@
-import { setRequestLocale } from "next-intl/server";
-import { getTranslations } from "next-intl/server";
-import { AnimatedSection } from "@/components/shared/animated-section";
+import { setRequestLocale, getTranslations } from "next-intl/server";
 import { RegistrationWizard } from "@/components/forms/registration-wizard";
+import { fetchPublic } from "@/lib/api";
+import { buildMetadata } from "@/lib/seo";
+import { mergeApiCourses } from "@/lib/course-mapper";
+import type { Branch, Course } from "@/types/api";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "registration" });
+  return buildMetadata({
+    title: t("meta.title"),
+    description: t("meta.description"),
+    locale,
+    path: "/anmeldung",
+  });
+}
 
 export default async function RegistrationPage({
   params,
@@ -11,25 +24,25 @@ export default async function RegistrationPage({
   const { locale } = await params;
   setRequestLocale(locale);
 
-  const t = await getTranslations("registration");
+  // Fetch branches and courses in parallel
+  const [apiBranches, apiCourses] = await Promise.all([
+    fetchPublic<Branch[]>("/branches", { tags: ["branches"] }),
+    fetchPublic<Course[]>("/courses", { tags: ["courses"] }),
+  ]);
+
+  const branchOptions = apiBranches
+    ? apiBranches.map((b) => ({
+        value: b.id,
+        label: b.name,
+      }))
+    : undefined;
+
+  const courses = apiCourses ? mergeApiCourses(apiCourses) : undefined;
 
   return (
     <section className="py-16 sm:py-24">
-      <div className="mx-auto max-w-2xl px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <AnimatedSection className="text-center">
-          <h1 className="text-3xl font-bold text-foreground sm:text-4xl">
-            {t("title")}
-          </h1>
-          <p className="mx-auto mt-4 max-w-xl text-base text-muted-foreground">
-            {t("subtitle")}
-          </p>
-        </AnimatedSection>
-
-        {/* Wizard */}
-        <div className="mt-10">
-          <RegistrationWizard />
-        </div>
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <RegistrationWizard branches={branchOptions} courses={courses} />
       </div>
     </section>
   );

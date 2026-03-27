@@ -1,16 +1,5 @@
-import createMiddleware from "next-intl/middleware";
-import { routing } from "./i18n/routing";
+import { proxy, config as proxyConfig } from "./proxy";
 
-export default createMiddleware(routing);
+export default proxy;
 
-export const config = {
-  matcher: [
-    // Match all pathnames except for
-    // - /api (API routes)
-    // - /_next (Next.js internals)
-    // - /_vercel (Vercel internals)
-    // - /monitoring (Sentry tunnel)
-    // - Static files (e.g. /favicon.ico, /robots.txt, /sitemap.xml)
-    "/((?!api|_next|_vercel|monitoring|.*\\..*).*)",
-  ],
-};
+export const config = proxyConfig;

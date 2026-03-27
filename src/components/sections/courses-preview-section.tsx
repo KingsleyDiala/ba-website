@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { motion } from "motion/react";
 import { AnimatedSection } from "@/components/shared/animated-section";
 import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -35,19 +36,28 @@ export function CoursesPreviewSection() {
             const Icon = category.icon;
             return (
               <AnimatedSection key={category.key} delay={0.1 * index}>
-                <Card className="group h-full rounded-xl border border-border text-center transition-shadow duration-300 hover:shadow-lg">
-                  <CardHeader className="flex flex-col items-center">
-                    <div className="flex size-12 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-                      <Icon className="size-7" />
-                    </div>
-                    <CardTitle className="mt-4 text-xl">
-                      {tc(category.key)}
-                    </CardTitle>
-                    <p className="text-sm text-muted-foreground">
-                      {category.classes}
-                    </p>
-                  </CardHeader>
-                </Card>
+                <motion.div
+                  whileHover={{ y: -6 }}
+                  transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                >
+                  <Card className="group h-full rounded-xl border border-border text-center transition-shadow duration-300 hover:shadow-lg">
+                    <CardHeader className="flex flex-col items-center">
+                      <motion.div
+                        className="flex size-12 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground"
+                        whileHover={{ scale: 1.1 }}
+                        transition={{ type: "spring", stiffness: 400, damping: 15 }}
+                      >
+                        <Icon className="size-7" />
+                      </motion.div>
+                      <CardTitle className="mt-4 text-xl">
+                        {tc(category.key)}
+                      </CardTitle>
+                      <p className="text-sm text-muted-foreground">
+                        {category.classes}
+                      </p>
+                    </CardHeader>
+                  </Card>
+                </motion.div>
               </AnimatedSection>
             );
           })}
