@@ -8,7 +8,8 @@
  * which call these functions on the server.
  */
 
-const API_BASE = process.env.API_URL || "http://localhost:8000/api/v1";
+const rawUrl = process.env.API_URL || "http://localhost:8000/api/v1";
+const API_BASE = rawUrl.startsWith("http") ? rawUrl : `https://${rawUrl}`;
 const isDev = process.env.NODE_ENV === "development";
 
 /**
