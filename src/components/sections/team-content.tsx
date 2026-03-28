@@ -114,7 +114,7 @@ function FilterPill({
       type="button"
       onClick={onClick}
       className={cn(
-        "relative flex h-9 items-center gap-2 rounded-lg px-4 text-sm font-medium transition-colors",
+        "relative flex min-h-11 items-center gap-2 rounded-lg px-4 text-base font-medium transition-colors",
         active
           ? "text-primary-foreground"
           : "border border-border bg-card text-foreground hover:border-primary/40"

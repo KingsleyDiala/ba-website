@@ -64,10 +64,10 @@ export function WhyUsSection() {
                   >
                     <Icon className="size-8" />
                   </motion.div>
-                  <h3 className="text-lg font-bold text-foreground">
+                  <h3 className="text-xl font-bold text-foreground">
                     {t(`${feature.key}.title`)}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  <p className="mt-2 text-base leading-relaxed text-muted-foreground">
                     {t(`${feature.key}.description`)}
                   </p>
                 </motion.div>

@@ -79,7 +79,7 @@ export function TheorySchedulePreview({
             {courses.map((course, i) => (
               <div
                 key={course.id}
-                className="w-[calc(100vw-48px)] shrink-0 snap-start first:scroll-ml-4 sm:w-[360px] sm:first:scroll-ml-6 lg:w-[380px] lg:first:scroll-ml-0"
+                className="w-[calc(100vw-40px)] shrink-0 snap-start first:scroll-ml-4 sm:w-[360px] sm:first:scroll-ml-6 lg:w-[380px] lg:first:scroll-ml-0"
               >
                 <TheoryCourseCard course={course} index={i} />
               </div>

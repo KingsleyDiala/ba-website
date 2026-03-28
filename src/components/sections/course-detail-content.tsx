@@ -103,7 +103,7 @@ function DayRow({
           <span className="text-sm font-bold leading-none text-primary">
             {String(d.getDate()).padStart(2, "0")}
           </span>
-          <span className="text-[10px] font-medium uppercase text-primary/70">
+          <span className="text-xs font-medium uppercase text-primary/70">
             {months[d.getMonth()]}
           </span>
         </div>
@@ -111,8 +111,8 @@ function DayRow({
           <span className="text-sm font-medium text-foreground">
             {t(`daysShort.${mappedDay}`)}, {String(d.getDate()).padStart(2, "0")}. {months[d.getMonth()]}
           </span>
-          <span className="flex items-center gap-1 text-xs text-muted-foreground">
-            <PiClock className="size-3" />
+          <span className="flex items-center gap-1 text-sm text-muted-foreground">
+            <PiClock className="size-3.5" />
             {first.start_time} – {first.end_time}
           </span>
         </div>
@@ -124,14 +124,14 @@ function DayRow({
           const title = session.topic_title[locale] || session.topic_title["de"] || "";
           return (
             <div key={session.topic_number} className="flex items-start gap-2 sm:items-center">
-              <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-md bg-muted text-xs font-bold text-foreground sm:size-7">
+              <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-md bg-muted text-xs font-bold text-foreground sm:size-8">
                 {session.topic_number}
               </span>
-              <span className="min-w-0 flex-1 text-[13px] leading-snug text-foreground sm:text-sm">
+              <span className="min-w-0 flex-1 text-sm leading-snug text-foreground sm:text-sm">
                 {title}
               </span>
               <span
-                className={`hidden shrink-0 rounded-full px-2 py-0.5 text-[10px] font-medium sm:inline-flex ${
+                className={`hidden shrink-0 rounded-full px-2 py-0.5 text-xs font-medium sm:inline-flex ${
                   session.topic_type === "grundstoff"
                     ? "bg-primary/10 text-primary"
                     : "bg-teal-500/10 text-teal-600 dark:text-teal-400"
@@ -262,14 +262,14 @@ export function CourseDetailContent({
                   <h1 className="truncate text-lg font-bold text-foreground sm:text-xl lg:text-2xl">
                     {isKompaktkurs ? course.name : t("detail.courseSchedule")}
                   </h1>
-                  <div className="mt-0.5 flex items-center gap-1.5 text-xs text-muted-foreground sm:mt-1 sm:gap-2 sm:text-sm">
+                  <div className="mt-0.5 flex items-center gap-1.5 text-sm text-muted-foreground sm:mt-1 sm:gap-2 sm:text-sm">
                     <PiMapPin className="size-3.5 shrink-0 sm:size-4" />
                     <span className="truncate">{course.branch_name}</span>
                   </div>
                 </div>
               </div>
               {course.instructor && (
-                <div className="flex items-center gap-1.5 text-xs text-muted-foreground sm:text-sm">
+                <div className="flex items-center gap-1.5 text-sm text-muted-foreground sm:text-sm">
                   <PiUser className="size-3.5 shrink-0 sm:size-4" />
                   <span className="truncate">{course.instructor}</span>
                 </div>
@@ -277,7 +277,7 @@ export function CourseDetailContent({
             </div>
 
             {/* Stats bar — scrollable on mobile */}
-            <div className="-mx-px flex gap-x-4 gap-y-2 overflow-x-auto border-t border-border/50 bg-muted/30 px-4 py-2.5 text-xs sm:flex-wrap sm:gap-x-6 sm:px-6 sm:py-3 sm:text-sm">
+            <div className="-mx-px flex gap-x-4 gap-y-2 overflow-x-auto border-t border-border/50 bg-muted/30 px-4 py-2.5 text-sm sm:flex-wrap sm:gap-x-6 sm:px-6 sm:py-3 sm:text-sm">
               {isKompaktkurs && dateRangeLabel ? (
                 <span className="flex shrink-0 items-center gap-1.5 text-muted-foreground">
                   <PiCalendarCheck className="size-3.5 sm:size-4" />
@@ -311,7 +311,7 @@ export function CourseDetailContent({
         {firstDateLabel && (
           <div className="mt-5 flex items-center gap-3 sm:mt-6">
             <div className="h-px flex-1 bg-border" />
-            <span className="shrink-0 text-[11px] font-medium uppercase tracking-wider text-muted-foreground sm:text-xs">
+            <span className="shrink-0 text-xs font-medium uppercase tracking-wider text-muted-foreground sm:text-xs">
               {t("detail.fullCycleFrom")} {firstDateLabel}
             </span>
             <div className="h-px flex-1 bg-border" />
@@ -381,7 +381,7 @@ export function CourseDetailContent({
               <h4 className="mb-1 text-sm font-semibold text-blue-900 dark:text-blue-100">
                 {t("infoTitle")}
               </h4>
-              <p className="text-xs leading-relaxed text-blue-700 sm:text-sm dark:text-blue-300">
+              <p className="text-sm leading-relaxed text-blue-700 sm:text-sm dark:text-blue-300">
                 {t("infoText")}
               </p>
             </div>

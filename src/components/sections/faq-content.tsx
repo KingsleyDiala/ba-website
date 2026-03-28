@@ -183,7 +183,7 @@ export function FaqCategoryPills({
           key={cat}
           onClick={() => onCategoryChange(cat)}
           className={cn(
-            "inline-flex h-10 items-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium transition-all duration-200 sm:px-5",
+            "inline-flex min-h-11 items-center gap-2 rounded-full px-4 py-2.5 text-base font-medium transition-all duration-200 sm:px-5",
             variant === "dark"
               ? activeCategory === cat
                 ? "bg-white font-bold text-primary shadow-lg ring-2 ring-white"

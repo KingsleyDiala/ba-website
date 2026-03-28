@@ -278,13 +278,13 @@ export default async function LocationDetailPage({
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <div className="flex items-start gap-3 rounded-xl border border-border p-4 transition-shadow duration-300 hover:shadow-lg">
               <div className="flex size-10 items-center justify-center rounded-xl bg-primary/10">
-                <PiMapPin className="size-5 text-primary" />
+                <PiMapPin className="size-6 text-primary" />
               </div>
               <div>
-                <p className="text-sm font-medium text-foreground">
+                <p className="text-base font-medium text-foreground">
                   {t("address")}
                 </p>
-                <p className="mt-1 text-sm text-muted-foreground">
+                <p className="mt-1 text-base text-muted-foreground">
                   {branch.address}
                   <br />
                   {branch.postcode} {branch.city}
@@ -294,15 +294,15 @@ export default async function LocationDetailPage({
             {branch.phone && (
               <div className="flex items-start gap-3 rounded-xl border border-border p-4 transition-shadow duration-300 hover:shadow-lg">
                 <div className="flex size-10 items-center justify-center rounded-xl bg-primary/10">
-                  <PiPhone className="size-5 text-primary" />
+                  <PiPhone className="size-6 text-primary" />
                 </div>
                 <div>
-                  <p className="text-sm font-medium text-foreground">
+                  <p className="text-base font-medium text-foreground">
                     {t("phone")}
                   </p>
                   <a
                     href={`tel:${branch.phone.replace(/\s/g, "")}`}
-                    className="mt-1 text-sm text-muted-foreground hover:text-primary"
+                    className="mt-1 text-base text-muted-foreground hover:text-primary"
                   >
                     {branch.phone}
                   </a>
@@ -312,15 +312,15 @@ export default async function LocationDetailPage({
             {branch.email && (
               <div className="flex items-start gap-3 rounded-xl border border-border p-4 transition-shadow duration-300 hover:shadow-lg">
                 <div className="flex size-10 items-center justify-center rounded-xl bg-primary/10">
-                  <PiEnvelope className="size-5 text-primary" />
+                  <PiEnvelope className="size-6 text-primary" />
                 </div>
                 <div>
-                  <p className="text-sm font-medium text-foreground">
+                  <p className="text-base font-medium text-foreground">
                     {t("email")}
                   </p>
                   <a
                     href={`mailto:${branch.email}`}
-                    className="mt-1 text-sm text-muted-foreground hover:text-primary"
+                    className="mt-1 text-base text-muted-foreground hover:text-primary"
                   >
                     {branch.email}
                   </a>

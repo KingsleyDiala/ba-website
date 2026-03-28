@@ -71,7 +71,7 @@ function CategoryPills({
             key={pill.value}
             onClick={() => onChange(pill.value)}
             className={cn(
-              "inline-flex h-10 items-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium transition-all duration-200 sm:px-5",
+              "inline-flex min-h-11 items-center gap-2 rounded-full px-4 py-2.5 text-base font-medium transition-all duration-200 sm:px-5 sm:text-sm",
               isActive
                 ? "bg-white font-bold text-primary shadow-lg ring-2 ring-white"
                 : "border border-white/10 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20"
@@ -141,7 +141,7 @@ function CourseCard({ course }: { course: CourseDisplay }) {
       </div>
 
       {/* Description */}
-      <p className="px-4 pt-1 text-sm text-muted-foreground sm:px-5">
+      <p className="px-4 pt-1 text-base text-muted-foreground sm:px-5 sm:text-sm">
         {course.description}
       </p>
 
@@ -162,7 +162,7 @@ function CourseCard({ course }: { course: CourseDisplay }) {
 
       {/* Price section */}
       <div className="mt-4 border-t border-border p-4 pt-4 sm:p-5 sm:pt-4">
-        <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+        <p className="text-sm font-bold uppercase tracking-wider text-muted-foreground">
           {t("baseFee")}
         </p>
         <div className="mt-1 flex items-baseline gap-1">
@@ -218,7 +218,7 @@ function CategorySection({
             <h2 className="text-xl font-bold text-foreground sm:text-2xl md:text-3xl">
               {tc(categoryKey)}
             </h2>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-base text-muted-foreground sm:text-sm">
               {td(categoryKey)}
             </p>
           </div>
@@ -259,7 +259,7 @@ export function CourseTabs({
   return (
     <>
       {/* Hero */}
-      <section className={cn("relative overflow-hidden min-h-[280px] py-16 sm:min-h-[340px] sm:py-20", heroImageUrl ? "bg-foreground" : "bg-linear-to-br from-foreground/90 to-primary/80")}>
+      <section className={cn("relative overflow-hidden min-h-90 py-16 sm:min-h-85 sm:py-20", heroImageUrl ? "bg-foreground" : "bg-linear-to-br from-foreground/90 to-primary/80")}>
         {/* Background image (if available) */}
         {heroImageUrl && (
           <Image

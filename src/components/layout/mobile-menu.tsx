@@ -75,7 +75,7 @@ export function MobileMenu({ open, onOpenChange }: MobileMenuProps) {
                   href={link.href}
                   onClick={() => onOpenChange(false)}
                   className={cn(
-                    "flex items-center rounded-lg px-3 py-3 text-base font-medium transition-colors hover:bg-accent",
+                    "flex items-center rounded-lg px-3 py-4 text-lg font-medium transition-colors hover:bg-accent",
                     pathname === link.href
                       ? "font-semibold text-primary"
                       : "text-foreground"

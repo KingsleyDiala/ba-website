@@ -261,7 +261,7 @@ ${additionalItems.length > 0 ? `<table>${additionalItems.map((i) => renderRow(i,
                     setChecked({});
                   }}
                   className={cn(
-                    "flex min-h-11 shrink-0 items-center gap-2 rounded-xl px-4 py-3 text-sm font-medium transition-all duration-200",
+                    "flex min-h-11 shrink-0 items-center gap-2 rounded-xl px-4 py-3 text-base font-medium transition-all duration-200",
                     isActive
                       ? "bg-primary font-bold text-primary-foreground shadow-md"
                       : "border border-border bg-card text-muted-foreground hover:border-primary/30 hover:text-foreground"
@@ -286,7 +286,7 @@ ${additionalItems.length > 0 ? `<table>${additionalItems.map((i) => renderRow(i,
                     setChecked({});
                   }}
                   className={cn(
-                    "flex min-h-11 items-center gap-2 rounded-xl px-4 py-3 text-sm font-medium transition-all duration-200",
+                    "flex min-h-11 items-center gap-2 rounded-xl px-4 py-3 text-base font-medium transition-all duration-200",
                     isActive
                       ? "bg-primary font-bold text-primary-foreground shadow-md"
                       : "border border-border bg-card text-muted-foreground hover:border-primary/30 hover:text-foreground"
@@ -303,7 +303,7 @@ ${additionalItems.length > 0 ? `<table>${additionalItems.map((i) => renderRow(i,
 
       {/* Progress Bar */}
       <AnimatedSection delay={0.1}>
-        <div className="mb-6 rounded-xl border border-border bg-card p-4 sm:mb-8 sm:p-5">
+        <div className="mb-6 rounded-xl border border-border bg-card p-5 sm:mb-8 sm:p-5">
           <div className="mb-2 flex items-center justify-between text-sm">
             <span className="font-medium text-foreground">
               {t("progress", { checked: checkedCount, total: totalItems })}
@@ -454,7 +454,7 @@ function ChecklistRow({
     >
       <div
         className={cn(
-          "group flex min-h-14 items-start gap-3 rounded-xl border p-3.5 transition-all duration-200 cursor-pointer sm:p-4",
+          "group flex min-h-16 items-start gap-3 rounded-xl border p-3.5 transition-all duration-200 cursor-pointer sm:p-4",
           isChecked
             ? "border-green-200 bg-green-50/50"
             : "border-border bg-card hover:border-primary/30 active:scale-[0.98]"
@@ -477,7 +477,7 @@ function ChecklistRow({
         <div className="flex-1 min-w-0">
           <span
             className={cn(
-              "text-sm font-medium transition-all duration-200",
+              "text-base font-medium transition-all duration-200",
               isChecked
                 ? "text-green-700 line-through"
                 : "text-foreground"

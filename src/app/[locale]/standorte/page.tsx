@@ -229,7 +229,7 @@ export default async function LocationsPage({
                     {/* Card body */}
                     <div className="flex flex-col gap-4 p-6">
                       {/* Branch name */}
-                      <h3 className="text-xl font-bold text-foreground">
+                      <h3 className="text-2xl font-bold text-foreground">
                         {branch.name}
                       </h3>
 
@@ -237,8 +237,8 @@ export default async function LocationsPage({
                       <div className="space-y-3">
                         {/* Address */}
                         <div className="flex items-start gap-3">
-                          <PiMapPin className="mt-0.5 size-4 shrink-0 text-primary" />
-                          <span className="text-sm text-muted-foreground">
+                          <PiMapPin className="mt-0.5 size-5 shrink-0 text-primary" />
+                          <span className="text-base text-muted-foreground">
                             {branch.address}
                             <br />
                             {branch.postcode} {branch.city}
@@ -248,10 +248,10 @@ export default async function LocationsPage({
                         {/* Phone */}
                         {branch.phone && (
                           <div className="flex items-center gap-3">
-                            <PiPhone className="size-4 shrink-0 text-primary" />
+                            <PiPhone className="size-5 shrink-0 text-primary" />
                             <a
                               href={`tel:${branch.phone.replace(/\s/g, "")}`}
-                              className="text-sm text-muted-foreground transition-colors hover:text-primary"
+                              className="text-base text-muted-foreground transition-colors hover:text-primary"
                             >
                               {branch.phone}
                             </a>
@@ -261,10 +261,10 @@ export default async function LocationsPage({
                         {/* Email */}
                         {branch.email && (
                           <div className="flex items-center gap-3">
-                            <PiEnvelope className="size-4 shrink-0 text-primary" />
+                            <PiEnvelope className="size-5 shrink-0 text-primary" />
                             <a
                               href={`mailto:${branch.email}`}
-                              className="text-sm text-muted-foreground transition-colors hover:text-primary"
+                              className="text-base text-muted-foreground transition-colors hover:text-primary"
                             >
                               {branch.email}
                             </a>
@@ -273,8 +273,8 @@ export default async function LocationsPage({
 
                         {/* Opening hours */}
                         <div className="flex items-start gap-3">
-                          <PiClock className="mt-0.5 size-4 shrink-0 text-primary" />
-                          <span className="text-sm text-muted-foreground">
+                          <PiClock className="mt-0.5 size-5 shrink-0 text-primary" />
+                          <span className="text-base text-muted-foreground">
                             {t("defaultHours")}
                             <br />
                             {t("defaultSatHours")}
@@ -290,7 +290,7 @@ export default async function LocationsPage({
                           rel="noopener noreferrer"
                           className="w-full"
                         >
-                          <Button className="w-full rounded-full" size="default">
+                          <Button className="h-12 w-full rounded-full" size="lg">
                             <PiNavigationArrow className="mr-2 size-4" />
                             {t("getDirections")}
                           </Button>
@@ -298,8 +298,8 @@ export default async function LocationsPage({
                         <Link href="/kontakt" className="w-full">
                           <Button
                             variant="outline"
-                            className="w-full rounded-full border-primary/20 bg-primary/5 text-primary hover:bg-primary/10"
-                            size="default"
+                            className="h-12 w-full rounded-full border-primary/20 bg-primary/5 text-primary hover:bg-primary/10"
+                            size="lg"
                           >
                             {t("bookConsultation")}
                           </Button>

@@ -115,7 +115,7 @@ export function BenefitsSection({ title, subtitle }: BenefitsSectionProps) {
                         <h3 className="text-base font-bold text-foreground sm:text-lg">
                           {t(`${benefit.key}.title`)}
                         </h3>
-                        <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                        <p className="mt-1 text-base leading-relaxed text-muted-foreground sm:text-sm">
                           {t(`${benefit.key}.description`)}
                         </p>
                       </div>

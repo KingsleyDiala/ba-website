@@ -52,7 +52,7 @@ export function CoursesPreviewSection() {
                       <CardTitle className="mt-4 text-xl">
                         {tc(category.key)}
                       </CardTitle>
-                      <p className="text-sm text-muted-foreground">
+                      <p className="text-base text-muted-foreground sm:text-sm">
                         {category.classes}
                       </p>
                     </CardHeader>

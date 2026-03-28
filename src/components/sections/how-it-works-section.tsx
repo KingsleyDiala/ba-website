@@ -52,7 +52,7 @@ export function HowItWorksSection() {
                 <div className="flex flex-col items-center text-center">
                   {/* Badge */}
                   <motion.div
-                    className={`relative z-10 -mb-5 flex size-10 items-center justify-center rounded-full text-sm font-bold shadow-md ${
+                    className={`relative z-10 -mb-5 flex size-14 items-center justify-center rounded-full text-sm font-bold shadow-md ${
                       isCenter
                         ? "border-2 border-border bg-card text-foreground"
                         : "bg-primary text-primary-foreground shadow-primary/20"
@@ -82,14 +82,14 @@ export function HowItWorksSection() {
                     >
                       <div className="max-w-[80%]">
                         <h3
-                          className={`text-base font-bold leading-snug sm:text-lg ${
+                          className={`text-lg font-bold leading-snug sm:text-lg ${
                             isCenter ? "text-primary-foreground" : "text-foreground"
                           }`}
                         >
                           {t(`${step}.title`)}
                         </h3>
                         <p
-                          className={`mt-2 text-xs leading-relaxed sm:text-sm ${
+                          className={`mt-2 text-sm leading-relaxed sm:text-sm ${
                             isCenter ? "text-primary-foreground/80" : "text-muted-foreground"
                           }`}
                         >

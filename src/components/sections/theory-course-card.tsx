@@ -99,15 +99,15 @@ export function TheoryCourseCard({
         className="group flex h-full min-h-[44px] flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg active:scale-[0.98]"
       >
         {/* Header */}
-        <div className="flex items-center justify-between gap-2 border-b border-border/50 px-3 py-3 sm:px-5 sm:py-4">
+        <div className="flex items-center justify-between gap-2 border-b border-border/50 px-4 py-3.5 sm:px-5 sm:py-4">
           <div className="flex min-w-0 items-center gap-2 sm:gap-3">
             {isKompaktkurs ? (
-              <span className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-full bg-amber-500/10 px-2.5 py-1 text-xs font-bold text-amber-600 sm:px-3 sm:text-sm dark:text-amber-400">
+              <span className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-full bg-amber-500/10 px-2.5 py-1 text-sm font-bold text-amber-600 sm:px-3 sm:text-sm dark:text-amber-400">
                 <PiLightning className="size-3.5" />
                 {t("kompaktkurs")}
               </span>
             ) : (
-              <span className={`inline-flex shrink-0 items-center rounded-full px-2.5 py-1 text-xs font-bold sm:px-3 sm:text-sm ${colors.bg} ${colors.text}`}>
+              <span className={`inline-flex shrink-0 items-center rounded-full px-2.5 py-1 text-sm font-bold sm:px-3 sm:text-sm ${colors.bg} ${colors.text}`}>
                 {course.class_category}
               </span>
             )}
@@ -115,7 +115,7 @@ export function TheoryCourseCard({
               <span className="truncate text-sm font-semibold text-foreground">
                 {isKompaktkurs ? course.name : course.branch_name}
               </span>
-              <span className="truncate text-xs text-muted-foreground">
+              <span className="truncate text-sm text-muted-foreground">
                 {isKompaktkurs ? course.branch_name : intervalLabel}
               </span>
             </div>
@@ -124,7 +124,7 @@ export function TheoryCourseCard({
         </div>
 
         {/* Body */}
-        <div className="flex flex-1 flex-col gap-2.5 px-3 py-3 sm:gap-3 sm:px-5 sm:py-4">
+        <div className="flex flex-1 flex-col gap-2.5 px-4 py-3.5 sm:gap-3 sm:px-5 sm:py-4">
           {/* Days/Date + Time */}
           <div className="flex flex-col gap-1.5 sm:gap-2">
             {isKompaktkurs ? (
@@ -146,12 +146,12 @@ export function TheoryCourseCard({
 
           {/* Stats row */}
           <div className="flex flex-wrap gap-1.5 sm:gap-2">
-            <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-[11px] text-muted-foreground sm:px-2.5 sm:py-1 sm:text-xs">
+            <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2.5 py-0.5 text-xs text-muted-foreground sm:px-2.5 sm:py-1 sm:text-xs">
               <PiBooks className="size-3" />
               {t("card.sessionsInCycle", { count: course.sessions_per_cycle })}
             </span>
             {course.topics_per_session > 1 && (
-              <span className="inline-flex items-center rounded-full bg-muted px-2 py-0.5 text-[11px] text-muted-foreground sm:px-2.5 sm:py-1 sm:text-xs">
+              <span className="inline-flex items-center rounded-full bg-muted px-2.5 py-0.5 text-xs text-muted-foreground sm:px-2.5 sm:py-1 sm:text-xs">
                 {t("card.topicsPerDay", { count: course.topics_per_session })}
               </span>
             )}
@@ -159,7 +159,7 @@ export function TheoryCourseCard({
 
           {/* Instructor */}
           {course.instructor && (
-            <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+            <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
               <PiUser className="size-3.5 shrink-0" />
               <span className="truncate">{course.instructor}</span>
             </div>
@@ -168,7 +168,7 @@ export function TheoryCourseCard({
 
         {/* Footer — next session */}
         {nextDateLabel && (
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-border/50 bg-primary/5 px-3 py-2.5 sm:px-5 sm:py-3">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-border/50 bg-primary/5 px-4 py-2.5 sm:px-5 sm:py-3">
             <span className="text-xs font-medium text-primary">
               {t("card.nextSession")}:
             </span>
@@ -176,7 +176,7 @@ export function TheoryCourseCard({
               {nextDateLabel}
             </span>
             {course.next_topics.length > 0 && (
-              <span className="ml-auto text-[11px] text-primary/70 sm:text-xs">
+              <span className="ml-auto text-xs text-primary/70 sm:text-xs">
                 {t("card.topics")} {course.next_topics.join(" & ")}
               </span>
             )}

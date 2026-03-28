@@ -136,12 +136,12 @@ export function FaqHeroWithContent({
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder={t("search.placeholder")}
-                    className="w-full rounded-xl bg-card py-3.5 pl-12 pr-4 text-base text-foreground shadow-xl ring-2 ring-transparent placeholder:text-muted-foreground transition-shadow duration-200 focus:outline-none focus:ring-2 focus:ring-primary focus:shadow-2xl sm:py-4"
+                    className="h-12 w-full rounded-xl bg-card py-3.5 pl-12 pr-4 text-base text-foreground shadow-xl ring-2 ring-transparent placeholder:text-muted-foreground transition-shadow duration-200 focus:outline-none focus:ring-2 focus:ring-primary focus:shadow-2xl sm:py-4"
                   />
                 </div>
 
                 {/* Popular links */}
-                <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-sm">
+                <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-base">
                   <span className="font-medium text-white/70">
                     {t("search.popular")}
                   </span>
@@ -187,7 +187,7 @@ export function FaqHeroWithContent({
                         transition={{ duration: 0.3, delay: idx * 0.05 }}
                         onClick={() => handleCategoryChange(cat)}
                         className={cn(
-                          "inline-flex min-h-11 shrink-0 items-center gap-2 rounded-lg px-4 py-3 text-sm font-medium transition-all duration-200",
+                          "inline-flex min-h-11 shrink-0 items-center gap-2 rounded-lg px-4 py-3 text-base font-medium transition-all duration-200",
                           isActive
                             ? "bg-primary font-bold text-primary-foreground shadow-md"
                             : "text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -219,7 +219,7 @@ export function FaqHeroWithContent({
                           transition={{ duration: 0.3, delay: idx * 0.05 }}
                           onClick={() => handleCategoryChange(cat)}
                           className={cn(
-                            "flex min-h-11 w-full items-center gap-3 rounded-lg px-4 py-3 text-left text-sm transition-all duration-200",
+                            "flex min-h-11 w-full items-center gap-3 rounded-lg px-4 py-3 text-left text-base transition-all duration-200",
                             isActive
                               ? "bg-primary font-bold text-primary-foreground shadow-md"
                               : "text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -321,7 +321,7 @@ export function FaqHeroWithContent({
                 <div className="mt-10 grid gap-4 sm:mt-12 sm:gap-6 md:grid-cols-2">
                   {/* Document Checklist */}
                   <div className="group flex flex-col items-start gap-3 rounded-xl border border-primary/20 bg-primary/5 p-5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-primary/10 sm:gap-4 sm:p-8">
-                    <div className="flex size-11 items-center justify-center rounded-lg bg-primary/10 sm:size-12">
+                    <div className="flex size-12 items-center justify-center rounded-lg bg-primary/10">
                       <PiFileText className="size-5 text-primary sm:size-6" />
                     </div>
                     <h4 className="text-lg font-bold sm:text-xl">{t("resources.checklist.title")}</h4>
@@ -339,7 +339,7 @@ export function FaqHeroWithContent({
 
                   {/* Theory Class Schedule */}
                   <div className="group flex flex-col items-start gap-3 rounded-xl border border-secondary/20 bg-secondary/5 p-5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-secondary/10 sm:gap-4 sm:p-8">
-                    <div className="flex size-11 items-center justify-center rounded-lg bg-secondary/10 sm:size-12">
+                    <div className="flex size-12 items-center justify-center rounded-lg bg-secondary/10">
                       <PiCalendarBlank className="size-5 text-secondary sm:size-6" />
                     </div>
                     <h4 className="text-lg font-bold sm:text-xl">{t("resources.schedule.title")}</h4>

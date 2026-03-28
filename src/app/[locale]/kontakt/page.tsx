@@ -297,8 +297,8 @@ export default async function ContactPage({
                 {hasRegistration && (
                 <div className="mt-6 space-y-1">
                   <div className="flex items-center gap-2">
-                    <PiUserPlus className="size-5 text-primary" />
-                    <span className="text-sm font-medium text-foreground">
+                    <PiUserPlus className="size-6 text-primary" />
+                    <span className="text-base font-medium text-foreground">
                       {t("sidebar.registration")}
                     </span>
                   </div>
@@ -306,7 +306,7 @@ export default async function ContactPage({
                     {registrationPhone && (
                     <a
                       href={`tel:${registrationPhone.replace(/\s/g, "")}`}
-                      className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-primary min-w-0"
+                      className="flex items-center gap-1.5 text-base text-muted-foreground hover:text-primary min-w-0"
                     >
                       <PiPhone className="size-3.5 shrink-0" />
                       {registrationPhone}
@@ -315,7 +315,7 @@ export default async function ContactPage({
                     {registrationEmail && (
                     <a
                       href={`mailto:${registrationEmail}`}
-                      className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-primary min-w-0"
+                      className="flex items-center gap-1.5 text-base text-muted-foreground hover:text-primary min-w-0"
                     >
                       <PiEnvelope className="size-3.5 shrink-0" />
                       {registrationEmail}
@@ -328,8 +328,8 @@ export default async function ContactPage({
                 {hasBilling && (
                 <div className="mt-5 space-y-1">
                   <div className="flex items-center gap-2">
-                    <PiCurrencyDollar className="size-5 text-primary" />
-                    <span className="text-sm font-medium text-foreground">
+                    <PiCurrencyDollar className="size-6 text-primary" />
+                    <span className="text-base font-medium text-foreground">
                       {t("sidebar.billing")}
                     </span>
                   </div>
@@ -337,7 +337,7 @@ export default async function ContactPage({
                     {billingPhone && (
                     <a
                       href={`tel:${billingPhone.replace(/\s/g, "")}`}
-                      className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-primary min-w-0"
+                      className="flex items-center gap-1.5 text-base text-muted-foreground hover:text-primary min-w-0"
                     >
                       <PiPhone className="size-3.5 shrink-0" />
                       {billingPhone}
@@ -346,7 +346,7 @@ export default async function ContactPage({
                     {billingEmail && (
                     <a
                       href={`mailto:${billingEmail}`}
-                      className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-primary min-w-0"
+                      className="flex items-center gap-1.5 text-base text-muted-foreground hover:text-primary min-w-0"
                     >
                       <PiEnvelope className="size-3.5 shrink-0" />
                       {billingEmail}
@@ -359,8 +359,8 @@ export default async function ContactPage({
                 {hasGeneral && (
                 <div className="mt-5 space-y-1">
                   <div className="flex items-center gap-2">
-                    <PiChatCircle className="size-5 text-primary" />
-                    <span className="text-sm font-medium text-foreground">
+                    <PiChatCircle className="size-6 text-primary" />
+                    <span className="text-base font-medium text-foreground">
                       {t("sidebar.general")}
                     </span>
                   </div>
@@ -368,7 +368,7 @@ export default async function ContactPage({
                     {generalPhone && (
                     <a
                       href={`tel:${generalPhone.replace(/\s/g, "")}`}
-                      className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-primary min-w-0"
+                      className="flex items-center gap-1.5 text-base text-muted-foreground hover:text-primary min-w-0"
                     >
                       <PiPhone className="size-3.5 shrink-0" />
                       {generalPhone}
@@ -377,7 +377,7 @@ export default async function ContactPage({
                     {generalEmail && (
                     <a
                       href={`mailto:${generalEmail}`}
-                      className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-primary min-w-0"
+                      className="flex items-center gap-1.5 text-base text-muted-foreground hover:text-primary min-w-0"
                     >
                       <PiEnvelope className="size-3.5 shrink-0" />
                       {generalEmail}
@@ -389,8 +389,8 @@ export default async function ContactPage({
 
                 {/* Address */}
                 <div className="mt-5 flex items-start gap-2">
-                  <PiMapPin className="mt-0.5 size-5 shrink-0 text-primary" />
-                  <span className="text-sm text-muted-foreground">
+                  <PiMapPin className="mt-0.5 size-6 shrink-0 text-primary" />
+                  <span className="text-base text-muted-foreground">
                     {contactInfo.address}
                   </span>
                 </div>
@@ -402,8 +402,8 @@ export default async function ContactPage({
                 {hasOfficeHours && (
                 <div className="space-y-3">
                   <div className="flex items-center gap-2">
-                    <PiClock className="size-5 text-primary" />
-                    <span className="text-sm font-medium text-foreground">
+                    <PiClock className="size-6 text-primary" />
+                    <span className="text-base font-medium text-foreground">
                       {t("sidebar.hours")}
                     </span>
                   </div>
@@ -443,7 +443,7 @@ export default async function ContactPage({
                   <>
                     <hr className="my-6 border-primary/10" />
                     <div className="space-y-3">
-                      <span className="text-sm font-medium text-foreground">
+                      <span className="text-base font-medium text-foreground">
                         {t("sidebar.followUs")}
                       </span>
                       <div className="flex flex-wrap gap-3">
@@ -453,7 +453,7 @@ export default async function ContactPage({
                             href={social.href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex size-10 items-center justify-center rounded-full bg-primary text-white transition-opacity hover:opacity-80"
+                            className="flex size-12 items-center justify-center rounded-full bg-primary text-white transition-opacity hover:opacity-80"
                             aria-label={social.name}
                           >
                             {social.icon}

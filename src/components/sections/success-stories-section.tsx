@@ -33,7 +33,7 @@ function StoryCard({
 }) {
   return (
     <motion.div
-      className="min-w-[280px] max-w-[340px] shrink-0 snap-start sm:min-w-[320px] sm:max-w-[380px]"
+      className="min-w-75 max-w-[340px] shrink-0 snap-start sm:min-w-[320px] sm:max-w-[380px]"
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-50px" }}
