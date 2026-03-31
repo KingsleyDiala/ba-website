@@ -49,6 +49,28 @@ export type Course = {
   }>;
 };
 
+export type TrainingHour = {
+  type: string;
+  mandatory_hours: number;
+  mins_per_hour: number;
+  grundstoff_hours?: number | null;
+  zusatzstoff_hours?: number | null;
+};
+
+export type CourseDetail = Course & {
+  training_hours: TrainingHour[];
+  price_items: Array<{
+    id: string;
+    main_class_price: number;
+    additional_class_price: number;
+    upgrade_price: number;
+    description: string;
+    entry_type_id: string;
+    entry_type: { id: string; name: string; name_en: string | null; description: string | null; category: string };
+    price_list: { id: string; name: string; is_standard: boolean };
+  }>;
+};
+
 export type Instructor = {
   id: string;
   first_name: string;

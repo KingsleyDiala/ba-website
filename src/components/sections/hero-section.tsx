@@ -31,7 +31,8 @@ export function HeroSection({ backgroundImage }: HeroSectionProps) {
           alt="BA Fahrschule Hintergrundbild"
           fill
           className="object-cover"
-          priority
+          loading="eager"
+          fetchPriority="high"
         />
       )}
 

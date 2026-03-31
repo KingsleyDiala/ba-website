@@ -98,6 +98,10 @@ export function HeroCarousel({ slides, fallbackImage }: HeroCarouselProps) {
         "relative w-full overflow-hidden",
         bgImage ? "bg-foreground" : "bg-linear-to-r from-brand-700 via-brand-600 to-brand-500"
       )}
+      onMouseEnter={stopTimer}
+      onMouseLeave={startTimer}
+      onFocus={stopTimer}
+      onBlur={startTimer}
       onTouchStart={hasSlides ? handleTouchStart : undefined}
       onTouchEnd={hasSlides ? handleTouchEnd : undefined}
     >
@@ -119,7 +123,8 @@ export function HeroCarousel({ slides, fallbackImage }: HeroCarouselProps) {
               alt={title}
               fill
               className="object-cover"
-              priority={activeIndex === 0}
+              loading={activeIndex === 0 ? "eager" : "lazy"}
+              fetchPriority={activeIndex === 0 ? "high" : "auto"}
             />
           )}
         </motion.div>
@@ -213,6 +218,11 @@ export function HeroCarousel({ slides, fallbackImage }: HeroCarouselProps) {
           ))}
         </div>
       )}
+
+      {/* Live region for screen reader slide announcements */}
+      <div role="status" aria-live="polite" aria-atomic="true" className="sr-only">
+        {`Slide ${activeIndex + 1} / ${slides.length}: ${title}`}
+      </div>
 
       {/* Progress bar */}
       {hasSlides && slides.length > 1 && (

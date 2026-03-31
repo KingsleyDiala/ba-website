@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect, useCallback, useMemo } from "react";
+import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 import { PiCaretLeft, PiCaretRight, PiCalendarBlank } from "react-icons/pi";
 
@@ -116,6 +117,7 @@ export function DatePicker({
   minDate,
   maxDate,
 }: DatePickerProps) {
+  const tc = useTranslations("common.datePicker");
   const [isOpen, setIsOpen] = useState(false);
   const [view, setView] = useState<"days" | "years">("days");
   const containerRef = useRef<HTMLDivElement>(null);
@@ -232,6 +234,8 @@ export function DatePicker({
         id={id}
         disabled={disabled}
         onClick={() => setIsOpen(!isOpen)}
+        aria-expanded={isOpen}
+        aria-haspopup="dialog"
         className={cn(
           "flex h-12 w-full items-center gap-2.5 rounded-lg border bg-transparent px-3.5 text-left text-sm transition-colors",
           isOpen
@@ -249,13 +253,14 @@ export function DatePicker({
 
       {/* Dropdown calendar */}
       {isOpen && (
-        <div className="absolute left-0 top-full z-50 mt-1.5 w-[300px] overflow-hidden rounded-xl border border-border bg-card shadow-xl animate-in fade-in-0 zoom-in-95 slide-in-from-top-2">
+        <div role="dialog" aria-label={tc("calendar")} className="absolute left-0 top-full z-50 mt-1.5 w-[300px] overflow-hidden rounded-xl border border-border bg-card shadow-xl animate-in fade-in-0 zoom-in-95 slide-in-from-top-2">
           {/* Header */}
           <div className="flex items-center justify-between border-b border-border/50 px-3 py-2.5">
             <button
               type="button"
-              onClick={handlePrevMonth}
-              className="flex size-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              onClick={view === "years" ? () => setViewYear((y) => y - 12) : handlePrevMonth}
+              aria-label={view === "years" ? tc("previousYears") : tc("previousMonth")}
+              className="flex size-11 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
             >
               <PiCaretLeft className="size-4" />
             </button>
@@ -270,8 +275,9 @@ export function DatePicker({
             </button>
             <button
               type="button"
-              onClick={handleNextMonth}
-              className="flex size-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              onClick={view === "years" ? () => setViewYear((y) => y + 12) : handleNextMonth}
+              aria-label={view === "years" ? tc("nextYears") : tc("nextMonth")}
+              className="flex size-11 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
             >
               <PiCaretRight className="size-4" />
             </button>

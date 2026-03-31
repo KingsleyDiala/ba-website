@@ -47,6 +47,7 @@ export function MobileMenu({ open, onOpenChange }: MobileMenuProps) {
         size="icon"
         className="md:hidden"
         aria-label="Menu"
+        aria-expanded={open}
         onClick={() => onOpenChange(true)}
       >
         <PiList className="size-5" />
@@ -74,6 +75,7 @@ export function MobileMenu({ open, onOpenChange }: MobileMenuProps) {
                 <Link
                   href={link.href}
                   onClick={() => onOpenChange(false)}
+                  aria-current={pathname === link.href ? "page" : undefined}
                   className={cn(
                     "flex items-center rounded-lg px-3 py-4 text-lg font-medium transition-colors hover:bg-accent",
                     pathname === link.href

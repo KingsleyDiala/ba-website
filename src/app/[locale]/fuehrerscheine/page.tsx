@@ -19,10 +19,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 export default async function CoursesPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: string }>;
+  searchParams: Promise<{ category?: string }>;
 }) {
   const { locale } = await params;
+  const { category } = await searchParams;
   setRequestLocale(locale);
 
   // Fetch courses and content blocks in parallel
@@ -64,7 +67,7 @@ export default async function CoursesPage({
   return (
     <>
       <StructuredData data={coursesSchema} />
-      <CourseTabs courses={courses} heroImageUrl={heroImageUrl} />
+      <CourseTabs courses={courses} heroImageUrl={heroImageUrl} initialCategory={category} />
     </>
   );
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { Inter } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
-import { getMessages, setRequestLocale } from "next-intl/server";
+import { getMessages, setRequestLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Toaster } from "@/components/ui/sonner";
 import { Header } from "@/components/layout/header";
@@ -14,6 +15,12 @@ import type { WebsiteSettings, Branch } from "@/types/api";
 import { routing } from "@/i18n/routing";
 import { defaultLocale, rtlLocales } from "@/types";
 import type { Locale } from "@/types";
+
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin", "latin-ext"],
+  display: "swap",
+});
 
 /* ------------------------------------------------------------------ */
 /* Fallback settings                                                   */
@@ -128,6 +135,7 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
 
   const messages = await getMessages();
+  const t = await getTranslations({ locale, namespace: "common" });
   const dir = rtlLocales.includes(locale as Locale) ? "rtl" : "ltr";
 
   // Fetch website settings and branches in parallel
@@ -150,20 +158,34 @@ export default async function LocaleLayout({
     settings !== null ? settings.whatsapp_enabled : FALLBACK_WHATSAPP.enabled;
 
   return (
-    <>
-      <StructuredData data={buildLocalBusinessData(settings, branches)} />
-      <NextIntlClientProvider locale={locale} messages={messages}>
-        <Header />
-        <main className="flex-1">{children}</main>
-        <Footer settings={settings} branches={branches || []} />
-        <CookieConsent />
-        <WhatsAppButton
-          number={whatsappNumber}
-          message={whatsappMessage}
-          enabled={whatsappEnabled}
-        />
-        <Toaster position="top-right" richColors />
-      </NextIntlClientProvider>
-    </>
+    <html
+      lang={locale}
+      dir={dir}
+      suppressHydrationWarning
+      data-scroll-behavior="smooth"
+      className={`${inter.variable} h-full antialiased`}
+    >
+      <body className="min-h-full flex flex-col">
+        <StructuredData data={buildLocalBusinessData(settings, branches)} />
+        <NextIntlClientProvider locale={locale} messages={messages}>
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-100 focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-foreground focus:shadow-lg"
+          >
+            {t("skipToContent")}
+          </a>
+          <Header />
+          <main id="main-content" className="flex-1">{children}</main>
+          <Footer settings={settings} branches={branches || []} />
+          <CookieConsent />
+          <WhatsAppButton
+            number={whatsappNumber}
+            message={whatsappMessage}
+            enabled={whatsappEnabled}
+          />
+          <Toaster position="top-right" richColors />
+        </NextIntlClientProvider>
+      </body>
+    </html>
   );
 }

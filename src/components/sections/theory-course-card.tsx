@@ -96,6 +96,7 @@ export function TheoryCourseCard({
     >
       <Link
         href={`/theorieplan/${course.id}`}
+        aria-label={`${course.class_category} ${isKompaktkurs ? course.name : course.branch_name} - ${isKompaktkurs ? dateRangeLabel : daysLabel} ${course.start_time}–${course.end_time}`}
         className="group flex h-full min-h-[44px] flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg active:scale-[0.98]"
       >
         {/* Header */}

@@ -113,14 +113,14 @@ export function Footer({ settings = null, branches = [] }: FooterProps) {
                 height={60}
               />
             </Link>
-            <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
               {t("description")}
             </p>
           </div>
 
           {/* Column 2: Quick Links */}
           <div>
-            <h3 className="text-base font-bold text-foreground">
+            <h3 className="text-sm font-semibold text-foreground">
               {t("quickLinks")}
             </h3>
             <ul className="mt-4 space-y-3">
@@ -128,7 +128,7 @@ export function Footer({ settings = null, branches = [] }: FooterProps) {
                 <li key={link.key}>
                   <Link
                     href={link.href}
-                    className="text-base text-muted-foreground transition-colors hover:text-primary"
+                    className="text-sm text-muted-foreground transition-colors hover:text-primary"
                   >
                     {t(link.key)}
                   </Link>
@@ -139,7 +139,7 @@ export function Footer({ settings = null, branches = [] }: FooterProps) {
 
           {/* Column 3: Contact + Social */}
           <div>
-            <h3 className="text-base font-bold text-foreground">
+            <h3 className="text-sm font-semibold text-foreground">
               {t("contact")}
             </h3>
             <ul className="mt-4 space-y-3">
@@ -147,7 +147,7 @@ export function Footer({ settings = null, branches = [] }: FooterProps) {
                 <PiPhone className="mt-0.5 size-5 shrink-0 text-muted-foreground" />
                 <a
                   href={`tel:${phone.replace(/\s/g, "")}`}
-                  className="text-base text-muted-foreground transition-colors hover:text-primary"
+                  className="text-sm text-muted-foreground transition-colors hover:text-primary"
                 >
                   {phone}
                 </a>
@@ -156,14 +156,14 @@ export function Footer({ settings = null, branches = [] }: FooterProps) {
                 <PiEnvelope className="mt-0.5 size-5 shrink-0 text-muted-foreground" />
                 <a
                   href={`mailto:${email}`}
-                  className="break-all text-base text-muted-foreground transition-colors hover:text-primary"
+                  className="break-all text-sm text-muted-foreground transition-colors hover:text-primary"
                 >
                   {email}
                 </a>
               </li>
               <li className="flex items-start gap-2">
                 <PiMapPin className="mt-0.5 size-5 shrink-0 text-muted-foreground" />
-                <span className="text-base text-muted-foreground">
+                <span className="text-sm text-muted-foreground">
                   {address}
                 </span>
               </li>
@@ -191,7 +191,7 @@ export function Footer({ settings = null, branches = [] }: FooterProps) {
           {/* Column 4: Locations */}
           {branches.length > 0 && (
             <div>
-              <h3 className="text-base font-bold text-foreground">
+              <h3 className="text-sm font-semibold text-foreground">
                 {t("locations")}
               </h3>
               <ul className="mt-4 space-y-3">
@@ -199,7 +199,7 @@ export function Footer({ settings = null, branches = [] }: FooterProps) {
                   <li key={branch.id}>
                     <Link
                       href={`/standorte/${branch.slug || branch.id}`}
-                      className="text-base text-muted-foreground transition-colors hover:text-primary"
+                      className="text-sm text-muted-foreground transition-colors hover:text-primary"
                     >
                       {branch.name}
                     </Link>
@@ -211,14 +211,14 @@ export function Footer({ settings = null, branches = [] }: FooterProps) {
 
           {/* Column 5: Legal */}
           <div>
-            <h3 className="text-base font-bold text-foreground">
+            <h3 className="text-sm font-semibold text-foreground">
               {t("legal")}
             </h3>
             <ul className="mt-4 space-y-3">
               <li>
                 <Link
                   href="/impressum"
-                  className="text-base text-muted-foreground transition-colors hover:text-primary"
+                  className="text-sm text-muted-foreground transition-colors hover:text-primary"
                 >
                   {t("impressum")}
                 </Link>
@@ -226,7 +226,7 @@ export function Footer({ settings = null, branches = [] }: FooterProps) {
               <li>
                 <Link
                   href="/datenschutz"
-                  className="text-base text-muted-foreground transition-colors hover:text-primary"
+                  className="text-sm text-muted-foreground transition-colors hover:text-primary"
                 >
                   {t("datenschutz")}
                 </Link>
@@ -234,7 +234,7 @@ export function Footer({ settings = null, branches = [] }: FooterProps) {
               <li>
                 <Link
                   href="/kontakt"
-                  className="text-base text-muted-foreground transition-colors hover:text-primary"
+                  className="text-sm text-muted-foreground transition-colors hover:text-primary"
                 >
                   {t("contactLink")}
                 </Link>

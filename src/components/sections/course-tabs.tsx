@@ -6,7 +6,7 @@ import { Link } from "@/i18n/navigation";
 import Image from "next/image";
 import { AnimatedSection } from "@/components/shared/animated-section";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { cn, formatPrice } from "@/lib/utils";
 import {
   PiCar,
   PiMotorcycle,
@@ -18,6 +18,12 @@ import {
   PiMoon,
   PiArrowRight,
   PiStar,
+  PiAnchor,
+  PiDrone,
+  PiTractor,
+  PiChalkboardTeacher,
+  PiCertificate,
+  PiDotsThree,
 } from "react-icons/pi";
 import type { IconType } from "react-icons";
 import { FALLBACK_COURSES, type CourseDisplay } from "@/lib/course-mapper";
@@ -28,7 +34,7 @@ import { FALLBACK_COURSES, type CourseDisplay } from "@/lib/course-mapper";
 
 export type { CourseDisplay };
 
-type CategoryKey = "car" | "motorcycle" | "truck" | "bus";
+type CategoryKey = "car" | "motorcycle" | "truck" | "bus" | "boat" | "drone" | "tractor" | "seminar" | "qualification" | "other";
 
 const categoryMeta: {
   key: CategoryKey;
@@ -38,6 +44,12 @@ const categoryMeta: {
   { key: "motorcycle", icon: PiMotorcycle },
   { key: "truck", icon: PiTruck },
   { key: "bus", icon: PiBus },
+  { key: "boat", icon: PiAnchor },
+  { key: "drone", icon: PiDrone },
+  { key: "tractor", icon: PiTractor },
+  { key: "seminar", icon: PiChalkboardTeacher },
+  { key: "qualification", icon: PiCertificate },
+  { key: "other", icon: PiDotsThree },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -47,18 +59,20 @@ const categoryMeta: {
 function CategoryPills({
   active,
   onChange,
+  availableCategories,
 }: {
   active: "all" | CategoryKey;
   onChange: (v: "all" | CategoryKey) => void;
+  availableCategories: CategoryKey[];
 }) {
   const t = useTranslations("courses.categories");
 
   const pills: { value: "all" | CategoryKey; icon?: IconType }[] = [
     { value: "all" },
-    { value: "car", icon: PiCar },
-    { value: "motorcycle", icon: PiMotorcycle },
-    { value: "truck", icon: PiTruck },
-    { value: "bus", icon: PiBus },
+    ...availableCategories.map((cat) => {
+      const meta = categoryMeta.find((m) => m.key === cat);
+      return { value: cat, icon: meta?.icon };
+    }),
   ];
 
   return (
@@ -70,6 +84,7 @@ function CategoryPills({
           <button
             key={pill.value}
             onClick={() => onChange(pill.value)}
+            aria-pressed={isActive}
             className={cn(
               "inline-flex min-h-11 items-center gap-2 rounded-full px-4 py-2.5 text-base font-medium transition-all duration-200 sm:px-5 sm:text-sm",
               isActive
@@ -160,29 +175,40 @@ function CourseCard({ course }: { course: CourseDisplay }) {
         </ul>
       </div>
 
-      {/* Price section */}
+      {/* Price + CTA section */}
       <div className="mt-4 border-t border-border p-4 pt-4 sm:p-5 sm:pt-4">
-        <p className="text-sm font-bold uppercase tracking-wider text-muted-foreground">
-          {t("baseFee")}
-        </p>
-        <div className="mt-1 flex items-baseline gap-1">
-          <span className="text-3xl font-black text-foreground">
-            &euro;{course.baseFee}
-          </span>
-        </div>
-        {course.perLesson > 0 && (
-          <p className="mt-1 text-sm text-muted-foreground">
-            {t("perLesson")} &euro;{course.perLesson}
-          </p>
+        {course.baseFee > 0 && (
+          <>
+            <p className="text-sm font-bold uppercase tracking-wider text-muted-foreground">
+              {t("baseFee")}
+            </p>
+            <div className="mt-1 flex items-baseline gap-1">
+              <span className="text-3xl font-black text-foreground">
+                {formatPrice(course.baseFee)}
+              </span>
+            </div>
+            {course.perLesson > 0 && (
+              <p className="mt-1 text-sm text-muted-foreground">
+                {t("perLesson")} {formatPrice(course.perLesson)}
+              </p>
+            )}
+          </>
         )}
 
-        {/* CTA */}
-        <Link href="/anmeldung" className="mt-4 block">
-          <Button className="w-full rounded-lg bg-primary text-primary-foreground hover:bg-secondary hover:text-secondary-foreground">
-            {t("register")}
-            <PiArrowRight className="ml-2 size-4" />
-          </Button>
-        </Link>
+        {/* CTAs */}
+        <div className={cn("flex flex-col gap-2", course.baseFee > 0 && "mt-4")}>
+          <Link href={{ pathname: "/anmeldung", query: { class: course.classId } }} className="block">
+            <Button className="w-full rounded-lg bg-primary text-primary-foreground hover:bg-secondary hover:text-secondary-foreground">
+              {t("register")}
+              <PiArrowRight className="ml-2 size-4" />
+            </Button>
+          </Link>
+          <Link href={`/fuehrerscheine/${course.classId}`} className="block">
+            <Button variant="outline" className="w-full rounded-lg">
+              {t("learnMore")}
+            </Button>
+          </Link>
+        </div>
       </div>
     </div>
   );
@@ -240,20 +266,32 @@ function CategorySection({
 /* Main export — CourseTabs                                           */
 /* ------------------------------------------------------------------ */
 
+const categoryOrder: CategoryKey[] = ["car", "motorcycle", "truck", "bus", "boat", "drone", "tractor", "seminar", "qualification", "other"];
+
 export function CourseTabs({
   courses,
   heroImageUrl,
+  initialCategory,
 }: {
   courses?: CourseDisplay[];
   heroImageUrl?: string;
+  initialCategory?: string;
 }) {
-  const [activeCategory, setActiveCategory] = useState<"all" | CategoryKey>("all");
+  const validInitial = initialCategory && categoryOrder.includes(initialCategory as CategoryKey)
+    ? (initialCategory as CategoryKey)
+    : "all";
+  const [activeCategory, setActiveCategory] = useState<"all" | CategoryKey>(validInitial);
 
   const allCourses = courses && courses.length > 0 ? courses : FALLBACK_COURSES;
 
+  // Derive available categories from actual courses, preserving display order
+  const availableCategories = categoryOrder.filter((cat) =>
+    allCourses.some((c) => c.category === cat)
+  );
+
   const visibleCategories =
     activeCategory === "all"
-      ? (["car", "motorcycle", "truck", "bus"] as CategoryKey[])
+      ? availableCategories
       : [activeCategory];
 
   return (
@@ -282,7 +320,7 @@ export function CourseTabs({
 
           <AnimatedSection delay={0.2}>
             <div className="mt-8">
-              <CategoryPills active={activeCategory} onChange={setActiveCategory} />
+              <CategoryPills active={activeCategory} onChange={setActiveCategory} availableCategories={availableCategories} />
             </div>
           </AnimatedSection>
         </div>

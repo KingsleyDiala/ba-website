@@ -12,6 +12,8 @@ const rawUrl = process.env.API_URL || "http://localhost:8000/api/v1";
 const API_BASE = rawUrl.startsWith("http") ? rawUrl : `https://${rawUrl}`;
 const isDev = process.env.NODE_ENV === "development";
 
+const FETCH_TIMEOUT_MS = 10_000; // 10 seconds
+
 /**
  * Fetch from the public website API (server-side only).
  * Uses Next.js ISR via the `next` fetch options.
@@ -21,8 +23,12 @@ export async function fetchPublic<T>(
   path: string,
   options?: { revalidate?: number; tags?: string[] }
 ): Promise<T | null> {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
+
   try {
     const res = await fetch(`${API_BASE}/website/public${path}`, {
+      signal: controller.signal,
       next: {
         revalidate: isDev ? 0 : (options?.revalidate ?? 3600),
         tags: options?.tags,
@@ -32,8 +38,14 @@ export async function fetchPublic<T>(
     const json = await res.json();
     return json.data ?? json;
   } catch (error) {
-    console.error(`[API] Failed to fetch ${path}:`, error instanceof Error ? error.message : error);
+    if (error instanceof Error && error.name === "AbortError") {
+      console.error(`[API] Request timeout for ${path}`);
+    } else {
+      console.error(`[API] Failed to fetch ${path}:`, error instanceof Error ? error.message : error);
+    }
     return null;
+  } finally {
+    clearTimeout(timeout);
   }
 }
 
@@ -45,11 +57,15 @@ export async function postPublic<T>(
   path: string,
   body: Record<string, unknown>
 ): Promise<{ success: boolean; data?: T; message?: string }> {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
+
   try {
     const res = await fetch(`${API_BASE}/website/public${path}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
+      signal: controller.signal,
     });
     const json = await res.json();
     return {
@@ -58,7 +74,13 @@ export async function postPublic<T>(
       message: json.message,
     };
   } catch (error) {
+    if (error instanceof Error && error.name === "AbortError") {
+      console.error(`[API] Request timeout for POST ${path}`);
+      return { success: false, message: "Request timeout" };
+    }
     console.error(`[API] Failed to POST ${path}:`, error instanceof Error ? error.message : error);
     return { success: false, message: "Network error connecting to API" };
+  } finally {
+    clearTimeout(timeout);
   }
 }

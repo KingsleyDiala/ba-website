@@ -18,10 +18,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 export default async function RegistrationPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: string }>;
+  searchParams: Promise<{ class?: string }>;
 }) {
   const { locale } = await params;
+  const { class: initialClass } = await searchParams;
   setRequestLocale(locale);
 
   // Fetch branches and courses in parallel
@@ -42,7 +45,7 @@ export default async function RegistrationPage({
   return (
     <section className="py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <RegistrationWizard branches={branchOptions} courses={courses} />
+        <RegistrationWizard branches={branchOptions} courses={courses} initialClass={initialClass} />
       </div>
     </section>
   );

@@ -10,7 +10,7 @@ export type CourseDisplay = {
   classId: string;
   name: string;
   description: string;
-  category: "car" | "motorcycle" | "truck" | "bus";
+  category: "car" | "motorcycle" | "truck" | "bus" | "boat" | "drone" | "tractor" | "seminar" | "qualification" | "other";
   baseFee: number;
   perLesson: number;
   theory: number;
@@ -46,7 +46,7 @@ export const FALLBACK_COURSES: CourseDisplay[] = [
   { classId: "DE", name: "Klasse DE", description: "Bus mit Anhänger", category: "bus", baseFee: 449, perLesson: 125, theory: 4, highway: 2, rural: 4, night: 2 },
 ];
 
-type CategoryKey = "car" | "motorcycle" | "truck" | "bus";
+type CategoryKey = "car" | "motorcycle" | "truck" | "bus" | "boat" | "drone" | "tractor" | "seminar" | "qualification" | "other";
 
 /** Derive category from API course category string */
 function mapCategory(apiCategory: string): CategoryKey {
@@ -54,7 +54,14 @@ function mapCategory(apiCategory: string): CategoryKey {
   if (lower.includes("motorrad") || lower.includes("motorcycle")) return "motorcycle";
   if (lower.includes("lkw") || lower.includes("truck")) return "truck";
   if (lower.includes("bus")) return "bus";
-  return "car";
+  if (lower.includes("boot") || lower.includes("boat")) return "boat";
+  if (lower.includes("drohne") || lower.includes("drone")) return "drone";
+  if (lower.includes("traktor") || lower.includes("tractor")) return "tractor";
+  if (lower.includes("seminar")) return "seminar";
+  if (lower.includes("qualifikation") || lower.includes("qualification")) return "qualification";
+  if (lower.includes("sonstig") || lower.includes("other")) return "other";
+  if (lower.includes("pkw") || lower.includes("car")) return "car";
+  return "other";
 }
 
 /**
@@ -62,26 +69,22 @@ function mapCategory(apiCategory: string): CategoryKey {
  * Looks for standard price list items matching known description patterns.
  */
 function extractPricing(apiCourse: ApiCourse): { baseFee: number; perLesson: number } {
-  const standardItems = apiCourse.price_items.filter(
+  const items = apiCourse.price_items.filter(
     (pi) => pi.price_list.is_standard
   );
-  const items = standardItems.length > 0 ? standardItems : apiCourse.price_items;
 
   let baseFee = 0;
   let perLesson = 0;
 
   for (const item of items) {
     const desc = item.description.toLowerCase();
-    if (desc.includes("grundbetrag") || desc.includes("grundgebühr") || desc.includes("base")) {
+    // Match only the plain base fee (e.g. "Grundbetrag - B"), not variants
+    // like "Grundbetrag Wiedererteilung", "Grundbetrag Aufstieg", etc.
+    if (/^grundbetrag\s*-/.test(desc) || /^grundgebühr\s*-/.test(desc) || /^base\s*fee\s*-/.test(desc)) {
       baseFee = item.main_class_price;
     } else if (desc.includes("übungsfahrt") || desc.includes("fahrstunde") || desc.includes("lesson")) {
       perLesson = item.main_class_price;
     }
-  }
-
-  // If we didn't find specific items, use the first item as base fee
-  if (baseFee === 0 && items.length > 0) {
-    baseFee = items[0].main_class_price;
   }
 
   return { baseFee, perLesson };
@@ -113,8 +116,8 @@ export function mergeApiCourses(apiCourses: ApiCourse[]): CourseDisplay[] {
         ...fallback,
         name: api.name || fallback.name,
         description: api.description || fallback.description,
-        baseFee: baseFee || fallback.baseFee,
-        perLesson: perLesson || fallback.perLesson,
+        baseFee,
+        perLesson,
       });
       usedClassIds.add(classId);
     } else {
@@ -133,13 +136,6 @@ export function mergeApiCourses(apiCourses: ApiCourse[]): CourseDisplay[] {
         night: 0,
       });
       usedClassIds.add(classId || api.id);
-    }
-  }
-
-  // Add any fallback courses that weren't in the API response
-  for (const fallback of FALLBACK_COURSES) {
-    if (!usedClassIds.has(fallback.classId)) {
-      merged.push(fallback);
     }
   }
 

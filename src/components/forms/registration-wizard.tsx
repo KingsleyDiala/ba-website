@@ -20,9 +20,14 @@ import {
   PiMotorcycle,
   PiTruck,
   PiBus,
+  PiAnchor,
+  PiDrone,
+  PiTractor,
+  PiChalkboardTeacher,
+  PiCertificate,
+  PiDotsThree,
   PiArrowLeft,
   PiArrowRight,
-  PiUpload,
   PiCheckCircle,
   PiHouse,
   PiCaretDown,
@@ -32,10 +37,25 @@ import {
   PiBookOpen,
   PiDeviceMobile,
   PiClipboardText,
+  PiWarning,
+  PiUpload,
 } from "react-icons/pi";
-import { cn } from "@/lib/utils";
-import { submitRegistration } from "@/lib/actions";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+  DialogClose,
+} from "@/components/ui/dialog";
+import { cn, formatPrice } from "@/lib/utils";
+import { submitRegistration, uploadRegistrationFile } from "@/lib/actions";
 import type { CourseDisplay } from "@/lib/course-mapper";
+import {
+  DocumentUploadField,
+  type UploadedFile,
+} from "@/components/forms/document-upload-field";
 
 /* ------------------------------------------------------------------ */
 /* Types                                                               */
@@ -44,20 +64,101 @@ import type { CourseDisplay } from "@/lib/course-mapper";
 type BranchOption = { value: string; label: string };
 
 type Step2FormData = {
+  salutation: string;
   firstName: string;
   lastName: string;
+  middleName?: string;
   email: string;
   phone: string;
-  birthday?: string;
-  address?: string;
-  city?: string;
-  postcode?: string;
+  birthday: string;
+  placeOfBirth: string;
+  address: string;
+  city: string;
+  postcode: string;
+  country: string;
+  guardianName?: string;
+  guardianPhone?: string;
+  guardianEmail?: string;
+  guardianRelationship?: string;
   message?: string;
 };
+
+type DocumentIds = {
+  id_card: UploadedFile | null;
+  eye_test: UploadedFile | null;
+  first_aid: UploadedFile | null;
+  biometric_photo: UploadedFile | null;
+  current_license: UploadedFile | null;
+  medical_exam: UploadedFile | null;
+  group2_eye_test: UploadedFile | null;
+  training_record: UploadedFile | null;
+};
+
+/** Classes that require medical exam + Group 2 eye test */
+const TRUCK_BUS_CLASSES = ["C", "C1", "CE", "C1E", "D", "D1", "DE", "D1E"];
+
+/** Get list of missing document labels based on issue type and class */
+function getMissingDocLabels(
+  documents: DocumentIds,
+  issueType: string,
+  licenseClass: string,
+  t: (key: string) => string
+): string[] {
+  const missing: string[] = [];
+  const isTruckBus = TRUCK_BUS_CLASSES.includes(licenseClass);
+
+  // Always relevant
+  if (!documents.id_card) missing.push(t("step3.idCard"));
+  if (!documents.eye_test) missing.push(t("step3.eyeTest"));
+  if (!documents.first_aid) missing.push(t("step3.firstAid"));
+  if (!documents.biometric_photo) missing.push(t("step3.biometricPhoto"));
+
+  // Conditional by issue type
+  if (issueType === "EXTENSION" && !documents.current_license) {
+    missing.push(t("step3.currentLicense"));
+  }
+  if (issueType === "SCHOOL_TRANSFER" && !documents.training_record) {
+    missing.push(t("step3.trainingRecord"));
+  }
+
+  // Conditional by class
+  if (isTruckBus) {
+    if (!documents.medical_exam) missing.push(t("step3.medicalExam"));
+    if (!documents.group2_eye_test) missing.push(t("step3.group2EyeTest"));
+  }
+
+  return missing;
+}
+
+
+const LANGUAGE_OPTIONS = [
+  { value: "DE", label: "Deutsch" },
+  { value: "EN", label: "English" },
+  { value: "TR", label: "Türkçe" },
+  { value: "AR", label: "العربية" },
+  { value: "RU", label: "Русский" },
+  { value: "UK", label: "Українська" },
+  { value: "FR", label: "Français" },
+  { value: "PL", label: "Polski" },
+  { value: "RO", label: "Română" },
+];
+
+function calculateAge(birthday: string): number {
+  const [year, month, day] = birthday.split("-").map(Number);
+  if (!year || !month || !day) return 99;
+  const today = new Date();
+  const birthDate = new Date(year, month - 1, day);
+  let age = today.getFullYear() - birthDate.getFullYear();
+  const m = today.getMonth() - birthDate.getMonth();
+  if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) age--;
+  return age;
+}
 
 interface RegistrationWizardProps {
   branches?: BranchOption[];
   courses?: CourseDisplay[];
+  /** Pre-select a license class (classId from query param) */
+  initialClass?: string;
 }
 
 /* ------------------------------------------------------------------ */
@@ -91,6 +192,12 @@ const CATEGORY_ICONS: Record<string, React.ComponentType<{ className?: string }>
   motorcycle: PiMotorcycle,
   truck: PiTruck,
   bus: PiBus,
+  boat: PiAnchor,
+  drone: PiDrone,
+  tractor: PiTractor,
+  seminar: PiChalkboardTeacher,
+  qualification: PiCertificate,
+  other: PiDotsThree,
 };
 
 function getClassIcon(classId: string, category: string) {
@@ -112,14 +219,18 @@ function AnimatedSelect({
   value,
   onChange,
   placeholder,
+  id,
 }: {
   options: SelectOption[];
   value: string;
   onChange: (value: string) => void;
   placeholder: string;
+  id?: string;
 }) {
   const [open, setOpen] = useState(false);
+  const [focusedIndex, setFocusedIndex] = useState(-1);
   const ref = useRef<HTMLDivElement>(null);
+  const listboxId = id ? `${id}-listbox` : undefined;
 
   const selected = options.find((o) => o.value === value);
 
@@ -135,21 +246,71 @@ function AnimatedSelect({
     }
   }, [open]);
 
-  useEffect(() => {
-    function handleEscape(e: KeyboardEvent) {
-      if (e.key === "Escape") setOpen(false);
+  const openDropdown = useCallback(() => {
+    const selectedIdx = options.findIndex((o) => o.value === value);
+    setFocusedIndex(selectedIdx >= 0 ? selectedIdx : 0);
+    setOpen(true);
+  }, [options, value]);
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    switch (e.key) {
+      case "Escape":
+        setOpen(false);
+        break;
+      case "ArrowDown":
+        e.preventDefault();
+        if (!open) {
+          openDropdown();
+        } else {
+          setFocusedIndex((prev) => Math.min(prev + 1, options.length - 1));
+        }
+        break;
+      case "ArrowUp":
+        e.preventDefault();
+        if (!open) {
+          openDropdown();
+        } else {
+          setFocusedIndex((prev) => Math.max(prev - 1, 0));
+        }
+        break;
+      case "Enter":
+      case " ":
+        e.preventDefault();
+        if (open && focusedIndex >= 0) {
+          onChange(options[focusedIndex].value);
+          setOpen(false);
+        } else {
+          openDropdown();
+        }
+        break;
+      case "Home":
+        if (open) {
+          e.preventDefault();
+          setFocusedIndex(0);
+        }
+        break;
+      case "End":
+        if (open) {
+          e.preventDefault();
+          setFocusedIndex(options.length - 1);
+        }
+        break;
     }
-    if (open) {
-      document.addEventListener("keydown", handleEscape);
-      return () => document.removeEventListener("keydown", handleEscape);
-    }
-  }, [open]);
+  };
+
+  const focusedOptionId = focusedIndex >= 0 && listboxId ? `${listboxId}-option-${focusedIndex}` : undefined;
 
   return (
-    <div ref={ref} className="relative">
+    <div ref={ref} className="relative" onKeyDown={handleKeyDown}>
       <motion.button
         type="button"
-        onClick={() => setOpen(!open)}
+        id={id}
+        role="combobox"
+        aria-expanded={open}
+        aria-haspopup="listbox"
+        aria-controls={open ? listboxId : undefined}
+        aria-activedescendant={open ? focusedOptionId : undefined}
+        onClick={() => (open ? setOpen(false) : openDropdown())}
         className={cn(
           "flex h-12 w-full items-center justify-between rounded-md border bg-transparent px-3 text-sm shadow-xs transition-colors",
           open
@@ -165,6 +326,7 @@ function AnimatedSelect({
         <motion.span
           animate={{ rotate: open ? 180 : 0 }}
           transition={{ duration: 0.2 }}
+          aria-hidden="true"
         >
           <PiCaretDown className="size-4 text-muted-foreground" />
         </motion.span>
@@ -173,6 +335,9 @@ function AnimatedSelect({
       <AnimatePresence>
         {open && (
           <motion.div
+            id={listboxId}
+            role="listbox"
+            aria-label={placeholder}
             initial={{ opacity: 0, y: -4, scaleY: 0.96 }}
             animate={{ opacity: 1, y: 0, scaleY: 1 }}
             exit={{ opacity: 0, y: -4, scaleY: 0.96 }}
@@ -181,10 +346,14 @@ function AnimatedSelect({
           >
             {options.map((option, index) => {
               const isActive = value === option.value;
+              const isFocused = focusedIndex === index;
               return (
                 <motion.button
                   key={option.value}
+                  id={listboxId ? `${listboxId}-option-${index}` : undefined}
                   type="button"
+                  role="option"
+                  aria-selected={isActive}
                   onClick={() => {
                     onChange(option.value);
                     setOpen(false);
@@ -196,7 +365,8 @@ function AnimatedSelect({
                     "flex w-full items-center justify-between rounded-md px-3 py-2.5 text-sm transition-colors",
                     isActive
                       ? "bg-primary/10 font-medium text-primary"
-                      : "text-foreground hover:bg-accent"
+                      : "text-foreground hover:bg-accent",
+                    isFocused && "ring-2 ring-primary/50"
                   )}
                 >
                   <span>{option.label}</span>
@@ -209,6 +379,7 @@ function AnimatedSelect({
                         stiffness: 500,
                         damping: 25,
                       }}
+                      aria-hidden="true"
                     >
                       <PiCheck className="size-4 text-primary" />
                     </motion.span>
@@ -302,7 +473,7 @@ function LicenseClassCard({
             {t("sidebar.baseRegistration")}
           </span>
           <span className="text-sm font-bold text-foreground">
-            {course.baseFee > 0 ? `${course.baseFee} \u20AC` : "\u2014"}
+            {course.baseFee > 0 ? formatPrice(course.baseFee) : "\u2014"}
           </span>
         </div>
       </div>
@@ -424,7 +595,7 @@ function Sidebar({
               </span>
               <span className="font-medium text-foreground">
                 {selectedClass && selectedClass.baseFee > 0
-                  ? `${selectedClass.baseFee} \u20AC`
+                  ? formatPrice(selectedClass.baseFee)
                   : "\u2014"}
               </span>
             </div>
@@ -442,7 +613,7 @@ function Sidebar({
               </span>
               <span className="text-lg font-bold text-primary">
                 {selectedClass && selectedClass.baseFee > 0
-                  ? `${selectedClass.baseFee} \u20AC`
+                  ? formatPrice(selectedClass.baseFee)
                   : "\u2014"}
               </span>
             </div>
@@ -514,6 +685,7 @@ const TOTAL_STEPS = 4;
 export function RegistrationWizard({
   branches: propBranches,
   courses: propCourses,
+  initialClass,
 }: RegistrationWizardProps) {
   const t = useTranslations("registration");
   const locale = useLocale();
@@ -527,29 +699,76 @@ export function RegistrationWizard({
   const courses =
     propCourses && propCourses.length > 0 ? propCourses : FALLBACK_CLASSES;
 
+  // Pre-select license class if passed via query param and valid
+  const validInitialClass =
+    initialClass && courses.some((c) => c.classId === initialClass)
+      ? initialClass
+      : "";
+
   // Step 1 state
   const [branch, setBranch] = useState("");
-  const [licenseClass, setLicenseClass] = useState("");
+  const [licenseClass, setLicenseClass] = useState(validInitialClass);
+  const [issueType, setIssueType] = useState("");
   const [step1Error, setStep1Error] = useState("");
 
   // Step 3 state
   const [privacyAccepted, setPrivacyAccepted] = useState(false);
   const [step3Error, setStep3Error] = useState("");
+  const [showMissingDocsModal, setShowMissingDocsModal] = useState(false);
+  const [missingDocLabels, setMissingDocLabels] = useState<string[]>([]);
+  const [selectedLanguages, setSelectedLanguages] = useState<string[]>(["DE"]);
+  const [documents, setDocuments] = useState<DocumentIds>({
+    id_card: null,
+    eye_test: null,
+    first_aid: null,
+    biometric_photo: null,
+    current_license: null,
+    medical_exam: null,
+    group2_eye_test: null,
+    training_record: null,
+  });
 
   // Step 2 form
   const step2Schema = z.object({
+    salutation: z.string().min(1, t("validation.salutationRequired")),
     firstName: z.string().min(1, t("validation.firstNameRequired")),
     lastName: z.string().min(1, t("validation.lastNameRequired")),
+    middleName: z.string().optional(),
     email: z
       .string()
       .min(1, t("validation.emailRequired"))
       .email(t("validation.emailInvalid")),
-    phone: z.string().min(1, t("validation.phoneRequired")),
-    birthday: z.string().optional(),
-    address: z.string().optional(),
-    city: z.string().optional(),
-    postcode: z.string().optional(),
+    phone: z
+      .string()
+      .min(1, t("validation.phoneRequired"))
+      .regex(/^[+\d\s\-/()]{6,20}$/, t("validation.phoneInvalid")),
+    birthday: z.string().min(1, t("validation.birthdayRequired")),
+    placeOfBirth: z.string().min(1, t("validation.placeOfBirthRequired")),
+    address: z.string().min(1, t("validation.addressRequired")),
+    city: z.string().min(1, t("validation.cityRequired")),
+    postcode: z
+      .string()
+      .min(1, t("validation.postcodeRequired"))
+      .regex(/^\d{4,5}$/, t("validation.postcodeInvalid")),
+    country: z.string().min(1, t("validation.countryRequired")),
+    guardianName: z.string().optional(),
+    guardianPhone: z.string().regex(/^[+\d\s\-/()]{6,20}$/, t("validation.phoneInvalid")).optional().or(z.literal("")),
+    guardianEmail: z.string().email(t("validation.emailInvalid")).optional().or(z.literal("")),
+    guardianRelationship: z.string().optional(),
     message: z.string().optional(),
+  }).superRefine((data, ctx) => {
+    const isMinor = data.birthday && calculateAge(data.birthday) < 18;
+    if (isMinor) {
+      if (!data.guardianName) {
+        ctx.addIssue({ code: "custom", path: ["guardianName"], message: t("validation.guardianNameRequired") });
+      }
+      if (!data.guardianPhone) {
+        ctx.addIssue({ code: "custom", path: ["guardianPhone"], message: t("validation.guardianPhoneRequired") });
+      }
+      if (!data.guardianRelationship) {
+        ctx.addIssue({ code: "custom", path: ["guardianRelationship"], message: t("validation.guardianRelationshipRequired") });
+      }
+    }
   });
 
   const {
@@ -561,6 +780,25 @@ export function RegistrationWizard({
     formState: { errors },
   } = useForm<Step2FormData>({
     resolver: zodResolver(step2Schema),
+    defaultValues: {
+      salutation: "",
+      firstName: "",
+      lastName: "",
+      middleName: "",
+      email: "",
+      phone: "",
+      birthday: "",
+      placeOfBirth: "",
+      address: "",
+      city: "",
+      postcode: "",
+      country: "Deutschland",
+      guardianName: "",
+      guardianPhone: "",
+      guardianEmail: "",
+      guardianRelationship: "",
+      message: "",
+    },
   });
 
   const selectedClass = courses.find((c) => c.classId === licenseClass) || null;
@@ -609,28 +847,68 @@ export function RegistrationWizard({
     goForward(3);
   });
 
-  const handleSubmitRegistration = async () => {
+  const handleSubmitClick = () => {
+    // Validate step 3 requirements
     if (!privacyAccepted) {
       setStep3Error(t("validation.privacyRequired"));
       return;
     }
+    if (selectedLanguages.length === 0) {
+      setStep3Error(t("validation.languagesRequired"));
+      return;
+    }
     setStep3Error("");
+
+    // Check for missing docs
+    const missing = getMissingDocLabels(documents, issueType, licenseClass, t);
+    if (missing.length > 0) {
+      setMissingDocLabels(missing);
+      setShowMissingDocsModal(true);
+      return;
+    }
+
+    // All docs present — submit directly
+    handleSubmitRegistration();
+  };
+
+  const handleSubmitRegistration = async () => {
+    setShowMissingDocsModal(false);
     setIsSubmitting(true);
 
     const formData = getValues();
 
     try {
       const result = await submitRegistration({
+        salutation: formData.salutation,
         first_name: formData.firstName,
         last_name: formData.lastName,
+        middle_name: formData.middleName || undefined,
         email: formData.email,
         phone: formData.phone,
-        birthday: formData.birthday || undefined,
-        address: formData.address || undefined,
-        city: formData.city || undefined,
-        postcode: formData.postcode || undefined,
+        birthday: formData.birthday,
+        place_of_birth: formData.placeOfBirth,
+        address: formData.address,
+        city: formData.city,
+        postcode: formData.postcode,
+        country: formData.country,
+        languages: selectedLanguages,
+        document_ids: {
+          id_card: documents.id_card?.file_id,
+          eye_test: documents.eye_test?.file_id,
+          first_aid: documents.first_aid?.file_id,
+          biometric_photo: documents.biometric_photo?.file_id,
+          current_license: documents.current_license?.file_id,
+          medical_exam: documents.medical_exam?.file_id,
+          group2_eye_test: documents.group2_eye_test?.file_id,
+          training_record: documents.training_record?.file_id,
+        },
         class_id: licenseClass || undefined,
         branch_id: branch || undefined,
+        issue_type: issueType || undefined,
+        guardian_name: formData.guardianName || undefined,
+        guardian_phone: formData.guardianPhone || undefined,
+        guardian_email: formData.guardianEmail || undefined,
+        guardian_relationship: formData.guardianRelationship || undefined,
         message: formData.message || undefined,
         privacy_accepted: privacyAccepted,
         language: locale,
@@ -699,6 +977,8 @@ export function RegistrationWizard({
                 setBranch={setBranch}
                 licenseClass={licenseClass}
                 setLicenseClass={setLicenseClass}
+                issueType={issueType}
+                setIssueType={setIssueType}
                 step1Error={step1Error}
                 branches={branches}
                 courses={courses}
@@ -723,9 +1003,19 @@ export function RegistrationWizard({
                 t={t}
                 privacyAccepted={privacyAccepted}
                 setPrivacyAccepted={setPrivacyAccepted}
+                selectedLanguages={selectedLanguages}
+                setSelectedLanguages={setSelectedLanguages}
+                documents={documents}
+                setDocuments={setDocuments}
                 step3Error={step3Error}
                 isSubmitting={isSubmitting}
-                onSubmit={handleSubmitRegistration}
+                issueType={issueType}
+                licenseClass={licenseClass}
+                showMissingDocsModal={showMissingDocsModal}
+                setShowMissingDocsModal={setShowMissingDocsModal}
+                missingDocLabels={missingDocLabels}
+                onSubmit={handleSubmitClick}
+                onConfirmSubmit={handleSubmitRegistration}
                 onBack={() => goBack(2)}
               />
             )}
@@ -757,6 +1047,12 @@ const CATEGORY_LABELS: Record<string, { icon: React.ComponentType<{ className?: 
   motorcycle: { icon: PiMotorcycle, labelKey: "step1.filterMotorcycle" },
   truck: { icon: PiTruck, labelKey: "step1.filterTruck" },
   bus: { icon: PiBus, labelKey: "step1.filterBus" },
+  boat: { icon: PiAnchor, labelKey: "step1.filterBoat" },
+  drone: { icon: PiDrone, labelKey: "step1.filterDrone" },
+  tractor: { icon: PiTractor, labelKey: "step1.filterTractor" },
+  seminar: { icon: PiChalkboardTeacher, labelKey: "step1.filterSeminar" },
+  qualification: { icon: PiCertificate, labelKey: "step1.filterQualification" },
+  other: { icon: PiDotsThree, labelKey: "step1.filterOther" },
 };
 
 function Step1CourseSelection({
@@ -765,6 +1061,8 @@ function Step1CourseSelection({
   setBranch,
   licenseClass,
   setLicenseClass,
+  issueType,
+  setIssueType,
   step1Error,
   branches,
   courses,
@@ -775,6 +1073,8 @@ function Step1CourseSelection({
   setBranch: (v: string) => void;
   licenseClass: string;
   setLicenseClass: (v: string) => void;
+  issueType: string;
+  setIssueType: (v: string) => void;
   step1Error: string;
   branches: BranchOption[];
   courses: CourseDisplay[];
@@ -803,6 +1103,7 @@ function Step1CourseSelection({
       <div className="space-y-1.5">
         <Label>{t("step1.branch")} *</Label>
         <AnimatedSelect
+          id="reg-branch"
           options={branches}
           value={branch}
           onChange={setBranch}
@@ -891,6 +1192,24 @@ function Step1CourseSelection({
         </div>
       </div>
 
+      {/* Issue Type (optional) */}
+      <div className="space-y-1.5">
+        <Label>{t("step1.issueType")}</Label>
+        <AnimatedSelect
+          id="reg-issueType"
+          options={[
+            { value: "FIRST_ISSUE", label: t("step1.issueTypeFirstIssue") },
+            { value: "EXTENSION", label: t("step1.issueTypeExtension") },
+            { value: "SCHOOL_TRANSFER", label: t("step1.issueTypeSchoolTransfer") },
+            { value: "OTHER", label: t("step1.issueTypeOther") },
+          ]}
+          value={issueType}
+          onChange={setIssueType}
+          placeholder={t("step1.issueTypePlaceholder")}
+        />
+        <p className="text-xs text-muted-foreground">{t("step1.issueTypeHint")}</p>
+      </div>
+
       {step1Error && (
         <p className="text-sm text-destructive">{step1Error}</p>
       )}
@@ -930,13 +1249,35 @@ function Step2PersonalData({
   onNext: () => void;
   onBack: () => void;
 }) {
+  const birthday = watch("birthday") || "";
+  const isMinor = birthday ? calculateAge(birthday) < 18 : false;
+
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-3xl font-extrabold text-foreground">
+        <h2 className="text-2xl font-extrabold text-foreground sm:text-3xl">
           {t("step2.title")}
         </h2>
         <p className="mt-1.5 text-muted-foreground">{t("step2.subtitle")}</p>
+        <p className="mt-1 text-xs text-muted-foreground/70">{t("step2.requiredNote")}</p>
+      </div>
+
+      {/* Salutation */}
+      <div className="space-y-1.5">
+        <Label>{t("step2.salutation")} *</Label>
+        <AnimatedSelect
+          id="reg-salutation"
+          options={[
+            { value: "Herr", label: t("step2.salutationMr") },
+            { value: "Frau", label: t("step2.salutationMs") },
+          ]}
+          value={watch("salutation") || ""}
+          onChange={(v) => setValue("salutation", v)}
+          placeholder={t("step2.salutationPlaceholder")}
+        />
+        {errors.salutation && (
+          <p id="reg-salutation-error" className="text-xs text-destructive">{errors.salutation.message}</p>
+        )}
       </div>
 
       {/* First Name + Last Name */}
@@ -947,12 +1288,11 @@ function Step2PersonalData({
             id="reg-firstName"
             {...register("firstName")}
             aria-invalid={!!errors.firstName}
+            aria-describedby={errors.firstName ? "reg-firstName-error" : undefined}
             className="h-12"
           />
           {errors.firstName && (
-            <p className="text-xs text-destructive">
-              {errors.firstName.message}
-            </p>
+            <p id="reg-firstName-error" className="text-xs text-destructive">{errors.firstName.message}</p>
           )}
         </div>
         <div className="space-y-1.5">
@@ -961,14 +1301,24 @@ function Step2PersonalData({
             id="reg-lastName"
             {...register("lastName")}
             aria-invalid={!!errors.lastName}
+            aria-describedby={errors.lastName ? "reg-lastName-error" : undefined}
             className="h-12"
           />
           {errors.lastName && (
-            <p className="text-xs text-destructive">
-              {errors.lastName.message}
-            </p>
+            <p id="reg-lastName-error" className="text-xs text-destructive">{errors.lastName.message}</p>
           )}
         </div>
+      </div>
+
+      {/* Middle Name */}
+      <div className="space-y-1.5">
+        <Label htmlFor="reg-middleName">{t("step2.middleName")}</Label>
+        <Input
+          id="reg-middleName"
+          {...register("middleName")}
+          className="h-12"
+        />
+        <p className="text-xs text-muted-foreground">{t("step2.middleNameHint")}</p>
       </div>
 
       {/* Email */}
@@ -979,10 +1329,11 @@ function Step2PersonalData({
           type="email"
           {...register("email")}
           aria-invalid={!!errors.email}
+          aria-describedby={errors.email ? "reg-email-error" : undefined}
           className="h-12"
         />
         {errors.email && (
-          <p className="text-xs text-destructive">{errors.email.message}</p>
+          <p id="reg-email-error" className="text-xs text-destructive">{errors.email.message}</p>
         )}
       </div>
 
@@ -992,53 +1343,207 @@ function Step2PersonalData({
         <Input
           id="reg-phone"
           type="tel"
+          inputMode="tel"
+          placeholder="+49 123 4567890"
+          maxLength={20}
           {...register("phone")}
           aria-invalid={!!errors.phone}
+          aria-describedby={errors.phone ? "reg-phone-error" : undefined}
           className="h-12"
         />
         {errors.phone && (
-          <p className="text-xs text-destructive">{errors.phone.message}</p>
+          <p id="reg-phone-error" className="text-xs text-destructive">{errors.phone.message}</p>
         )}
       </div>
 
-      {/* Birthday */}
-      <div className="space-y-1.5">
-        <Label htmlFor="reg-birthday">{t("step2.birthday")}</Label>
-        <DatePicker
-          id="reg-birthday"
-          value={watch("birthday") || ""}
-          onChange={(val) => setValue("birthday", val)}
-          placeholder="TT.MM.JJJJ"
-          maxDate={new Date().toISOString().split("T")[0]}
-          error={errors.birthday?.message}
-        />
-      </div>
-
-      {/* Address */}
-      <div className="space-y-1.5">
-        <Label htmlFor="reg-address">{t("step2.address")}</Label>
-        <Input
-          id="reg-address"
-          {...register("address")}
-          className="h-12"
-        />
-      </div>
-
-      {/* City + Postcode */}
+      {/* Birthday + Place of Birth */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="space-y-1.5">
-          <Label htmlFor="reg-city">{t("step2.city")}</Label>
-          <Input id="reg-city" {...register("city")} className="h-12" />
-        </div>
-        <div className="space-y-1.5">
-          <Label htmlFor="reg-postcode">{t("step2.postcode")}</Label>
-          <Input
-            id="reg-postcode"
-            {...register("postcode")}
-            className="h-12"
+          <Label htmlFor="reg-birthday">{t("step2.birthday")} *</Label>
+          <DatePicker
+            id="reg-birthday"
+            value={birthday}
+            onChange={(val) => setValue("birthday", val)}
+            placeholder="TT.MM.JJJJ"
+            maxDate={new Date().toISOString().split("T")[0]}
+            error={errors.birthday?.message}
           />
         </div>
+        <div className="space-y-1.5">
+          <Label htmlFor="reg-placeOfBirth">{t("step2.placeOfBirth")} *</Label>
+          <Input
+            id="reg-placeOfBirth"
+            {...register("placeOfBirth")}
+            aria-invalid={!!errors.placeOfBirth}
+            aria-describedby={errors.placeOfBirth ? "reg-placeOfBirth-error" : undefined}
+            className="h-12"
+          />
+          {errors.placeOfBirth && (
+            <p id="reg-placeOfBirth-error" className="text-xs text-destructive">{errors.placeOfBirth.message}</p>
+          )}
+        </div>
       </div>
+
+      {/* Address Section */}
+      <div className="space-y-4 border-t border-border pt-4">
+        <h3 className="text-sm font-bold uppercase tracking-wider text-muted-foreground">
+          {t("step2.addressSection")}
+        </h3>
+
+        {/* Address */}
+        <div className="space-y-1.5">
+          <Label htmlFor="reg-address">{t("step2.address")} *</Label>
+          <Input
+            id="reg-address"
+            {...register("address")}
+            aria-invalid={!!errors.address}
+            aria-describedby={errors.address ? "reg-address-error" : undefined}
+            className="h-12"
+          />
+          {errors.address && (
+            <p id="reg-address-error" className="text-xs text-destructive">{errors.address.message}</p>
+          )}
+        </div>
+
+        {/* City + Postcode */}
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="space-y-1.5">
+            <Label htmlFor="reg-city">{t("step2.city")} *</Label>
+            <Input
+              id="reg-city"
+              {...register("city")}
+              aria-invalid={!!errors.city}
+              aria-describedby={errors.city ? "reg-city-error" : undefined}
+              className="h-12"
+            />
+            {errors.city && (
+              <p id="reg-city-error" className="text-xs text-destructive">{errors.city.message}</p>
+            )}
+          </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="reg-postcode">{t("step2.postcode")} *</Label>
+            <Input
+              id="reg-postcode"
+              inputMode="numeric"
+              placeholder="z.B. 99084"
+              maxLength={5}
+              {...register("postcode")}
+              aria-invalid={!!errors.postcode}
+              aria-describedby={errors.postcode ? "reg-postcode-error" : undefined}
+              className="h-12"
+            />
+            {errors.postcode && (
+              <p id="reg-postcode-error" className="text-xs text-destructive">{errors.postcode.message}</p>
+            )}
+          </div>
+        </div>
+
+        {/* Country */}
+        <div className="space-y-1.5">
+          <Label htmlFor="reg-country">{t("step2.country")} *</Label>
+          <Input
+            id="reg-country"
+            {...register("country")}
+            aria-invalid={!!errors.country}
+            aria-describedby={errors.country ? "reg-country-error" : undefined}
+            className="h-12"
+          />
+          {errors.country && (
+            <p id="reg-country-error" className="text-xs text-destructive">{errors.country.message}</p>
+          )}
+        </div>
+      </div>
+
+      {/* Guardian Section (conditional for minors) */}
+      <AnimatePresence>
+        {isMinor && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.3 }}
+            className="overflow-hidden"
+          >
+            <div className="space-y-4 rounded-lg border border-amber-200 bg-amber-50 p-4 dark:border-amber-900 dark:bg-amber-950/30">
+              <div>
+                <h3 className="text-sm font-bold text-amber-900 dark:text-amber-100">
+                  {t("step2.guardianSection")}
+                </h3>
+                <p className="mt-1 text-xs text-amber-700 dark:text-amber-300">
+                  {t("step2.guardianInfo")}
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div className="space-y-1.5">
+                  <Label htmlFor="reg-guardianName">{t("step2.guardianName")} *</Label>
+                  <Input
+                    id="reg-guardianName"
+                    {...register("guardianName")}
+                    aria-invalid={!!errors.guardianName}
+                    aria-describedby={errors.guardianName ? "reg-guardianName-error" : undefined}
+                    className="h-12 border-amber-200 bg-background dark:border-amber-900"
+                  />
+                  {errors.guardianName && (
+                    <p id="reg-guardianName-error" className="text-xs text-destructive">{errors.guardianName.message}</p>
+                  )}
+                </div>
+                <div className="space-y-1.5">
+                  <Label htmlFor="reg-guardianPhone">{t("step2.guardianPhone")} *</Label>
+                  <Input
+                    id="reg-guardianPhone"
+                    type="tel"
+                    inputMode="tel"
+                    placeholder="+49 123 4567890"
+                    maxLength={20}
+                    {...register("guardianPhone")}
+                    aria-invalid={!!errors.guardianPhone}
+                    aria-describedby={errors.guardianPhone ? "reg-guardianPhone-error" : undefined}
+                    className="h-12 border-amber-200 bg-background dark:border-amber-900"
+                  />
+                  {errors.guardianPhone && (
+                    <p id="reg-guardianPhone-error" className="text-xs text-destructive">{errors.guardianPhone.message}</p>
+                  )}
+                </div>
+              </div>
+
+              <div className="space-y-1.5">
+                <Label>{t("step2.guardianRelationship")} *</Label>
+                <AnimatedSelect
+                  id="reg-guardianRelationship"
+                  options={[
+                    { value: "Mutter", label: t("step2.guardianRelationshipMother") },
+                    { value: "Vater", label: t("step2.guardianRelationshipFather") },
+                    { value: "Sorgeberechtigte/r", label: t("step2.guardianRelationshipLegalGuardian") },
+                    { value: "Sonstige", label: t("step2.guardianRelationshipOther") },
+                  ]}
+                  value={watch("guardianRelationship") || ""}
+                  onChange={(v) => setValue("guardianRelationship", v)}
+                  placeholder={t("step2.guardianRelationshipPlaceholder")}
+                />
+                {errors.guardianRelationship && (
+                  <p id="reg-guardianRelationship-error" className="text-xs text-destructive">{errors.guardianRelationship.message}</p>
+                )}
+              </div>
+
+              <div className="space-y-1.5">
+                <Label htmlFor="reg-guardianEmail">{t("step2.guardianEmail")}</Label>
+                <Input
+                  id="reg-guardianEmail"
+                  type="email"
+                  {...register("guardianEmail")}
+                  aria-invalid={!!errors.guardianEmail}
+                  aria-describedby={errors.guardianEmail ? "reg-guardianEmail-error" : undefined}
+                  className="h-12 border-amber-200 bg-background dark:border-amber-900"
+                />
+                {errors.guardianEmail && (
+                  <p id="reg-guardianEmail-error" className="text-xs text-destructive">{errors.guardianEmail.message}</p>
+                )}
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Message / Notes */}
       <div className="space-y-1.5">
@@ -1076,44 +1581,214 @@ function Step3Documents({
   t,
   privacyAccepted,
   setPrivacyAccepted,
+  selectedLanguages,
+  setSelectedLanguages,
+  documents,
+  setDocuments,
   step3Error,
   isSubmitting,
+  issueType,
+  licenseClass,
+  showMissingDocsModal,
+  setShowMissingDocsModal,
+  missingDocLabels,
   onSubmit,
+  onConfirmSubmit,
   onBack,
 }: {
   t: ReturnType<typeof useTranslations>;
   privacyAccepted: boolean;
   setPrivacyAccepted: (v: boolean) => void;
+  selectedLanguages: string[];
+  setSelectedLanguages: (v: string[]) => void;
+  documents: DocumentIds;
+  setDocuments: (v: DocumentIds) => void;
   step3Error: string;
   isSubmitting: boolean;
+  issueType: string;
+  licenseClass: string;
+  showMissingDocsModal: boolean;
+  setShowMissingDocsModal: (v: boolean) => void;
+  missingDocLabels: string[];
   onSubmit: () => void;
+  onConfirmSubmit: () => void;
   onBack: () => void;
 }) {
+  const uploadT = {
+    dropzone: t("step3.uploadDropzone"),
+    uploading: t("step3.uploading"),
+    uploadError: t("step3.uploadError"),
+    fileTooLarge: t("step3.fileTooLarge"),
+    invalidType: t("step3.invalidFileType"),
+    remove: t("step3.removeFile"),
+  };
+
+  const isExtension = issueType === "EXTENSION";
+  const isSchoolTransfer = issueType === "SCHOOL_TRANSFER";
+  const isTruckBus = TRUCK_BUS_CLASSES.includes(licenseClass);
+
+  const toggleLanguage = (code: string, checked: boolean) => {
+    if (checked) {
+      setSelectedLanguages([...selectedLanguages, code]);
+    } else {
+      setSelectedLanguages(selectedLanguages.filter((l) => l !== code));
+    }
+  };
+
+  const updateDocument = (key: keyof DocumentIds, file: UploadedFile | null) => {
+    setDocuments({ ...documents, [key]: file });
+  };
+
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-3xl font-extrabold text-foreground">
+        <h2 className="text-2xl font-extrabold text-foreground sm:text-3xl">
           {t("step3.title")}
         </h2>
         <p className="mt-1.5 text-muted-foreground">{t("step3.subtitle")}</p>
       </div>
 
-      {/* File Upload Dropzone (placeholder) */}
-      <div>
-        <Label>{t("step3.upload")}</Label>
-        <div className="mt-2 flex min-h-40 cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-muted-foreground/20 bg-muted/30 p-6 transition-colors hover:border-primary/30 hover:bg-muted/50 sm:min-h-50">
-          <PiUpload className="size-8 text-muted-foreground/40" />
-          <p className="mt-2 text-sm text-muted-foreground">
-            {t("step3.dropzone")}
+      {/* Info banner — docs are optional, school will request them */}
+      <div className="flex items-start gap-3 rounded-lg border border-blue-200 bg-blue-50 p-4 dark:border-blue-900 dark:bg-blue-950/30">
+        <PiUpload className="mt-0.5 size-5 shrink-0 text-blue-600 dark:text-blue-400" />
+        <div>
+          <p className="text-sm font-medium text-blue-900 dark:text-blue-100">
+            {t("step3.docsOptionalTitle")}
           </p>
-          <p className="mt-1 text-xs text-muted-foreground/60">
-            {t("step3.uploadHint")}
+          <p className="mt-1 text-xs text-blue-700 dark:text-blue-300">
+            {t("step3.docsOptionalHint")}
           </p>
         </div>
       </div>
 
+      {/* Document Uploads */}
+      <div className="space-y-4">
+        <h3 className="text-sm font-bold uppercase tracking-wider text-muted-foreground">
+          {t("step3.documentsSection")}
+        </h3>
+
+        {/* Current license — shown for EXTENSION */}
+        {isExtension && (
+          <DocumentUploadField
+            label={t("step3.currentLicense")}
+            hint={t("step3.currentLicenseHint")}
+            value={documents.current_license}
+            onUploaded={(file) => updateDocument("current_license", file)}
+            onRemove={() => updateDocument("current_license", null)}
+            uploadFn={uploadRegistrationFile}
+            t={uploadT}
+          />
+        )}
+
+        {/* Training record — shown for SCHOOL_TRANSFER */}
+        {isSchoolTransfer && (
+          <DocumentUploadField
+            label={t("step3.trainingRecord")}
+            hint={t("step3.trainingRecordHint")}
+            value={documents.training_record}
+            onUploaded={(file) => updateDocument("training_record", file)}
+            onRemove={() => updateDocument("training_record", null)}
+            uploadFn={uploadRegistrationFile}
+            t={uploadT}
+          />
+        )}
+
+        <DocumentUploadField
+          label={t("step3.idCard")}
+          hint={t("step3.idCardHint")}
+          value={documents.id_card}
+          onUploaded={(file) => updateDocument("id_card", file)}
+          onRemove={() => updateDocument("id_card", null)}
+          uploadFn={uploadRegistrationFile}
+          t={uploadT}
+        />
+
+        <DocumentUploadField
+          label={t("step3.eyeTest")}
+          hint={isTruckBus ? t("step3.eyeTestHintGroup2") : t("step3.eyeTestHint")}
+          value={documents.eye_test}
+          onUploaded={(file) => updateDocument("eye_test", file)}
+          onRemove={() => updateDocument("eye_test", null)}
+          uploadFn={uploadRegistrationFile}
+          t={uploadT}
+        />
+
+        <DocumentUploadField
+          label={t("step3.firstAid")}
+          hint={t("step3.firstAidHint")}
+          value={documents.first_aid}
+          onUploaded={(file) => updateDocument("first_aid", file)}
+          onRemove={() => updateDocument("first_aid", null)}
+          uploadFn={uploadRegistrationFile}
+          t={uploadT}
+        />
+
+        <DocumentUploadField
+          label={t("step3.biometricPhoto")}
+          hint={t("step3.biometricPhotoHint")}
+          accept="image/*"
+          maxSize={5 * 1024 * 1024}
+          value={documents.biometric_photo}
+          onUploaded={(file) => updateDocument("biometric_photo", file)}
+          onRemove={() => updateDocument("biometric_photo", null)}
+          uploadFn={uploadRegistrationFile}
+          t={uploadT}
+        />
+
+        {/* Medical exam + Group 2 eye test — shown for truck/bus classes */}
+        {isTruckBus && (
+          <>
+            <DocumentUploadField
+              label={t("step3.medicalExam")}
+              hint={t("step3.medicalExamHint")}
+              value={documents.medical_exam}
+              onUploaded={(file) => updateDocument("medical_exam", file)}
+              onRemove={() => updateDocument("medical_exam", null)}
+              uploadFn={uploadRegistrationFile}
+              t={uploadT}
+            />
+            <DocumentUploadField
+              label={t("step3.group2EyeTest")}
+              hint={t("step3.group2EyeTestHint")}
+              value={documents.group2_eye_test}
+              onUploaded={(file) => updateDocument("group2_eye_test", file)}
+              onRemove={() => updateDocument("group2_eye_test", null)}
+              uploadFn={uploadRegistrationFile}
+              t={uploadT}
+            />
+          </>
+        )}
+      </div>
+
+      {/* Languages */}
+      <div className="space-y-3 border-t border-border pt-4">
+        <div>
+          <Label className="mb-1 block">{t("step3.languagesSection")} *</Label>
+          <p className="text-xs text-muted-foreground">{t("step3.languagesHint")}</p>
+        </div>
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+          {LANGUAGE_OPTIONS.map((lang) => (
+            <label
+              key={lang.value}
+              className={cn(
+                "flex cursor-pointer items-center gap-2.5 rounded-lg border p-3 transition-colors",
+                selectedLanguages.includes(lang.value)
+                  ? "border-primary/50 bg-primary/5"
+                  : "border-border hover:border-primary/30"
+              )}
+            >
+              <Checkbox
+                checked={selectedLanguages.includes(lang.value)}
+                onCheckedChange={(checked) => toggleLanguage(lang.value, checked === true)}
+              />
+              <span className="text-sm text-foreground">{lang.label}</span>
+            </label>
+          ))}
+        </div>
+      </div>
+
       {/* Privacy Checkbox */}
-      <div className="flex items-start gap-3">
+      <div className="flex items-start gap-3 border-t border-border pt-4">
         <Checkbox
           id="privacy"
           checked={privacyAccepted}
@@ -1163,6 +1838,48 @@ function Step3Documents({
           {isSubmitting ? t("step3.submitting") : t("step3.submit")}
         </Button>
       </div>
+
+      {/* Missing documents confirmation modal */}
+      <Dialog open={showMissingDocsModal} onOpenChange={setShowMissingDocsModal}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-amber-100 dark:bg-amber-950/30">
+              <PiWarning className="size-6 text-amber-600 dark:text-amber-400" />
+            </div>
+            <DialogTitle className="text-center">
+              {t("step3.missingDocsModalTitle")}
+            </DialogTitle>
+            <DialogDescription className="text-center">
+              {t("step3.missingDocsModalDescription")}
+            </DialogDescription>
+          </DialogHeader>
+
+          <ul className="space-y-1.5 rounded-lg border border-border bg-muted/50 p-3">
+            {missingDocLabels.map((label) => (
+              <li key={label} className="flex items-center gap-2 text-sm text-foreground">
+                <span className="size-1.5 shrink-0 rounded-full bg-amber-500" />
+                {label}
+              </li>
+            ))}
+          </ul>
+
+          <p className="text-xs text-muted-foreground">
+            {t("step3.missingDocsModalNote")}
+          </p>
+
+          <DialogFooter>
+            <DialogClose render={<Button variant="outline" />}>
+              {t("step3.missingDocsModalCancel")}
+            </DialogClose>
+            <Button
+              onClick={onConfirmSubmit}
+              disabled={isSubmitting}
+            >
+              {isSubmitting ? t("step3.submitting") : t("step3.missingDocsModalSubmit")}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

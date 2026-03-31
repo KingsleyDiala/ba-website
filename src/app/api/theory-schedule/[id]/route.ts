@@ -7,10 +7,19 @@ export async function GET(
   { params }: { params: Promise<{ id: string }> }
 ) {
   const { id } = await params;
+
+  // Validate ID format to prevent path traversal / SSRF
+  if (!/^[a-zA-Z0-9\-]+$/.test(id)) {
+    return NextResponse.json(
+      { error: "Invalid ID format" },
+      { status: 400 }
+    );
+  }
+
   const next = request.nextUrl.searchParams.get("next") === "true";
 
   try {
-    const url = `${API_BASE}/website/public/theory-courses/${id}/schedule${next ? "?next=true" : ""}`;
+    const url = `${API_BASE}/website/public/theory-courses/${encodeURIComponent(id)}/schedule${next ? "?next=true" : ""}`;
     const res = await fetch(url, {
       headers: { "Content-Type": "application/json" },
     });
