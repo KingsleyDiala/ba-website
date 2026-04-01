@@ -57,7 +57,7 @@ export type TrainingHour = {
   zusatzstoff_hours?: number | null;
 };
 
-export type CourseDetail = Course & {
+export type CourseDetail = Omit<Course, "price_items"> & {
   training_hours: TrainingHour[];
   price_items: Array<{
     id: string;
