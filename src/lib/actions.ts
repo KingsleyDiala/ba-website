@@ -12,7 +12,7 @@ const contactFormSchema = z.object({
   phone: z.string().max(20).optional(),
   subject: z.string().max(200).optional(),
   message: z.string().min(1).max(5000),
-  branch_id: z.string().uuid().optional(),
+  branch_id: z.string().max(100).optional().or(z.literal("")),
 });
 
 const registrationSchema = z.object({
@@ -56,8 +56,11 @@ const registrationSchema = z.object({
  * Runs on the server — backend URL is never exposed to the client.
  */
 export async function submitContactForm(data: unknown) {
-  const validated = contactFormSchema.parse(data);
-  return postPublic("/contact", validated);
+  const result = contactFormSchema.safeParse(data);
+  if (!result.success) {
+    return { success: false, message: "" };
+  }
+  return postPublic("/contact", result.data);
 }
 
 /**

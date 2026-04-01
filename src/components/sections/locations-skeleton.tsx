@@ -92,7 +92,7 @@ export function LocationsSkeleton() {
       {/* CTA Section skeleton */}
       <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-muted to-muted/80 px-6 py-16 text-center sm:px-12 sm:py-20">
+          <div className="relative overflow-hidden rounded-2xl bg-linear-to-br from-muted to-muted/80 px-6 py-16 text-center sm:px-12 sm:py-20">
             <SkeletonBox className="mx-auto h-8 w-56 sm:h-9 sm:w-72" />
             <SkeletonBox className="mx-auto mt-4 h-5 w-48 sm:w-80" />
             <SkeletonBox className="mx-auto mt-8 h-12 w-48 rounded-full" />

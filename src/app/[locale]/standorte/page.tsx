@@ -1,19 +1,15 @@
-import { setRequestLocale } from "next-intl/server";
-import { getTranslations } from "next-intl/server";
+import { setRequestLocale, getTranslations } from "next-intl/server";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { AnimatedSection } from "@/components/shared/animated-section";
 import { Button } from "@/components/ui/button";
 import {
   PiMapPin,
-  PiMapPinFill,
   PiPhone,
   PiEnvelope,
   PiClock,
   PiArrowRight,
   PiNavigationArrow,
-  PiPlus,
-  PiMinus,
 } from "react-icons/pi";
 import { cn } from "@/lib/utils";
 import { fetchPublic } from "@/lib/api";
@@ -121,15 +117,6 @@ const CARD_GRADIENTS = [
 /* Map pin positions (spread across the "map" area)                    */
 /* ------------------------------------------------------------------ */
 
-const PIN_POSITIONS = [
-  { top: "30%", left: "35%" },
-  { top: "55%", left: "60%" },
-  { top: "40%", left: "72%" },
-  { top: "65%", left: "28%" },
-  { top: "25%", left: "55%" },
-  { top: "50%", left: "45%" },
-];
-
 /* ------------------------------------------------------------------ */
 /* Page Component                                                      */
 /* ------------------------------------------------------------------ */
@@ -158,8 +145,6 @@ export default async function LocationsPage({
       : FALLBACK_BRANCHES;
 
   // Extract hero and CTA background images from content blocks
-  const heroBlock = contentBlocks?.find((b) => b.section === "hero");
-  const heroImageUrl = heroBlock?.image?.url;
   const ctaBlock = contentBlocks?.find((b) => b.section === "cta");
   const ctaImageUrl = ctaBlock?.image?.url;
 

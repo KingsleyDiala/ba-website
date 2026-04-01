@@ -1,21 +1,26 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
 import { useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
-import { z } from "zod";
 import { toast } from "sonner";
 import { motion, AnimatePresence } from "motion/react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-import { PiPaperPlaneTilt, PiCaretDown, PiCheck } from "react-icons/pi";
+import {
+  PiPaperPlaneTilt,
+  PiCaretDown,
+  PiCheck,
+  PiCheckCircle,
+  PiArrowLeft,
+} from "react-icons/pi";
 import { cn } from "@/lib/utils";
 import { submitContactForm } from "@/lib/actions";
 
 /* ------------------------------------------------------------------ */
-/* Custom animated select                                              */
+/* Custom animated select (accessible)                                 */
 /* ------------------------------------------------------------------ */
 
 interface SelectOption {
@@ -28,14 +33,18 @@ function AnimatedSelect({
   value,
   onChange,
   placeholder,
+  id,
 }: {
   options: SelectOption[];
   value: string;
   onChange: (value: string) => void;
   placeholder: string;
+  id?: string;
 }) {
   const [open, setOpen] = useState(false);
+  const [focusedIndex, setFocusedIndex] = useState(-1);
   const ref = useRef<HTMLDivElement>(null);
+  const listboxId = id ? `${id}-listbox` : undefined;
 
   const selected = options.find((o) => o.value === value);
 
@@ -51,21 +60,53 @@ function AnimatedSelect({
     }
   }, [open]);
 
-  useEffect(() => {
-    function handleEscape(e: KeyboardEvent) {
-      if (e.key === "Escape") setOpen(false);
+  const openDropdown = useCallback(() => {
+    setOpen(true);
+    const selectedIdx = options.findIndex((o) => o.value === value);
+    setFocusedIndex(selectedIdx >= 0 ? selectedIdx : 0);
+  }, [options, value]);
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    switch (e.key) {
+      case "Escape":
+        setOpen(false);
+        break;
+      case "ArrowDown":
+        e.preventDefault();
+        if (!open) openDropdown();
+        else setFocusedIndex((prev) => Math.min(prev + 1, options.length - 1));
+        break;
+      case "ArrowUp":
+        e.preventDefault();
+        if (!open) openDropdown();
+        else setFocusedIndex((prev) => Math.max(prev - 1, 0));
+        break;
+      case "Enter":
+      case " ":
+        e.preventDefault();
+        if (open && focusedIndex >= 0) {
+          onChange(options[focusedIndex].value);
+          setOpen(false);
+        } else {
+          openDropdown();
+        }
+        break;
     }
-    if (open) {
-      document.addEventListener("keydown", handleEscape);
-      return () => document.removeEventListener("keydown", handleEscape);
-    }
-  }, [open]);
+  };
+
+  const focusedOptionId = focusedIndex >= 0 && listboxId ? `${listboxId}-option-${focusedIndex}` : undefined;
 
   return (
-    <div ref={ref} className="relative">
+    <div ref={ref} className="relative" onKeyDown={handleKeyDown}>
       <motion.button
         type="button"
-        onClick={() => setOpen(!open)}
+        id={id}
+        role="combobox"
+        aria-expanded={open}
+        aria-haspopup="listbox"
+        aria-controls={open ? listboxId : undefined}
+        aria-activedescendant={open ? focusedOptionId : undefined}
+        onClick={() => (open ? setOpen(false) : openDropdown())}
         className={cn(
           "flex h-12 w-full items-center justify-between rounded-md border bg-transparent px-3 text-sm shadow-xs transition-colors",
           open
@@ -79,6 +120,7 @@ function AnimatedSelect({
         <motion.span
           animate={{ rotate: open ? 180 : 0 }}
           transition={{ duration: 0.2 }}
+          aria-hidden="true"
         >
           <PiCaretDown className="size-4 text-muted-foreground" />
         </motion.span>
@@ -87,6 +129,9 @@ function AnimatedSelect({
       <AnimatePresence>
         {open && (
           <motion.div
+            id={listboxId}
+            role="listbox"
+            aria-label={placeholder}
             initial={{ opacity: 0, y: -4, scaleY: 0.96 }}
             animate={{ opacity: 1, y: 0, scaleY: 1 }}
             exit={{ opacity: 0, y: -4, scaleY: 0.96 }}
@@ -95,10 +140,14 @@ function AnimatedSelect({
           >
             {options.map((option, index) => {
               const isActive = value === option.value;
+              const isFocused = focusedIndex === index;
               return (
                 <motion.button
                   key={option.value}
+                  id={listboxId ? `${listboxId}-option-${index}` : undefined}
                   type="button"
+                  role="option"
+                  aria-selected={isActive}
                   onClick={() => {
                     onChange(option.value);
                     setOpen(false);
@@ -110,7 +159,8 @@ function AnimatedSelect({
                     "flex w-full items-center justify-between rounded-md px-3 py-2.5 text-sm transition-colors",
                     isActive
                       ? "bg-primary/10 font-medium text-primary"
-                      : "text-foreground hover:bg-accent"
+                      : "text-foreground hover:bg-accent",
+                    isFocused && "ring-2 ring-primary/50"
                   )}
                 >
                   <span>{option.label}</span>
@@ -119,6 +169,7 @@ function AnimatedSelect({
                       initial={{ scale: 0 }}
                       animate={{ scale: 1 }}
                       transition={{ type: "spring", stiffness: 500, damping: 25 }}
+                      aria-hidden="true"
                     >
                       <PiCheck className="size-4 text-primary" />
                     </motion.span>
@@ -130,6 +181,66 @@ function AnimatedSelect({
         )}
       </AnimatePresence>
     </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Success State                                                       */
+/* ------------------------------------------------------------------ */
+
+function SuccessState({
+  t,
+  onReset,
+}: {
+  t: (key: string) => string;
+  onReset: () => void;
+}) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, scale: 0.95 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ duration: 0.4, ease: "easeOut" }}
+      className="flex flex-col items-center py-8 text-center sm:py-12"
+    >
+      <motion.div
+        initial={{ scale: 0 }}
+        animate={{ scale: 1 }}
+        transition={{ type: "spring", stiffness: 260, damping: 20, delay: 0.1 }}
+        className="flex size-16 items-center justify-center rounded-full bg-green-100 sm:size-20 dark:bg-green-950/30"
+      >
+        <PiCheckCircle className="size-8 text-green-600 sm:size-10 dark:text-green-400" />
+      </motion.div>
+      <motion.h3
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.25 }}
+        className="mt-5 text-xl font-bold text-foreground sm:mt-6 sm:text-2xl"
+      >
+        {t("successTitle")}
+      </motion.h3>
+      <motion.p
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.35 }}
+        className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-muted-foreground sm:mt-3 sm:text-base"
+      >
+        {t("successMessage")}
+      </motion.p>
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.45 }}
+      >
+        <Button
+          variant="outline"
+          onClick={onReset}
+          className="mt-6 sm:mt-8"
+        >
+          <PiArrowLeft className="mr-2 size-4" />
+          {t("sendAnother")}
+        </Button>
+      </motion.div>
+    </motion.div>
   );
 }
 
@@ -160,6 +271,7 @@ export function ContactForm({
   const t = useTranslations("contact.form");
   const tv = useTranslations("validation");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
   const [selectedSubject, setSelectedSubject] = useState<string>("");
   const [selectedBranch, setSelectedBranch] = useState<string>("");
 
@@ -171,15 +283,13 @@ export function ContactForm({
     label: t(`subjects.${s}`),
   }));
 
-  const schema = z.object({
-    firstName: z.string().min(1, tv("firstNameRequired")),
-    lastName: z.string().min(1, tv("lastNameRequired")),
-    email: z.string().min(1, tv("required")).email(tv("emailInvalid")),
-    phone: z.string().optional(),
-    message: z.string().min(1, tv("messageRequired")),
-  });
-
-  type FormData = z.infer<typeof schema>;
+  type FormData = {
+    firstName: string;
+    lastName: string;
+    email: string;
+    phone?: string;
+    message: string;
+  };
 
   const {
     register,
@@ -188,29 +298,33 @@ export function ContactForm({
     formState: { errors },
   } = useForm<FormData>();
 
-  const onSubmit = async (data: FormData) => {
-    const result = schema.safeParse(data);
-    if (!result.success) return;
+  const resetForm = () => {
+    reset();
+    setSelectedSubject("");
+    setSelectedBranch("");
+    setIsSuccess(false);
+  };
 
+  const onSubmit = async (data: FormData) => {
     setIsSubmitting(true);
     try {
       const fullName = `${data.firstName} ${data.lastName}`.trim();
-      const result2 = await submitContactForm({
+      const response = await submitContactForm({
         name: fullName,
         email: data.email,
-        phone: data.phone,
+        phone: data.phone || undefined,
         message: data.message,
         subject: selectedSubject || undefined,
         branch_id: selectedBranch || undefined,
       });
 
-      if (result2.success) {
-        toast.success(result2.message || t("success"));
+      if (response.success) {
+        setIsSuccess(true);
         reset();
         setSelectedSubject("");
         setSelectedBranch("");
       } else {
-        toast.error(result2.message || t("error"));
+        toast.error(response.message || t("error"));
       }
     } catch {
       toast.error(t("error"));
@@ -218,6 +332,10 @@ export function ContactForm({
       setIsSubmitting(false);
     }
   };
+
+  if (isSuccess) {
+    return <SuccessState t={t} onReset={resetForm} />;
+  }
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 sm:space-y-5">
@@ -229,10 +347,11 @@ export function ContactForm({
             id="contact-firstName"
             {...register("firstName", { required: tv("firstNameRequired") })}
             aria-invalid={!!errors.firstName}
+            aria-describedby={errors.firstName ? "contact-firstName-error" : undefined}
             className="h-12"
           />
           {errors.firstName && (
-            <p className="text-xs text-destructive">
+            <p id="contact-firstName-error" className="text-xs text-destructive">
               {errors.firstName.message}
             </p>
           )}
@@ -243,10 +362,11 @@ export function ContactForm({
             id="contact-lastName"
             {...register("lastName", { required: tv("lastNameRequired") })}
             aria-invalid={!!errors.lastName}
+            aria-describedby={errors.lastName ? "contact-lastName-error" : undefined}
             className="h-12"
           />
           {errors.lastName && (
-            <p className="text-xs text-destructive">
+            <p id="contact-lastName-error" className="text-xs text-destructive">
               {errors.lastName.message}
             </p>
           )}
@@ -259,6 +379,7 @@ export function ContactForm({
         <Input
           id="contact-email"
           type="email"
+          inputMode="email"
           {...register("email", {
             required: tv("required"),
             pattern: {
@@ -267,10 +388,11 @@ export function ContactForm({
             },
           })}
           aria-invalid={!!errors.email}
+          aria-describedby={errors.email ? "contact-email-error" : undefined}
           className="h-12"
         />
         {errors.email && (
-          <p className="text-xs text-destructive">{errors.email.message}</p>
+          <p id="contact-email-error" className="text-xs text-destructive">{errors.email.message}</p>
         )}
       </div>
 
@@ -280,16 +402,24 @@ export function ContactForm({
         <Input
           id="contact-phone"
           type="tel"
+          inputMode="tel"
+          placeholder="+49 123 4567890"
+          maxLength={20}
           {...register("phone")}
+          aria-describedby={errors.phone ? "contact-phone-error" : undefined}
           className="h-12"
         />
+        {errors.phone && (
+          <p id="contact-phone-error" className="text-xs text-destructive">{errors.phone.message}</p>
+        )}
       </div>
 
-      {/* Subject + Branch in a row on desktop */}
+      {/* Subject + Branch — stacked on mobile, side by side on desktop */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="space-y-1.5">
           <Label>{t("subject")}</Label>
           <AnimatedSelect
+            id="contact-subject"
             options={subjectOptions}
             value={selectedSubject}
             onChange={setSelectedSubject}
@@ -299,6 +429,7 @@ export function ContactForm({
         <div className="space-y-1.5">
           <Label>{t("branch")}</Label>
           <AnimatedSelect
+            id="contact-branch"
             options={branchOptions}
             value={selectedBranch}
             onChange={setSelectedBranch}
@@ -315,13 +446,14 @@ export function ContactForm({
           rows={5}
           {...register("message", { required: tv("messageRequired") })}
           aria-invalid={!!errors.message}
+          aria-describedby={errors.message ? "contact-message-error" : undefined}
         />
         {errors.message && (
-          <p className="text-xs text-destructive">{errors.message.message}</p>
+          <p id="contact-message-error" className="text-xs text-destructive">{errors.message.message}</p>
         )}
       </div>
 
-      {/* Submit */}
+      {/* Submit — full width on mobile */}
       <Button
         type="submit"
         size="lg"

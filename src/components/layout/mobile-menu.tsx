@@ -64,7 +64,7 @@ export function MobileMenu({ open, onOpenChange }: MobileMenuProps) {
             </SheetDescription>
           </SheetHeader>
 
-          <nav className="flex flex-1 flex-col gap-1 px-4 pt-4">
+          <nav className="flex flex-1 flex-col gap-1 overflow-y-auto px-4 pt-4">
             {navLinks.map((link, index) => (
               <motion.div
                 key={link.key}

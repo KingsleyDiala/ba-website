@@ -1,5 +1,4 @@
-import { setRequestLocale } from "next-intl/server";
-import { getTranslations } from "next-intl/server";
+import { setRequestLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Link } from "@/i18n/navigation";
 import { AnimatedSection } from "@/components/shared/animated-section";
@@ -413,7 +412,7 @@ export default async function LocationDetailPage({
 
         {/* CTA */}
         <AnimatedSection className="mt-16" delay={0.4}>
-          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand-500 via-brand-600 to-brand-700 px-6 py-12 text-center sm:px-12">
+          <div className="relative overflow-hidden rounded-2xl bg-linear-to-br from-brand-500 via-brand-600 to-brand-700 px-6 py-12 text-center sm:px-12">
             <div className="absolute -top-12 -right-12 size-48 rounded-full bg-white/5" />
             <div className="absolute -bottom-16 -left-16 size-64 rounded-full bg-white/5" />
             <div className="relative">

@@ -92,7 +92,6 @@ interface DatePickerProps {
   value?: string; // "YYYY-MM-DD"
   onChange?: (value: string) => void;
   onBlur?: () => void;
-  label?: string;
   placeholder?: string;
   error?: string;
   id?: string;
@@ -108,7 +107,6 @@ export function DatePicker({
   value = "",
   onChange,
   onBlur,
-  label,
   placeholder = "TT.MM.JJJJ",
   error,
   id,
@@ -127,14 +125,17 @@ export function DatePicker({
 
   const [viewYear, setViewYear] = useState(parsed?.year ?? today.getFullYear());
   const [viewMonth, setViewMonth] = useState(parsed?.month ?? today.getMonth());
+  const [prevValue, setPrevValue] = useState(value);
 
-  // Sync view when value changes externally
-  useEffect(() => {
-    if (parsed) {
-      setViewYear(parsed.year);
-      setViewMonth(parsed.month);
+  // Sync view when value changes externally (derived state pattern)
+  if (value !== prevValue) {
+    setPrevValue(value);
+    const newParsed = parseValue(value);
+    if (newParsed) {
+      setViewYear(newParsed.year);
+      setViewMonth(newParsed.month);
     }
-  }, [value]); // eslint-disable-line react-hooks/exhaustive-deps
+  }
 
   // Close on outside click
   useEffect(() => {

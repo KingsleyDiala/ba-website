@@ -25,7 +25,7 @@ export function PageSkeleton({
       {showHero && (
         <section
           className={cn(
-            "relative overflow-hidden bg-gradient-to-br from-foreground/90 to-primary/80 py-16 sm:py-20",
+            "relative overflow-hidden bg-linear-to-br from-foreground/90 to-primary/80 py-16 sm:py-20",
             heroClassName
           )}
         >
@@ -52,10 +52,8 @@ export function PageSkeleton({
  */
 export function SectionHeaderSkeleton({
   className,
-  maxWidth = "max-w-7xl",
 }: {
   className?: string;
-  maxWidth?: string;
 }) {
   return (
     <div className={cn("text-center", className)}>

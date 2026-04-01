@@ -141,7 +141,7 @@ export function HeroCarousel({ slides, fallbackImage }: HeroCarouselProps) {
       />
 
       {/* Content */}
-      <div className="relative z-10 mx-auto flex min-h-125 max-w-7xl items-center px-4 py-20 sm:min-h-150 sm:px-8 sm:py-24 lg:min-h-175 lg:px-8 lg:py-32">
+      <div className="relative z-10 mx-auto flex min-h-175 max-w-7xl items-center px-4 py-20 sm:min-h-200 sm:px-8 sm:py-24 lg:min-h-225 lg:px-8 lg:py-32">
         <div className="w-full text-center md:max-w-[600px] md:text-left">
           <AnimatePresence mode="wait" custom={direction}>
             <motion.div

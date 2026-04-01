@@ -182,6 +182,26 @@
       "manual": "Manuelle",
       "automatic": "Automatique",
       "both": "Les deux"
+    },
+    "classDetails": {
+      "B": "Le permis voiture standard à partir de 18 ans. Tu peux conduire des véhicules jusqu'à 3 500 kg de poids total. Le permis B est la base de nombreuses autres catégories et le permis le plus passé en Allemagne. La formation comprend des cours théoriques, pratiques et des conduites spéciales sur autoroute, route de campagne et de nuit.",
+      "BA": "Le permis voiture avec boîte automatique. Identique au permis B, mais toute la formation et l'examen se font sur un véhicule automatique. Idéal si tu ne veux conduire qu'en automatique. Attention : ce permis ne permet de conduire que des véhicules automatiques.",
+      "B197": "La meilleure option pour un maximum de flexibilité. Tu apprends sur véhicule manuel et automatique et tu peux conduire les deux après l'examen. L'examen se passe sur automatique, mais grâce à des heures supplémentaires en manuel, tu obtiens l'autorisation complète pour tous les types de transmission.",
+      "BF17": "Conduite accompagnée à partir de 17 ans. Tu suis la même formation que pour le permis B et tu peux conduire accompagné d'une personne inscrite dès 17 ans. À 18 ans, tu peux conduire seul. Les études montrent que les conducteurs BF17 ont nettement moins d'accidents.",
+      "BE": "L'extension remorque pour le permis B. Tu peux conduire des combinaisons voiture-remorque jusqu'à 7 000 kg de poids total. Parfait pour les grandes remorques à chevaux, caravanes ou remorques à bateau. Nécessite un permis B existant.",
+      "B96": "Le code B96 étend ton permis B pour les remorques plus lourdes. Tu peux conduire des combinaisons jusqu'à 4 250 kg de poids total. La formation est plus courte que pour BE — sans examen supplémentaire au centre d'examen.",
+      "A": "Le permis moto sans restriction. Tu peux conduire des motos de toute puissance et cylindrée. Âge minimum : 24 ans (accès direct) ou 20 ans avec 2 ans d'expérience A2.",
+      "A1": "L'entrée dans le monde de la moto à partir de 16 ans. Tu peux conduire des motos légères jusqu'à 125 cm³ et 11 kW (15 ch). Après 2 ans, tu peux passer en A2 avec un examen simplifié.",
+      "A2": "Le permis moto pour motos jusqu'à 35 kW (48 ch) à partir de 18 ans. Le parfait compromis entre A1 et le permis A sans restriction. Après 2 ans, tu peux passer en classe A par un examen pratique.",
+      "AM": "Le permis scooter à partir de 15 ans. Tu peux conduire des cyclomoteurs et scooters avec une vitesse maximale de 45 km/h. Idéal pour commencer à être mobile.",
+      "MO": "Le certificat Mofa à partir de 15 ans. Tu peux conduire des Mofas avec une vitesse maximale de 25 km/h. La formation est plus courte et ne nécessite pas de rendez-vous au centre d'examen.",
+      "C": "Le permis poids lourd pour véhicules utilitaires de plus de 3 500 kg sans limite de poids. Nécessite le permis B. Âge minimum : 21 ans. Obligatoire pour le transport de marchandises professionnel.",
+      "C1": "Le permis poids lourd pour véhicules de 3 500 kg à 7 500 kg. Nécessite le permis B. Âge minimum : 18 ans. Idéal pour les artisans et les livreurs.",
+      "CE": "L'extension remorque pour le permis C. Tu peux conduire des ensembles routiers et semi-remorques sans limite de poids. Nécessite un permis C valide.",
+      "C1E": "L'extension remorque pour le permis C1. Tu peux conduire des combinaisons C1 + remorque jusqu'à 12 000 kg de poids total. Nécessite un permis C1 valide.",
+      "D": "Le permis bus pour autocars de plus de 8 places passagers. Nécessite le permis B. Âge minimum : 24 ans. La formation la plus complète avec 24 heures de théorie.",
+      "D1": "Le permis minibus pour véhicules jusqu'à 16 places et 8 mètres de long. Nécessite le permis B. Âge minimum : 21 ans.",
+      "DE": "L'extension remorque pour le permis D. Tu peux conduire des bus avec remorque. Nécessite un permis D valide."
     }
   },
   "team": {
@@ -279,7 +299,10 @@
         "pricing": "Tarifs et coûts",
         "lesson": "Leçons de conduite",
         "other": "Autre"
-      }
+      },
+      "successTitle": "Message envoyé !",
+      "successMessage": "Merci pour votre message. Nous vous répondrons dans les plus brefs délais.",
+      "sendAnother": "Envoyer un autre message"
     },
     "info": {
       "title": "Informations de contact",
@@ -627,7 +650,8 @@
     "firstNameRequired": "Le prénom est obligatoire.",
     "lastNameRequired": "Le nom de famille est obligatoire.",
     "messageRequired": "Le message est obligatoire.",
-    "subjectRequired": "Veuillez sélectionner un objet."
+    "subjectRequired": "Veuillez sélectionner un objet.",
+    "phoneInvalid": "Veuillez entrer un numéro de téléphone valide."
   },
   "successStories": {
     "title": "Témoignages de réussite de nos élèves",
@@ -794,6 +818,7 @@
     "docIdCard": "Carte d'identité / Passeport",
     "docBiometricPhoto": "Photo biométrique",
     "docMedicalExam": "Examen médical",
+    "aboutThisClass": "À propos de cette catégorie de permis",
     "registerNow": "S'inscrire maintenant",
     "trainingTypes": {
       "THEORY": "Cours théoriques",

@@ -398,6 +398,7 @@ function AnimatedSelect({
 /* License Class Card                                                  */
 /* ------------------------------------------------------------------ */
 
+/* eslint-disable react-hooks/static-components -- Icon from getClassIcon is a stable ref */
 function LicenseClassCard({
   course,
   isSelected,
@@ -485,15 +486,14 @@ function LicenseClassCard({
 /* Sidebar                                                             */
 /* ------------------------------------------------------------------ */
 
+/* eslint-disable react-hooks/static-components -- ClassIcon from getClassIcon is a stable ref */
 function Sidebar({
-  step,
   selectedClass,
   selectedBranch,
   branches,
   isSuccess,
   t,
 }: {
-  step: number;
   selectedClass: CourseDisplay | null;
   selectedBranch: string;
   branches: BranchOption[];
@@ -1026,7 +1026,6 @@ export function RegistrationWizard({
 
         {/* Sidebar */}
         <Sidebar
-          step={step}
           selectedClass={selectedClass}
           selectedBranch={branch}
           branches={branches}

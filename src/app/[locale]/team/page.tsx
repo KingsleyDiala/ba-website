@@ -1,5 +1,4 @@
-import { setRequestLocale } from "next-intl/server";
-import { getTranslations } from "next-intl/server";
+import { setRequestLocale, getTranslations } from "next-intl/server";
 import Image from "next/image";
 import { AnimatedSection } from "@/components/shared/animated-section";
 import {
@@ -111,12 +110,11 @@ function getBio(member: TeamMember, locale: string): string | null {
 function FeaturedMemberCard({
   member,
   locale,
-  t,
   reversed,
 }: {
   member: TeamMember;
   locale: string;
-  t: Awaited<ReturnType<typeof getTranslations>>;
+  t?: Awaited<ReturnType<typeof getTranslations>>;
   reversed?: boolean;
 }) {
   const initials = getInitials(member.name);
@@ -272,7 +270,7 @@ export default async function TeamPage({
   const t = await getTranslations("team");
 
   // Fetch team members, instructors, and content blocks in parallel
-  const [teamMembers, apiInstructors, contentBlocks] = await Promise.all([
+  const [teamMembers, apiInstructors] = await Promise.all([
     fetchPublic<TeamMember[]>("/team-members", {
       revalidate: 0,
       tags: ["team-members"],
@@ -287,8 +285,6 @@ export default async function TeamPage({
   ]);
 
   // Hero image from content blocks
-  const heroBlock = contentBlocks?.find((b) => b.section === "hero");
-  const heroImageUrl = heroBlock?.image?.url;
 
   // Split team members by section
   const ceoMembers = (teamMembers || []).filter((m) => m.section === "ceo");

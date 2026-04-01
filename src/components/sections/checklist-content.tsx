@@ -118,7 +118,7 @@ export function ChecklistContent({ activeClasses }: { activeClasses?: string[] }
     setChecked((prev) => ({ ...prev, [id]: !prev[id] }));
   }, []);
 
-  const handlePrint = useCallback(() => {
+  const handlePrint = () => {
     const categoryName = t(`categories.${category.labelKey}`);
     const classesText = category.classes.join(", ");
     const today = new Date().toLocaleDateString("de-DE", {
@@ -238,7 +238,7 @@ ${additionalItems.length > 0 ? `<table>${additionalItems.map((i) => renderRow(i,
     setTimeout(() => {
       iframe!.contentWindow?.print();
     }, 300);
-  }, [category, universalItems, additionalItems, checked, checkedCount, totalItems, progress, t]);
+  };
 
   return (
     <>

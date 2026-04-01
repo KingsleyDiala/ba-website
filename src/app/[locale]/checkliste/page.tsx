@@ -1,5 +1,4 @@
-import { setRequestLocale } from "next-intl/server";
-import { getTranslations } from "next-intl/server";
+import { setRequestLocale, getTranslations } from "next-intl/server";
 import { ChecklistContent } from "@/components/sections/checklist-content";
 import { AnimatedSection } from "@/components/shared/animated-section";
 import { StructuredData } from "@/components/shared/structured-data";

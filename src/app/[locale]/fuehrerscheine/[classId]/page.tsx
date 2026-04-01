@@ -114,12 +114,13 @@ export default async function CourseDetailPage({
   if (!/^[a-zA-Z0-9\-]+$/.test(classId)) notFound();
   setRequestLocale(locale);
 
-  const [course, t] = await Promise.all([
+  const [course, t, tCourses] = await Promise.all([
     fetchPublic<CourseDetail>(
       `/courses/${encodeURIComponent(classId)}`,
       { tags: ["courses"] },
     ),
     getTranslations({ locale, namespace: "courseDetail" }),
+    getTranslations({ locale, namespace: "courses" }),
   ]);
 
   if (!course) notFound();
@@ -175,25 +176,25 @@ export default async function CourseDetailPage({
       <StructuredData data={schema} />
 
       {/* Hero */}
-      <section className="bg-linear-to-br from-foreground/90 to-primary/80 py-16 sm:py-20">
+      <section className="bg-linear-to-br from-foreground/90 to-primary/80 py-12 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <AnimatedSection>
             <Link
               href="/fuehrerscheine"
-              className="mb-6 inline-flex items-center gap-1.5 text-sm font-medium text-white/70 transition-colors hover:text-white"
+              className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-white/70 transition-colors hover:text-white sm:mb-6"
             >
               <PiArrowLeft className="size-4" />
               {t("backToAll")}
             </Link>
-            <div className="flex items-start gap-4">
-              <div className="flex size-16 shrink-0 items-center justify-center rounded-2xl bg-white/10 backdrop-blur-sm sm:size-20">
-                <CatIcon className="size-8 text-white sm:size-10" />
+            <div className="flex items-start gap-3 sm:gap-4">
+              <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-white/10 backdrop-blur-sm sm:size-16 lg:size-20 sm:rounded-2xl">
+                <CatIcon className="size-6 text-white sm:size-8 lg:size-10" />
               </div>
-              <div>
-                <h1 className="text-3xl font-black text-white sm:text-4xl lg:text-5xl">
+              <div className="min-w-0">
+                <h1 className="text-2xl font-black text-white sm:text-3xl lg:text-5xl">
                   Klasse {course.name}
                 </h1>
-                <p className="mt-2 text-base font-medium text-white/80 sm:text-lg">
+                <p className="mt-1 text-sm font-medium text-white/80 sm:mt-2 sm:text-base lg:text-lg">
                   {course.description}
                 </p>
               </div>
@@ -203,16 +204,31 @@ export default async function CourseDetailPage({
       </section>
 
       {/* Content */}
-      <section className="py-12 sm:py-16">
+      <section className="py-8 sm:py-12 lg:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-3">
             {/* Main content */}
-            <div className="space-y-10 lg:col-span-2">
+            <div className="space-y-6 sm:space-y-10 lg:col-span-2">
+              {/* Detailed class description */}
+              {tCourses.has(`classDetails.${course.name}`) && (
+                <AnimatedSection>
+                  <div className="rounded-xl border border-border bg-card p-4 sm:p-6">
+                    <h2 className="flex items-center gap-2 text-base font-bold text-foreground sm:text-lg">
+                      <PiInfo className="size-5 text-primary" />
+                      {t("aboutThisClass")}
+                    </h2>
+                    <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                      {tCourses(`classDetails.${course.name}`)}
+                    </p>
+                  </div>
+                </AnimatedSection>
+              )}
+
               {/* Vehicle description */}
               {requirements && (
                 <AnimatedSection>
-                  <div className="rounded-xl border border-border bg-card p-6">
-                    <h2 className="flex items-center gap-2 text-lg font-bold text-foreground">
+                  <div className="rounded-xl border border-border bg-card p-4 sm:p-6">
+                    <h2 className="flex items-center gap-2 text-base font-bold text-foreground sm:text-lg">
                       <PiCar className="size-5 text-primary" />
                       {t("vehicleDescription")}
                     </h2>
@@ -228,12 +244,46 @@ export default async function CourseDetailPage({
               {/* Training hours */}
               {visibleTrainingHours.length > 0 && (
                 <AnimatedSection delay={0.1}>
-                  <div className="rounded-xl border border-border bg-card p-6">
-                    <h2 className="flex items-center gap-2 text-lg font-bold text-foreground">
+                  <div className="rounded-xl border border-border bg-card p-4 sm:p-6">
+                    <h2 className="flex items-center gap-2 text-base font-bold text-foreground sm:text-lg">
                       <PiClock className="size-5 text-primary" />
                       {t("trainingHours")}
                     </h2>
-                    <div className="mt-4 overflow-hidden rounded-lg border border-border">
+                    {/* Mobile: card list layout */}
+                    <div className="mt-4 space-y-3 sm:hidden">
+                      {visibleTrainingHours.map((th, i) => (
+                        <div
+                          key={`${th.type}-${i}`}
+                          className="flex items-center justify-between rounded-lg border border-border px-3 py-2.5"
+                        >
+                          <div>
+                            <p className="text-sm font-medium text-foreground">
+                              {t(`trainingTypes.${th.type}`)}
+                            </p>
+                            {th.grundstoff_hours !== null &&
+                              th.grundstoff_hours !== undefined &&
+                              th.type === "THEORY" && (
+                                <p className="text-xs text-muted-foreground">
+                                  {th.grundstoff_hours} {t("grundstoff")}
+                                  {th.zusatzstoff_hours
+                                    ? ` + ${th.zusatzstoff_hours} ${t("zusatzstoff")}`
+                                    : ""}
+                                </p>
+                              )}
+                          </div>
+                          <div className="text-right">
+                            <p className="text-sm font-semibold text-foreground">
+                              {th.mandatory_hours}h
+                            </p>
+                            <p className="text-xs text-muted-foreground">
+                              {th.mins_per_hour} {t("minutes")}
+                            </p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                    {/* Desktop: table layout */}
+                    <div className="mt-4 hidden overflow-hidden rounded-lg border border-border sm:block">
                       <table className="w-full text-sm">
                         <caption className="sr-only">{t("trainingHours")}</caption>
                         <thead>
@@ -288,12 +338,34 @@ export default async function CourseDetailPage({
               {/* Price breakdown */}
               {course.price_items.length > 0 && (
                 <AnimatedSection delay={0.2}>
-                  <div className="rounded-xl border border-border bg-card p-6">
-                    <h2 className="flex items-center gap-2 text-lg font-bold text-foreground">
+                  <div className="rounded-xl border border-border bg-card p-4 sm:p-6">
+                    <h2 className="flex items-center gap-2 text-base font-bold text-foreground sm:text-lg">
                       <PiBookOpen className="size-5 text-primary" />
                       {t("priceBreakdown")}
                     </h2>
-                    <div className="mt-4 overflow-hidden rounded-lg border border-border">
+                    {/* Mobile: card list layout */}
+                    <div className="mt-4 space-y-2 sm:hidden">
+                      {Object.entries(pricesByCategory).map(
+                        ([, items]) =>
+                          items
+                            .filter((item) => item.main_class_price > 0)
+                            .map((item) => (
+                              <div
+                                key={item.id}
+                                className="flex items-center justify-between rounded-lg border border-border px-3 py-2.5"
+                              >
+                                <span className="text-sm text-foreground">
+                                  {translateEntryType(item.entry_type?.name)}
+                                </span>
+                                <span className="text-sm font-semibold text-foreground">
+                                  {formatPrice(item.main_class_price)}
+                                </span>
+                              </div>
+                            ))
+                      )}
+                    </div>
+                    {/* Desktop: table layout */}
+                    <div className="mt-4 hidden overflow-hidden rounded-lg border border-border sm:block">
                       <table className="w-full text-sm">
                         <caption className="sr-only">{t("priceBreakdown")}</caption>
                         <thead>
@@ -338,8 +410,8 @@ export default async function CourseDetailPage({
               {/* Special notes */}
               {requirements && requirements.notes.length > 0 && (
                 <AnimatedSection delay={0.3}>
-                  <div className="rounded-xl border border-blue-200 bg-blue-50 p-6 dark:border-blue-900 dark:bg-blue-950/30">
-                    <h2 className="flex items-center gap-2 text-lg font-bold text-blue-900 dark:text-blue-100">
+                  <div className="rounded-xl border border-blue-200 bg-blue-50 p-4 sm:p-6 dark:border-blue-900 dark:bg-blue-950/30">
+                    <h2 className="flex items-center gap-2 text-base font-bold text-blue-900 sm:text-lg dark:text-blue-100">
                       <PiInfo className="size-5 text-blue-600 dark:text-blue-400" />
                       {t("importantNotes")}
                     </h2>
@@ -364,8 +436,8 @@ export default async function CourseDetailPage({
               {/* Quick facts */}
               {requirements && (
                 <AnimatedSection delay={0.1}>
-                  <div className="sticky top-24 space-y-6">
-                    <div className="rounded-xl border border-border bg-card p-6">
+                  <div className="lg:sticky lg:top-24 space-y-6">
+                    <div className="rounded-xl border border-border bg-card p-4 sm:p-6">
                       <h3 className="text-sm font-bold uppercase tracking-wider text-muted-foreground">
                         {t("quickFacts")}
                       </h3>
@@ -425,7 +497,7 @@ export default async function CourseDetailPage({
                     </div>
 
                     {/* Required documents */}
-                    <div className="rounded-xl border border-border bg-card p-6">
+                    <div className="rounded-xl border border-border bg-card p-4 sm:p-6">
                       <h3 className="text-sm font-bold uppercase tracking-wider text-muted-foreground">
                         {t("requiredDocuments")}
                       </h3>

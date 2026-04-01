@@ -14,7 +14,6 @@ import {
   PiEnvelope,
   PiFileText,
   PiCalendarBlank,
-  PiDownload,
   PiArrowRight,
   PiChatCircle,
 } from "react-icons/pi";

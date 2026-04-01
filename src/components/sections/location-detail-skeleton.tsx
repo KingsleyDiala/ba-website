@@ -93,7 +93,7 @@ export function LocationDetailSkeleton() {
 
         {/* CTA section skeleton */}
         <div className="mt-16">
-          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-muted to-muted/80 px-6 py-12 text-center sm:px-12">
+          <div className="relative overflow-hidden rounded-2xl bg-linear-to-br from-muted to-muted/80 px-6 py-12 text-center sm:px-12">
             <SkeletonBox className="mx-auto h-8 w-56 sm:h-9 sm:w-72" />
             <SkeletonBox className="mx-auto mt-3 h-5 w-48 sm:w-80" />
             <SkeletonBox className="mx-auto mt-6 h-12 w-48 rounded-full" />

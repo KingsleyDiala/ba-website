@@ -1,6 +1,5 @@
 import DOMPurify from "isomorphic-dompurify";
-import { setRequestLocale } from "next-intl/server";
-import { getTranslations } from "next-intl/server";
+import { setRequestLocale, getTranslations } from "next-intl/server";
 import { AnimatedSection } from "@/components/shared/animated-section";
 import { fetchPublic } from "@/lib/api";
 import { buildMetadata } from "@/lib/seo";
@@ -10,7 +9,6 @@ import {
   PiUser,
   PiMapPin,
   PiPhone,
-  PiEnvelope,
   PiScales,
   PiIdentificationCard,
   PiShieldCheck,

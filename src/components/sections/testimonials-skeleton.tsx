@@ -7,7 +7,7 @@ import { SectionHeaderSkeleton } from "@/components/shared/page-skeleton";
 
 function TestimonialCardSkeleton() {
   return (
-    <div className="w-[280px] flex-shrink-0 snap-start sm:w-[320px]">
+    <div className="w-70 shrink-0 snap-start sm:w-[320px]">
       <div className="h-full rounded-xl border border-border p-6">
         {/* Stars */}
         <div className="mb-3 flex gap-0.5">

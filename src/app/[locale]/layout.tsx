@@ -5,6 +5,7 @@ import { getMessages, setRequestLocale, getTranslations } from "next-intl/server
 import { notFound } from "next/navigation";
 import { Toaster } from "@/components/ui/sonner";
 import { Header } from "@/components/layout/header";
+import { TopBar } from "@/components/layout/top-bar";
 import { Footer } from "@/components/layout/footer";
 import { WhatsAppButton } from "@/components/layout/whatsapp-button";
 import { CookieConsent } from "@/components/shared/cookie-consent";
@@ -13,8 +14,7 @@ import { fetchPublic } from "@/lib/api";
 import { OG_LOCALE_MAP } from "@/lib/seo";
 import type { WebsiteSettings, Branch } from "@/types/api";
 import { routing } from "@/i18n/routing";
-import { defaultLocale, rtlLocales } from "@/types";
-import type { Locale } from "@/types";
+import { defaultLocale, rtlLocales, type Locale } from "@/types";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -174,6 +174,7 @@ export default async function LocaleLayout({
           >
             {t("skipToContent")}
           </a>
+          <TopBar settings={settings} branches={branches || []} />
           <Header />
           <main id="main-content" className="flex-1">{children}</main>
           <Footer settings={settings} branches={branches || []} />

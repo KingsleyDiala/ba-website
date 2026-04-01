@@ -1,5 +1,4 @@
-import { setRequestLocale } from "next-intl/server";
-import { getTranslations } from "next-intl/server";
+import { setRequestLocale, getTranslations } from "next-intl/server";
 import Image from "next/image";
 import { AnimatedSection } from "@/components/shared/animated-section";
 import { ContactForm } from "@/components/forms/contact-form";
@@ -131,7 +130,7 @@ const FALLBACK_CONTACT = {
 
 function mapBranchOption(api: Branch): BranchOption {
   return {
-    value: api.slug || api.id,
+    value: api.id,
     label: api.name,
   };
 }
@@ -222,7 +221,6 @@ export default async function ContactPage({
   const hasRegistration = registrationPhone || registrationEmail;
   const hasBilling = billingPhone || billingEmail;
   const hasGeneral = generalPhone || generalEmail;
-  const hasAnyDepartment = hasRegistration || hasBilling || hasGeneral;
 
   // Office hours from primary branch (hidden if not configured)
   const officeHoursWeekday = primaryBranch?.opening_hours_weekday || null;

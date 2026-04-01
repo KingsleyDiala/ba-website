@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { motion } from "motion/react";
 import { PiArrowRight, PiHouse, PiPhone } from "react-icons/pi";
@@ -91,11 +91,7 @@ function detectLocale(): Locale {
 }
 
 export default function NotFound() {
-  const [locale, setLocale] = useState<Locale>("de");
-
-  useEffect(() => {
-    setLocale(detectLocale());
-  }, []);
+  const [locale] = useState<Locale>(detectLocale);
 
   const t = translations[locale];
   const dir = locale === "ar" ? "rtl" : "ltr";

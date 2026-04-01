@@ -182,6 +182,26 @@
       "manual": "Schaltung",
       "automatic": "Automatik",
       "both": "Beides"
+    },
+    "classDetails": {
+      "B": "Der Standard-PKW-Führerschein ab 18 Jahren. Damit darfst du Fahrzeuge bis 3.500 kg zulässiger Gesamtmasse fahren. Der Klasse-B-Führerschein ist die Grundlage für viele weitere Führerscheinklassen und der meistgemachte Führerschein in Deutschland. Die Ausbildung umfasst Theorie- und Praxisunterricht sowie Sonderfahrten auf Autobahn, Landstraße und bei Dunkelheit.",
+      "BA": "Der PKW-Führerschein mit Automatikgetriebe. Identisch zum Klasse B, aber die gesamte Ausbildung und Prüfung findet auf einem Automatikfahrzeug statt. Ideal, wenn du ausschließlich Automatik fahren möchtest. Achtung: Damit darfst du später nur Automatikfahrzeuge fahren.",
+      "B197": "Die beste Option für maximale Flexibilität. Du lernst auf Schalt- und Automatikfahrzeug und darfst nach bestandener Prüfung beides fahren. Die Prüfung wird auf dem Automatikfahrzeug abgelegt, aber durch zusätzliche Schaltstunden erhältst du die volle Berechtigung für alle Getriebe. Besonders beliebt bei Fahrschülern, die sich nicht festlegen möchten.",
+      "BF17": "Begleitetes Fahren ab 17 Jahren. Du machst dieselbe Ausbildung wie bei Klasse B und darfst nach bestandener Prüfung bereits mit 17 Jahren in Begleitung einer eingetragenen Begleitperson fahren. Ab 18 darfst du dann alleine fahren. Studien zeigen, dass BF17-Fahrschüler deutlich weniger Unfälle haben.",
+      "BE": "Die Anhänger-Erweiterung für Klasse B. Damit darfst du Kombinationen aus PKW und Anhänger mit einer zulässigen Gesamtmasse von bis zu 7.000 kg fahren. Perfekt für große Pferdeanhänger, Wohnwagen oder Bootstrailer. Voraussetzung ist ein vorhandener Klasse-B-Führerschein.",
+      "B96": "Die Schlüsselzahl B96 erweitert deinen Klasse-B-Führerschein für schwerere Anhänger. Du darfst Kombinationen aus PKW und Anhänger mit einer zulässigen Gesamtmasse von bis zu 4.250 kg fahren. Die Ausbildung ist kürzer als bei BE und besteht aus Theorie und praktischen Übungen — ohne extra Prüfung beim TÜV.",
+      "A": "Der unbeschränkte Motorradführerschein. Damit darfst du Motorräder jeder Leistung und Hubraumgröße fahren. Mindestalter: 24 Jahre (Direkteinstieg) oder 20 Jahre bei Vorbesitz von A2 seit mindestens 2 Jahren. Die Ausbildung umfasst umfangreichen Theorieunterricht sowie Praxis mit Sonderfahrten.",
+      "A1": "Der Einstieg in die Motorradwelt ab 16 Jahren. Du darfst Leichtkrafträder bis 125 cm³ und maximal 11 kW (15 PS) fahren. Ideal als erster Motorradführerschein für Jugendliche. Nach 2 Jahren Besitz kannst du mit einer vereinfachten Prüfung auf A2 aufsteigen.",
+      "A2": "Der Motorradführerschein für Motorräder bis 35 kW (48 PS) ab 18 Jahren. Der perfekte Mittelweg zwischen A1 und dem unbeschränkten A-Führerschein. Viele beliebte Motorradmodelle sind in der 35-kW-Kategorie verfügbar. Nach 2 Jahren Besitz kannst du durch eine praktische Prüfung auf Klasse A aufsteigen.",
+      "AM": "Der Rollerführerschein ab 15 Jahren (in den meisten Bundesländern). Damit darfst du Mopeds und Roller mit einer Höchstgeschwindigkeit von 45 km/h fahren. Zweirädrige Kleinkrafträder, dreirädrige Kraftfahrzeuge und vierrädrige Leichtkraftfahrzeuge sind eingeschlossen. Ideal für den Einstieg in die Mobilität.",
+      "MO": "Die Mofa-Prüfbescheinigung ab 15 Jahren. Damit darfst du Mofas mit einer Höchstgeschwindigkeit von 25 km/h fahren. Die Ausbildung ist kürzer als bei anderen Klassen und umfasst Theorieunterricht und eine praktische Grundausbildung. Kein TÜV-Prüfungstermin nötig.",
+      "C": "Der LKW-Führerschein für schwere Nutzfahrzeuge über 3.500 kg ohne Gewichtsobergrenze. Voraussetzung ist Klasse B. Mindestalter: 21 Jahre (oder 18 mit Grundqualifikation nach BKrFQG). Pflicht für den gewerblichen Güterverkehr. Die Ausbildung umfasst umfangreiche Theorie und Praxis mit Sonderfahrten.",
+      "C1": "Der LKW-Führerschein für mittelschwere Nutzfahrzeuge von 3.500 kg bis 7.500 kg. Voraussetzung ist Klasse B. Mindestalter: 18 Jahre. Ideal für Handwerker, Lieferdienste oder Wohnmobilfahrer mit größeren Fahrzeugen. Weniger Ausbildungsstunden als Klasse C.",
+      "CE": "Die Anhänger-Erweiterung für Klasse C. Damit darfst du LKW-Züge und Sattelschlepper ohne Gewichtsbeschränkung fahren. Der CE-Führerschein ist Voraussetzung für die meisten Berufskraftfahrer im Fernverkehr. Setzt einen gültigen Klasse-C-Führerschein voraus.",
+      "C1E": "Die Anhänger-Erweiterung für Klasse C1. Damit darfst du Kombinationen aus C1-Fahrzeug und Anhänger fahren, sofern die Gesamtmasse 12.000 kg nicht überschreitet. Setzt einen gültigen Klasse-C1-Führerschein voraus.",
+      "D": "Der Bus-Führerschein für Kraftomnibusse mit mehr als 8 Fahrgastplätzen ohne Längenbeschränkung. Voraussetzung ist Klasse B. Mindestalter: 24 Jahre (oder 21 mit beschleunigter Grundqualifikation). Die umfangreichste Führerscheinausbildung mit 24 Theoriestunden und zahlreichen Sonderfahrten.",
+      "D1": "Der Kleinbus-Führerschein für Fahrzeuge mit bis zu 16 Fahrgastplätzen und maximal 8 Metern Länge. Voraussetzung ist Klasse B. Mindestalter: 21 Jahre. Ideal für Kleinbusse im Vereins- oder Hotelshuttleverkehr. Weniger Ausbildungsaufwand als die volle Klasse D.",
+      "DE": "Die Anhänger-Erweiterung für Klasse D. Damit darfst du Busse mit Anhänger fahren — zum Beispiel Reisebusse mit Gepäckanhänger. Setzt einen gültigen Klasse-D-Führerschein voraus."
     }
   },
   "team": {
@@ -287,7 +307,10 @@
         "pricing": "Preise & Kosten",
         "lesson": "Fahrstunden",
         "other": "Sonstiges"
-      }
+      },
+      "successTitle": "Nachricht gesendet!",
+      "successMessage": "Vielen Dank für deine Nachricht. Wir melden uns so schnell wie möglich bei dir.",
+      "sendAnother": "Weitere Nachricht senden"
     },
     "info": {
       "title": "Kontaktinformationen",
@@ -635,7 +658,8 @@
     "firstNameRequired": "Vorname ist erforderlich.",
     "lastNameRequired": "Nachname ist erforderlich.",
     "messageRequired": "Nachricht ist erforderlich.",
-    "subjectRequired": "Bitte wähle einen Betreff."
+    "subjectRequired": "Bitte wähle einen Betreff.",
+    "phoneInvalid": "Bitte gib eine gültige Telefonnummer ein."
   },
   "successStories": {
     "title": "Erfolgsgeschichten unserer Fahrschüler",
@@ -802,6 +826,7 @@
     "docIdCard": "Personalausweis / Reisepass",
     "docBiometricPhoto": "Biometrisches Passfoto",
     "docMedicalExam": "Ärztliches Gutachten",
+    "aboutThisClass": "Über diese Führerscheinklasse",
     "registerNow": "Jetzt anmelden",
     "trainingTypes": {
       "THEORY": "Theorieunterricht",

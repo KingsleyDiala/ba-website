@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { locales, defaultLocale } from "@/types";
-import type { Locale } from "@/types";
+import { locales, defaultLocale, type Locale } from "@/types";
 
 export const BASE_URL = "https://ba-fahrschule.de";
 

@@ -89,7 +89,7 @@ export function CourseTabsSkeleton() {
   return (
     <>
       {/* Hero section: dark gradient with centered title + subtitle + pills */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-foreground/90 to-primary/80 py-16 sm:py-20">
+      <section className="relative overflow-hidden bg-linear-to-br from-foreground/90 to-primary/80 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
           {/* Title */}
           <SkeletonBox className="mx-auto h-10 w-72 bg-white/20 sm:h-12 sm:w-96 md:h-14" />

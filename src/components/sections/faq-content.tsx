@@ -13,7 +13,6 @@ import { cn } from "@/lib/utils";
 import {
   PiInfo,
   PiUserCheck,
-  PiCar,
   PiBookOpen,
   PiCheckCircle,
   PiCurrencyDollar,

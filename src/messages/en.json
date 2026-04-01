@@ -182,6 +182,26 @@
       "manual": "Manual",
       "automatic": "Automatic",
       "both": "Both"
+    },
+    "classDetails": {
+      "B": "The standard car driving license from age 18. You may drive vehicles up to 3,500 kg gross weight. Class B is the foundation for many other license classes and the most common license in Germany. Training includes theory lessons, practical lessons, and mandatory special drives on highways, rural roads, and at night.",
+      "BA": "The car driving license with automatic transmission. Identical to Class B, but all training and the exam take place in an automatic vehicle. Ideal if you only want to drive automatic cars. Note: This license only permits driving automatic vehicles.",
+      "B197": "The best option for maximum flexibility. You train on both manual and automatic vehicles and may drive both after passing the exam. The exam is taken on an automatic vehicle, but with additional manual lessons you receive full authorization for all transmission types. Particularly popular with students who don't want to commit to one type.",
+      "BF17": "Accompanied driving from age 17. You complete the same training as Class B and may drive with a registered accompanying person from age 17 after passing the exam. From 18 you can drive alone. Studies show that BF17 drivers have significantly fewer accidents.",
+      "BE": "The trailer extension for Class B. You may drive car-trailer combinations with a gross combined weight of up to 7,000 kg. Perfect for large horse trailers, caravans, or boat trailers. Requires an existing Class B license.",
+      "B96": "The B96 key number extends your Class B license for heavier trailers. You may drive car-trailer combinations with a gross combined weight of up to 4,250 kg. Training is shorter than BE and consists of theory and practical exercises — no separate exam at the testing center.",
+      "A": "The unrestricted motorcycle license. You may ride motorcycles of any power and engine size. Minimum age: 24 (direct entry) or 20 with at least 2 years of A2 experience. Training includes extensive theory lessons and practical training with special rides.",
+      "A1": "The entry into the motorcycle world from age 16. You may ride light motorcycles up to 125cc and a maximum of 11 kW (15 HP). Ideal as a first motorcycle license for young riders. After 2 years you can upgrade to A2 with a simplified practical exam.",
+      "A2": "The motorcycle license for bikes up to 35 kW (48 HP) from age 18. The perfect middle ground between A1 and the unrestricted A license. Many popular motorcycle models are available in the 35 kW category. After 2 years you can upgrade to Class A through a practical exam.",
+      "AM": "The scooter license from age 15 (in most German states). You may ride mopeds and scooters with a maximum speed of 45 km/h. Includes two-wheeled mopeds, three-wheeled vehicles, and light quadricycles. Ideal for getting started with personal mobility.",
+      "MO": "The Mofa certificate from age 15. You may ride Mofas with a maximum speed of 25 km/h. Training is shorter than other classes and includes theory lessons and basic practical training. No testing center appointment needed.",
+      "C": "The truck license for heavy commercial vehicles over 3,500 kg with no upper weight limit. Requires Class B. Minimum age: 21 (or 18 with professional driver qualification). Mandatory for commercial freight transport. Training includes extensive theory and practice with special drives.",
+      "C1": "The truck license for medium-weight commercial vehicles from 3,500 kg to 7,500 kg. Requires Class B. Minimum age: 18. Ideal for tradespeople, delivery services, or motorhome drivers with larger vehicles. Fewer training hours than Class C.",
+      "CE": "The trailer extension for Class C. You may drive truck-trailer combinations and articulated lorries with no weight limit. The CE license is required for most professional drivers in long-haul transport. Requires a valid Class C license.",
+      "C1E": "The trailer extension for Class C1. You may drive combinations of a C1 vehicle and trailer, provided the gross combined weight does not exceed 12,000 kg. Requires a valid Class C1 license.",
+      "D": "The bus license for motor coaches with more than 8 passenger seats and no length restriction. Requires Class B. Minimum age: 24 (or 21 with accelerated professional qualification). The most comprehensive driver training with 24 theory hours and numerous special drives.",
+      "D1": "The minibus license for vehicles with up to 16 passenger seats and a maximum length of 8 meters. Requires Class B. Minimum age: 21. Ideal for minibuses used in club transport or hotel shuttles. Less training effort than the full Class D.",
+      "DE": "The trailer extension for Class D. You may drive buses with a trailer — for example, tour coaches with luggage trailers. Requires a valid Class D license."
     }
   },
   "team": {
@@ -287,7 +307,10 @@
         "pricing": "Pricing & Costs",
         "lesson": "Driving Lessons",
         "other": "Other"
-      }
+      },
+      "successTitle": "Message Sent!",
+      "successMessage": "Thank you for your message. We will get back to you as soon as possible.",
+      "sendAnother": "Send Another Message"
     },
     "info": {
       "title": "Contact Information",
@@ -635,7 +658,8 @@
     "firstNameRequired": "First name is required.",
     "lastNameRequired": "Last name is required.",
     "messageRequired": "Message is required.",
-    "subjectRequired": "Please select a subject."
+    "subjectRequired": "Please select a subject.",
+    "phoneInvalid": "Please enter a valid phone number."
   },
   "successStories": {
     "title": "Our Students' Success Stories",
@@ -802,6 +826,7 @@
     "docIdCard": "ID Card / Passport",
     "docBiometricPhoto": "Biometric Photo",
     "docMedicalExam": "Medical Examination",
+    "aboutThisClass": "About This License Class",
     "registerNow": "Register Now",
     "trainingTypes": {
       "THEORY": "Theory Lessons",
