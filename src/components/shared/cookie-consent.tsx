@@ -5,14 +5,13 @@ import { useTranslations } from "next-intl";
 import { motion, AnimatePresence } from "motion/react";
 import { Button } from "@/components/ui/button";
 import {
-  Sheet,
-  SheetTrigger,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetDescription,
-  SheetFooter,
-} from "@/components/ui/sheet";
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+} from "@/components/ui/dialog";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { PiGear } from "react-icons/pi";
@@ -37,23 +36,29 @@ function getStoredPreferences(): CookiePreferences | null {
 }
 
 function savePreferences(prefs: CookiePreferences) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs));
+  const value = JSON.stringify(prefs);
+  localStorage.setItem(STORAGE_KEY, value);
+  // Dispatch a storage event so the Analytics component reacts in the same tab
+  window.dispatchEvent(
+    new StorageEvent("storage", { key: STORAGE_KEY, newValue: value })
+  );
 }
 
 export function CookieConsent() {
   const t = useTranslations("cookie");
   const [visible, setVisible] = useState(false);
-  const [sheetOpen, setSheetOpen] = useState(false);
-  const [preferences, setPreferences] = useState<CookiePreferences>(() => {
-    if (typeof window === "undefined") {
-      return { essential: true, analytics: false, marketing: false };
-    }
-    return getStoredPreferences() ?? { essential: true, analytics: false, marketing: false };
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [preferences, setPreferences] = useState<CookiePreferences>({
+    essential: true,
+    analytics: false,
+    marketing: false,
   });
 
   useEffect(() => {
     const stored = getStoredPreferences();
-    if (!stored) {
+    if (stored) {
+      setPreferences(stored);
+    } else {
       const timer = setTimeout(() => setVisible(true), 1000);
       return () => clearTimeout(timer);
     }
@@ -64,7 +69,7 @@ export function CookieConsent() {
     savePreferences(all);
     setPreferences(all);
     setVisible(false);
-    setSheetOpen(false);
+    setDialogOpen(false);
   };
 
   const handleRejectAll = () => {
@@ -72,144 +77,150 @@ export function CookieConsent() {
     savePreferences(essential);
     setPreferences(essential);
     setVisible(false);
-    setSheetOpen(false);
+    setDialogOpen(false);
   };
 
   const handleSave = () => {
     savePreferences(preferences);
     setVisible(false);
-    setSheetOpen(false);
+    setDialogOpen(false);
   };
 
   return (
-    <AnimatePresence>
-      {visible && (
-        <motion.div
-          initial={{ opacity: 0, y: 100 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: 100 }}
-          transition={{ duration: 0.4, ease: "easeOut" }}
-          className="fixed inset-x-0 bottom-0 z-40 mb-16 p-3 sm:mb-0 sm:p-6"
-        >
-          <div className="mx-auto max-w-4xl rounded-xl border bg-card p-4 shadow-lg ring-1 ring-foreground/5 sm:p-6">
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex-1">
-                <h3 className="text-base font-semibold text-foreground">
-                  {t("title")}
-                </h3>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  {t("description")}
+    <>
+      {/* Bottom banner */}
+      <AnimatePresence>
+        {visible && (
+          <motion.div
+            initial={{ opacity: 0, y: 100 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 100 }}
+            transition={{ duration: 0.4, ease: "easeOut" }}
+            className="fixed inset-x-0 bottom-0 z-40 mb-16 p-3 sm:mb-0 sm:p-6"
+          >
+            <div className="mx-auto max-w-4xl rounded-xl border bg-card p-4 shadow-lg ring-1 ring-foreground/5 sm:p-6">
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex-1">
+                  <h3 className="text-base font-semibold text-foreground">
+                    {t("title")}
+                  </h3>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    {t("description")}
+                  </p>
+                </div>
+                <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={handleRejectAll}
+                    className="w-full sm:w-auto"
+                  >
+                    {t("rejectAll")}
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setDialogOpen(true)}
+                    className="w-full sm:w-auto"
+                  >
+                    <PiGear className="mr-1.5 size-3.5" />
+                    {t("settings")}
+                  </Button>
+                  <Button
+                    size="sm"
+                    onClick={handleAcceptAll}
+                    className="w-full sm:w-auto"
+                  >
+                    {t("acceptAll")}
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Settings modal */}
+      <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+        <DialogContent className="sm:max-w-lg">
+          <DialogHeader>
+            <DialogTitle>{t("title")}</DialogTitle>
+            <DialogDescription>{t("description")}</DialogDescription>
+          </DialogHeader>
+
+          <div className="space-y-4">
+            {/* Essential */}
+            <div className="flex items-start gap-3">
+              <Checkbox
+                id="cookie-essential"
+                checked={true}
+                disabled
+              />
+              <div>
+                <Label htmlFor="cookie-essential" className="text-sm font-medium">
+                  {t("essential")}
+                </Label>
+                <p className="text-xs text-muted-foreground">
+                  {t("essentialDesc")}
                 </p>
               </div>
-              <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={handleRejectAll}
-                  className="w-full sm:w-auto"
-                >
-                  {t("rejectAll")}
-                </Button>
+            </div>
 
-                <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
-                  <SheetTrigger
-                    render={
-                      <Button variant="outline" size="sm">
-                        <PiGear className="mr-1.5 size-3.5" />
-                        {t("settings")}
-                      </Button>
-                    }
-                  />
-                  <SheetContent side="bottom">
-                    <SheetHeader>
-                      <SheetTitle>{t("title")}</SheetTitle>
-                      <SheetDescription>{t("description")}</SheetDescription>
-                    </SheetHeader>
-                    <div className="space-y-4 p-4">
-                      {/* Essential */}
-                      <div className="flex items-start gap-3">
-                        <Checkbox
-                          id="cookie-essential"
-                          checked={true}
-                          disabled
-                        />
-                        <div>
-                          <Label
-                            htmlFor="cookie-essential"
-                            className="text-sm font-medium"
-                          >
-                            {t("essential")}
-                          </Label>
-                          <p className="text-xs text-muted-foreground">
-                            {t("essentialDesc")}
-                          </p>
-                        </div>
-                      </div>
+            {/* Analytics */}
+            <div className="flex items-start gap-3">
+              <Checkbox
+                id="cookie-analytics"
+                checked={preferences.analytics}
+                onCheckedChange={(checked) =>
+                  setPreferences((p) => ({
+                    ...p,
+                    analytics: checked === true,
+                  }))
+                }
+              />
+              <div>
+                <Label htmlFor="cookie-analytics" className="text-sm font-medium">
+                  {t("analytics")}
+                </Label>
+                <p className="text-xs text-muted-foreground">
+                  {t("analyticsDesc")}
+                </p>
+              </div>
+            </div>
 
-                      {/* Analytics */}
-                      <div className="flex items-start gap-3">
-                        <Checkbox
-                          id="cookie-analytics"
-                          checked={preferences.analytics}
-                          onCheckedChange={(checked) =>
-                            setPreferences((p) => ({
-                              ...p,
-                              analytics: checked === true,
-                            }))
-                          }
-                        />
-                        <div>
-                          <Label
-                            htmlFor="cookie-analytics"
-                            className="text-sm font-medium"
-                          >
-                            {t("analytics")}
-                          </Label>
-                          <p className="text-xs text-muted-foreground">
-                            {t("analyticsDesc")}
-                          </p>
-                        </div>
-                      </div>
-
-                      {/* Marketing */}
-                      <div className="flex items-start gap-3">
-                        <Checkbox
-                          id="cookie-marketing"
-                          checked={preferences.marketing}
-                          onCheckedChange={(checked) =>
-                            setPreferences((p) => ({
-                              ...p,
-                              marketing: checked === true,
-                            }))
-                          }
-                        />
-                        <div>
-                          <Label
-                            htmlFor="cookie-marketing"
-                            className="text-sm font-medium"
-                          >
-                            {t("marketing")}
-                          </Label>
-                          <p className="text-xs text-muted-foreground">
-                            {t("marketingDesc")}
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                    <SheetFooter>
-                      <Button onClick={handleSave}>{t("save")}</Button>
-                    </SheetFooter>
-                  </SheetContent>
-                </Sheet>
-
-                <Button size="sm" onClick={handleAcceptAll} className="w-full sm:w-auto">
-                  {t("acceptAll")}
-                </Button>
+            {/* Marketing */}
+            <div className="flex items-start gap-3">
+              <Checkbox
+                id="cookie-marketing"
+                checked={preferences.marketing}
+                onCheckedChange={(checked) =>
+                  setPreferences((p) => ({
+                    ...p,
+                    marketing: checked === true,
+                  }))
+                }
+              />
+              <div>
+                <Label htmlFor="cookie-marketing" className="text-sm font-medium">
+                  {t("marketing")}
+                </Label>
+                <p className="text-xs text-muted-foreground">
+                  {t("marketingDesc")}
+                </p>
               </div>
             </div>
           </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+
+          <DialogFooter>
+            <Button variant="outline" size="sm" onClick={handleRejectAll}>
+              {t("rejectAll")}
+            </Button>
+            <Button size="sm" onClick={handleSave}>
+              {t("save")}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </>
   );
 }
