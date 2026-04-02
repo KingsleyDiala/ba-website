@@ -36,7 +36,7 @@ export async function fetchPublic<T>(
     });
     if (!res.ok) return null;
     const json = await res.json();
-    return json.data ?? json;
+    return "data" in json ? json.data : json;
   } catch (error) {
     if (error instanceof Error && error.name === "AbortError") {
       console.error(`[API] Request timeout for ${path}`);
