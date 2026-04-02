@@ -1,6 +1,5 @@
 "use client";
 
-import { useTranslations } from "next-intl";
 import { MapboxMap, type MarkerData } from "@/components/shared/mapbox-map";
 
 type BranchForMap = {
@@ -14,7 +13,6 @@ type BranchForMap = {
 };
 
 export function LocationsMap({ branches }: { branches: BranchForMap[] }) {
-  const t = useTranslations("common");
   const markers: MarkerData[] = branches
     .filter((b) => b.latitude && b.longitude)
     .map((b) => ({
@@ -26,13 +24,7 @@ export function LocationsMap({ branches }: { branches: BranchForMap[] }) {
       href: `/standorte/${b.slug}`,
     }));
 
-  if (markers.length === 0) {
-    return (
-      <div className="flex h-[280px] items-center justify-center rounded-2xl bg-muted text-muted-foreground sm:h-[350px] lg:h-[450px]">
-        <p className="text-sm">{t("mapUnavailableNoLocations")}</p>
-      </div>
-    );
-  }
+  if (markers.length === 0) return null;
 
   return (
     <MapboxMap
