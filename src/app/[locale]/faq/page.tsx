@@ -1,55 +1,46 @@
-import { setRequestLocale } from "next-intl/server";
-import { getTranslations } from "next-intl/server";
-import { AnimatedSection } from "@/components/shared/animated-section";
-import { FaqContent } from "@/components/sections/faq-content";
+import { setRequestLocale, getTranslations } from "next-intl/server";
+import { type FaqItem, FALLBACK_FAQ_ITEMS } from "@/components/sections/faq-content";
+import { FaqHeroWithContent } from "@/components/sections/faq-hero-with-content";
 import { StructuredData } from "@/components/shared/structured-data";
+import { fetchPublic } from "@/lib/api";
+import { buildMetadata } from "@/lib/seo";
+import type { FAQ, ContentBlock, WebsiteSettings } from "@/types/api";
 
-const faqStructuredData = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: [
-    {
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "faq" });
+  return buildMetadata({
+    title: t("meta.title"),
+    description: t("meta.description"),
+    locale,
+    path: "/faq",
+  });
+}
+
+/** Map API FAQ to the component's expected shape */
+function mapFaq(api: FAQ): FaqItem {
+  return {
+    question: api.question,
+    answer: api.answer,
+    category: api.category,
+  };
+}
+
+/** Build structured data from FAQ items for SEO */
+function buildFaqStructuredData(items: FaqItem[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
       "@type": "Question",
-      name: "Wie lange dauert die Fahrausbildung?",
+      name: item.question,
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Die Dauer der Fahrausbildung hängt von der gewählten Führerscheinklasse und deinem individuellen Lernfortschritt ab. In der Regel dauert die Ausbildung für Klasse B zwischen 3 und 6 Monaten.",
+        text: item.answer,
       },
-    },
-    {
-      "@type": "Question",
-      name: "Was kostet der Führerschein Klasse B?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Die Grundgebühr für den Führerschein Klasse B beträgt ab 2.200 Euro. Die Gesamtkosten hängen von der Anzahl der benötigten Fahrstunden ab.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Gibt es Ratenzahlung?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Ja, wir bieten flexible Ratenzahlungsmöglichkeiten an. Sprich uns einfach bei der Anmeldung darauf an.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Wie melde ich mich zur Fahrausbildung an?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Du kannst dich ganz einfach über unser Online-Formular anmelden oder persönlich an einem unserer Standorte vorbeikommen.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Wie viele Fahrstunden brauche ich?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Die Anzahl der Fahrstunden ist individuell. Neben den 12 Pflichtfahrstunden für Klasse B kommen Übungsfahrstunden hinzu, deren Anzahl von deinem Lernfortschritt abhängt.",
-      },
-    },
-  ],
-};
+    })),
+  };
+}
 
 export default async function FaqPage({
   params,
@@ -59,29 +50,45 @@ export default async function FaqPage({
   const { locale } = await params;
   setRequestLocale(locale);
 
-  const t = await getTranslations("faq");
+  // Fetch FAQs, content blocks, and settings in parallel
+  const [apiFaqs, contentBlocks, settings] = await Promise.all([
+    fetchPublic<FAQ[]>(`/faqs/${locale}`, { tags: ["faqs"] }),
+    fetchPublic<ContentBlock[]>(`/content/faq/${locale}`, { tags: ["content"] }),
+    fetchPublic<WebsiteSettings>("/settings", { tags: ["settings"] }),
+  ]);
+  const faqs: FaqItem[] = Array.isArray(apiFaqs) && apiFaqs.length > 0
+    ? apiFaqs.filter((f) => f.is_active).map(mapFaq)
+    : FALLBACK_FAQ_ITEMS;
+
+  const faqStructuredData = buildFaqStructuredData(Array.isArray(faqs) ? faqs : []);
+
+  // Hero text + image from content blocks
+  const heroBlock = contentBlocks?.find((b) => b.section === "hero");
+  const heroImageUrl = heroBlock?.image?.url;
+  const heroTitle = (heroBlock?.content as Record<string, string>)?.title;
+  const heroSubtitle = (heroBlock?.content as Record<string, string>)?.subtitle;
+
+  // Contact info from website settings
+  const contactPhone = settings?.default_contact_phone || undefined;
+  const contactEmail = settings?.default_contact_email || undefined;
+  const whatsappNumber = settings?.whatsapp_enabled ? settings?.whatsapp_number || undefined : undefined;
+  const whatsappMessage = settings?.whatsapp_message || undefined;
+  const officeHours = settings?.office_hours_weekday || undefined;
 
   return (
     <>
       <StructuredData data={faqStructuredData} />
-      <section className="py-16 sm:py-24">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          {/* Header */}
-          <AnimatedSection className="text-center">
-            <h1 className="text-3xl font-bold text-foreground sm:text-4xl lg:text-5xl">
-              {t("title")}
-            </h1>
-            <p className="mx-auto mt-4 max-w-2xl text-base text-muted-foreground sm:text-lg">
-              {t("subtitle")}
-            </p>
-          </AnimatedSection>
-
-          {/* FAQ Content (client component) */}
-          <div className="mt-12">
-            <FaqContent />
-          </div>
-        </div>
-      </section>
+      <FaqHeroWithContent
+        faqs={faqs}
+        heroImageUrl={heroImageUrl}
+        heroTitle={heroTitle}
+        heroSubtitle={heroSubtitle}
+        contactPhone={contactPhone}
+        contactEmail={contactEmail}
+        whatsappNumber={whatsappNumber}
+        whatsappMessage={whatsappMessage}
+        officeHours={officeHours}
+      />
     </>
   );
 }

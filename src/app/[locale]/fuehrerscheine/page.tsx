@@ -1,40 +1,73 @@
-import { setRequestLocale } from "next-intl/server";
-import { getTranslations } from "next-intl/server";
-import { AnimatedSection } from "@/components/shared/animated-section";
+import { setRequestLocale, getTranslations } from "next-intl/server";
 import { CourseTabs } from "@/components/sections/course-tabs";
+import { mergeApiCourses, FALLBACK_COURSES } from "@/lib/course-mapper";
+import { fetchPublic } from "@/lib/api";
+import { buildMetadata } from "@/lib/seo";
+import { StructuredData } from "@/components/shared/structured-data";
+import type { ContentBlock, Course } from "@/types/api";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "courses" });
+  return buildMetadata({
+    title: t("meta.title"),
+    description: t("meta.description"),
+    locale,
+    path: "/fuehrerscheine",
+  });
+}
 
 export default async function CoursesPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: string }>;
+  searchParams: Promise<{ category?: string }>;
 }) {
   const { locale } = await params;
+  const { category } = await searchParams;
   setRequestLocale(locale);
 
-  const t = await getTranslations("courses.hero");
+  // Fetch courses and content blocks in parallel
+  const [apiCourses, contentBlocks] = await Promise.all([
+    fetchPublic<Course[]>("/courses", { tags: ["courses"] }),
+    fetchPublic<ContentBlock[]>(`/content/courses/${locale}`, {
+      tags: ["content"],
+    }),
+  ]);
+
+  // Merge API pricing data with fallback training hours
+  const courses = apiCourses ? mergeApiCourses(apiCourses) : undefined;
+  const displayCourses = courses || FALLBACK_COURSES;
+
+  // Extract hero background image from content blocks
+  const heroBlock = contentBlocks?.find((b) => b.section === "hero");
+  const heroImageUrl = heroBlock?.image?.url;
+
+  const coursesSchema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Führerscheinklassen",
+    itemListElement: displayCourses.map((course, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      item: {
+        "@type": "Course",
+        name: course.name,
+        description: course.description,
+        provider: {
+          "@type": "DrivingSchool",
+          name: "BA Fahrschule",
+          url: "https://ba-fahrschule.de",
+        },
+      },
+    })),
+  };
 
   return (
     <>
-      {/* Hero Section */}
-      <section className="bg-gradient-to-br from-brand-500 via-brand-600 to-brand-700 py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
-          <AnimatedSection>
-            <h1 className="text-3xl font-bold text-white sm:text-4xl lg:text-5xl">
-              {t("title")}
-            </h1>
-            <p className="mx-auto mt-4 max-w-2xl text-base text-white/80 sm:text-lg">
-              {t("subtitle")}
-            </p>
-          </AnimatedSection>
-        </div>
-      </section>
-
-      {/* Course Tabs Section */}
-      <section className="py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <CourseTabs />
-        </div>
-      </section>
+      <StructuredData data={coursesSchema} />
+      <CourseTabs courses={courses} heroImageUrl={heroImageUrl} initialCategory={category} />
     </>
   );
 }

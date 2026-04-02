@@ -6,6 +6,7 @@
     "locations": "Standorte",
     "faq": "FAQ",
     "contact": "Kontakt",
+    "successStories": "Erfolge",
     "register": "Jetzt Anmelden",
     "login": "Anmelden"
   },
@@ -20,9 +21,16 @@
     "faq": "FAQ",
     "team": "Unser Team",
     "locations": "Standorte",
-    "description": "Ihre professionelle Fahrschule mit erfahrenen Fahrlehrern und modernen Fahrzeugen. Seit über 20 Jahren erfolgreich in der Fahrausbildung."
+    "successStories": "Erfolgsgeschichten",
+    "description": "Deine professionelle Fahrschule mit erfahrenen Fahrlehrern und modernen Fahrzeugen. Wir begleiten dich sicher zum Führerschein.",
+    "legal": "Rechtliches",
+    "contactLink": "Kontakt"
   },
   "home": {
+    "meta": {
+      "title": "Deine Fahrschule in Thüringen",
+      "description": "Professionelle Fahrschule mit erfahrenen Fahrlehrern und modernen Fahrzeugen. Standorte in Erfurt, Artern, Sömmerda und Bad Frankenhausen."
+    },
     "hero": {
       "title": "Starte deine Fahrausbildung heute",
       "subtitle": "Professionelle Fahrausbildung mit erfahrenen Fahrlehrern und modernen Fahrzeugen. Wir begleiten dich auf dem Weg zum Führerschein.",
@@ -31,7 +39,7 @@
     },
     "whyUs": {
       "title": "Warum BA Fahrschule?",
-      "subtitle": "Seit über 20 Jahren bilden wir erfolgreich Fahrschüler aus.",
+      "subtitle": "Wir begleiten dich sicher auf dem Weg zum Führerschein.",
       "experience": {
         "title": "Erfahrene Fahrlehrer",
         "description": "Unsere qualifizierten Fahrlehrer begleiten dich mit Geduld und Kompetenz zum Führerschein."
@@ -47,7 +55,46 @@
       "success": {
         "title": "Hohe Bestehensquote",
         "description": "Unsere Schüler haben eine überdurchschnittliche Bestehensquote bei der Prüfung."
+      },
+      "multilingual": {
+        "title": "Mehrsprachiger Unterricht",
+        "description": "Theorie und Praxis in Deutsch, Englisch, Arabisch, Ukrainisch und Französisch — damit Sprache kein Hindernis ist."
+      },
+      "locations": {
+        "title": "4 Standorte in Thüringen",
+        "description": "Fahrschulen in Erfurt, Artern, Sömmerda und Bad Frankenhausen — immer in deiner Nähe."
       }
+    },
+    "benefits": {
+      "title": "Deine Vorteile bei BA Fahrschule",
+      "subtitle": "Alles, was du für eine erfolgreiche Fahrausbildung brauchst — an einem Ort.",
+      "safety": {
+        "title": "Sicherheit an erster Stelle",
+        "description": "Moderne Sicherheitstechnik und bewährte Lehrmethoden für eine sichere Fahrausbildung."
+      },
+      "practice": {
+        "title": "Praxisnahe Ausbildung",
+        "description": "Von der ersten Fahrstunde bis zur Prüfung — du lernst in realen Verkehrssituationen."
+      },
+      "teachers": {
+        "title": "Qualifizierte Fahrlehrer",
+        "description": "Geduldige und erfahrene Fahrlehrer, die individuell auf dich eingehen."
+      },
+      "certificate": {
+        "title": "Anerkannte Zertifizierung",
+        "description": "Offiziell anerkannte Ausbildung nach den neuesten Standards und Richtlinien."
+      },
+      "community": {
+        "title": "Starke Gemeinschaft",
+        "description": "Werde Teil unserer Fahrschul-Community und tausche dich mit anderen Fahrschülern aus."
+      },
+      "support": {
+        "title": "Rundum-Betreuung",
+        "description": "Persönliche Beratung und Unterstützung von der Anmeldung bis zur bestandenen Prüfung."
+      },
+      "label": "Deine Vorteile bei BA Fahrschule",
+      "cta": "Jetzt Fahrausbildung starten",
+      "imageAlt": "Fahrschulausbildung"
     },
     "courses": {
       "title": "Unsere Führerscheinklassen",
@@ -61,37 +108,152 @@
     "cta": {
       "title": "Bereit für den Führerschein?",
       "subtitle": "Melde dich jetzt an und starte deine Fahrausbildung bei BA Fahrschule.",
-      "button": "Jetzt Anmelden"
+      "button": "Jetzt Anmelden",
+      "call": "Jetzt Anrufen",
+      "callPhone": "+49 123 456 7890"
+    },
+    "howItWorks": {
+      "label": "So einfach geht's",
+      "title": "In 3 Schritten zum Führerschein",
+      "subtitle": "Von der Anmeldung bis zur bestandenen Prüfung — wir begleiten dich auf dem gesamten Weg.",
+      "choose": {
+        "title": "Kurs wählen & anmelden",
+        "description": "Wähle deine Führerscheinklasse und melde dich ganz einfach online an."
+      },
+      "start": {
+        "title": "Theorie & Praxis lernen",
+        "description": "Besuche unseren Theorieunterricht und sammle Fahrpraxis mit erfahrenen Fahrlehrern."
+      },
+      "pass": {
+        "title": "Prüfung bestehen & losfahren",
+        "description": "Bestehe deine Prüfung und erhalte deinen Führerschein — wir bereiten dich optimal vor."
+      }
     }
   },
   "courses": {
+    "meta": {
+      "title": "Führerscheinklassen",
+      "description": "Alle Führerscheinklassen im Überblick — Auto, Motorrad, LKW und mehr. Finde die passende Klasse für dich."
+    },
     "hero": {
       "title": "Unsere Führerscheinklassen",
       "subtitle": "Finde die passende Führerscheinklasse für deine Bedürfnisse."
     },
     "categories": {
+      "all": "Alle",
       "car": "PKW",
       "motorcycle": "Motorrad",
       "truck": "LKW",
-      "bus": "Bus"
+      "bus": "Bus",
+      "boat": "Boot",
+      "drone": "Drohne",
+      "tractor": "Traktor",
+      "seminar": "Seminar",
+      "qualification": "Qualifikation",
+      "other": "Sonstiges"
+    },
+    "categoryDescriptions": {
+      "car": "Vom klassischen PKW-Führerschein bis zum Anhängerführerschein",
+      "motorcycle": "Zweirad-Führerscheine für jede Leistungsklasse",
+      "truck": "Berufskraftfahrer-Ausbildung für den Güterverkehr",
+      "bus": "Personenbeförderung mit Bus und Kleinbus",
+      "boat": "Sportbootführerscheine für Binnen- und Seegewässer",
+      "drone": "EU-Fernpiloten-Zeugnisse für Drohnen",
+      "tractor": "Führerscheine für land- und forstwirtschaftliche Zugmaschinen",
+      "seminar": "Aufbauseminare, Fahreignungsseminare und Kurse",
+      "qualification": "Berufskraftfahrer-Qualifikationen und Weiterbildungen",
+      "other": "Weitere Angebote und Sonderkurse"
     },
     "basePrice": "Grundgebühr",
+    "baseFee": "GRUNDGEBÜHR",
+    "perLesson": "Fahrstunde ab",
     "learnMore": "Mehr erfahren",
     "register": "Jetzt Anmelden",
     "includes": "Inklusive",
     "minAge": "Mindestalter",
     "years": "Jahre",
-    "description": "Beschreibung"
+    "description": "Beschreibung",
+    "theoryHours": "{count} Theoriestunden",
+    "highwayDrives": "{count} Autobahnfahrten",
+    "ruralDrives": "{count} Überlandfahrten",
+    "nightDrives": "{count} Nachtfahrten",
+    "mostPopular": "Beliebteste",
+    "transmission": {
+      "manual": "Schaltung",
+      "automatic": "Automatik",
+      "both": "Beides"
+    },
+    "classDetails": {
+      "B": "Der Standard-PKW-Führerschein ab 18 Jahren. Damit darfst du Fahrzeuge bis 3.500 kg zulässiger Gesamtmasse fahren. Der Klasse-B-Führerschein ist die Grundlage für viele weitere Führerscheinklassen und der meistgemachte Führerschein in Deutschland. Die Ausbildung umfasst Theorie- und Praxisunterricht sowie Sonderfahrten auf Autobahn, Landstraße und bei Dunkelheit.",
+      "BA": "Der PKW-Führerschein mit Automatikgetriebe. Identisch zum Klasse B, aber die gesamte Ausbildung und Prüfung findet auf einem Automatikfahrzeug statt. Ideal, wenn du ausschließlich Automatik fahren möchtest. Achtung: Damit darfst du später nur Automatikfahrzeuge fahren.",
+      "B197": "Die beste Option für maximale Flexibilität. Du lernst auf Schalt- und Automatikfahrzeug und darfst nach bestandener Prüfung beides fahren. Die Prüfung wird auf dem Automatikfahrzeug abgelegt, aber durch zusätzliche Schaltstunden erhältst du die volle Berechtigung für alle Getriebe. Besonders beliebt bei Fahrschülern, die sich nicht festlegen möchten.",
+      "BF17": "Begleitetes Fahren ab 17 Jahren. Du machst dieselbe Ausbildung wie bei Klasse B und darfst nach bestandener Prüfung bereits mit 17 Jahren in Begleitung einer eingetragenen Begleitperson fahren. Ab 18 darfst du dann alleine fahren. Studien zeigen, dass BF17-Fahrschüler deutlich weniger Unfälle haben.",
+      "BE": "Die Anhänger-Erweiterung für Klasse B. Damit darfst du Kombinationen aus PKW und Anhänger mit einer zulässigen Gesamtmasse von bis zu 7.000 kg fahren. Perfekt für große Pferdeanhänger, Wohnwagen oder Bootstrailer. Voraussetzung ist ein vorhandener Klasse-B-Führerschein.",
+      "B96": "Die Schlüsselzahl B96 erweitert deinen Klasse-B-Führerschein für schwerere Anhänger. Du darfst Kombinationen aus PKW und Anhänger mit einer zulässigen Gesamtmasse von bis zu 4.250 kg fahren. Die Ausbildung ist kürzer als bei BE und besteht aus Theorie und praktischen Übungen — ohne extra Prüfung beim TÜV.",
+      "A": "Der unbeschränkte Motorradführerschein. Damit darfst du Motorräder jeder Leistung und Hubraumgröße fahren. Mindestalter: 24 Jahre (Direkteinstieg) oder 20 Jahre bei Vorbesitz von A2 seit mindestens 2 Jahren. Die Ausbildung umfasst umfangreichen Theorieunterricht sowie Praxis mit Sonderfahrten.",
+      "A1": "Der Einstieg in die Motorradwelt ab 16 Jahren. Du darfst Leichtkrafträder bis 125 cm³ und maximal 11 kW (15 PS) fahren. Ideal als erster Motorradführerschein für Jugendliche. Nach 2 Jahren Besitz kannst du mit einer vereinfachten Prüfung auf A2 aufsteigen.",
+      "A2": "Der Motorradführerschein für Motorräder bis 35 kW (48 PS) ab 18 Jahren. Der perfekte Mittelweg zwischen A1 und dem unbeschränkten A-Führerschein. Viele beliebte Motorradmodelle sind in der 35-kW-Kategorie verfügbar. Nach 2 Jahren Besitz kannst du durch eine praktische Prüfung auf Klasse A aufsteigen.",
+      "AM": "Der Rollerführerschein ab 15 Jahren (in den meisten Bundesländern). Damit darfst du Mopeds und Roller mit einer Höchstgeschwindigkeit von 45 km/h fahren. Zweirädrige Kleinkrafträder, dreirädrige Kraftfahrzeuge und vierrädrige Leichtkraftfahrzeuge sind eingeschlossen. Ideal für den Einstieg in die Mobilität.",
+      "MO": "Die Mofa-Prüfbescheinigung ab 15 Jahren. Damit darfst du Mofas mit einer Höchstgeschwindigkeit von 25 km/h fahren. Die Ausbildung ist kürzer als bei anderen Klassen und umfasst Theorieunterricht und eine praktische Grundausbildung. Kein TÜV-Prüfungstermin nötig.",
+      "C": "Der LKW-Führerschein für schwere Nutzfahrzeuge über 3.500 kg ohne Gewichtsobergrenze. Voraussetzung ist Klasse B. Mindestalter: 21 Jahre (oder 18 mit Grundqualifikation nach BKrFQG). Pflicht für den gewerblichen Güterverkehr. Die Ausbildung umfasst umfangreiche Theorie und Praxis mit Sonderfahrten.",
+      "C1": "Der LKW-Führerschein für mittelschwere Nutzfahrzeuge von 3.500 kg bis 7.500 kg. Voraussetzung ist Klasse B. Mindestalter: 18 Jahre. Ideal für Handwerker, Lieferdienste oder Wohnmobilfahrer mit größeren Fahrzeugen. Weniger Ausbildungsstunden als Klasse C.",
+      "CE": "Die Anhänger-Erweiterung für Klasse C. Damit darfst du LKW-Züge und Sattelschlepper ohne Gewichtsbeschränkung fahren. Der CE-Führerschein ist Voraussetzung für die meisten Berufskraftfahrer im Fernverkehr. Setzt einen gültigen Klasse-C-Führerschein voraus.",
+      "C1E": "Die Anhänger-Erweiterung für Klasse C1. Damit darfst du Kombinationen aus C1-Fahrzeug und Anhänger fahren, sofern die Gesamtmasse 12.000 kg nicht überschreitet. Setzt einen gültigen Klasse-C1-Führerschein voraus.",
+      "D": "Der Bus-Führerschein für Kraftomnibusse mit mehr als 8 Fahrgastplätzen ohne Längenbeschränkung. Voraussetzung ist Klasse B. Mindestalter: 24 Jahre (oder 21 mit beschleunigter Grundqualifikation). Die umfangreichste Führerscheinausbildung mit 24 Theoriestunden und zahlreichen Sonderfahrten.",
+      "D1": "Der Kleinbus-Führerschein für Fahrzeuge mit bis zu 16 Fahrgastplätzen und maximal 8 Metern Länge. Voraussetzung ist Klasse B. Mindestalter: 21 Jahre. Ideal für Kleinbusse im Vereins- oder Hotelshuttleverkehr. Weniger Ausbildungsaufwand als die volle Klasse D.",
+      "DE": "Die Anhänger-Erweiterung für Klasse D. Damit darfst du Busse mit Anhänger fahren — zum Beispiel Reisebusse mit Gepäckanhänger. Setzt einen gültigen Klasse-D-Führerschein voraus."
+    }
   },
   "team": {
+    "meta": {
+      "title": "Unser Team",
+      "description": "Lerne unsere erfahrenen Fahrlehrer und das Team der BA Fahrschule kennen."
+    },
     "title": "Unser Team",
-    "subtitle": "Lerne unsere erfahrenen Fahrlehrer kennen.",
+    "subtitle": "Lerne unsere erfahrenen Fahrlehrer kennen — kompetent, mehrsprachig und immer für dich da.",
     "languages": "Sprachen",
     "specializations": "Spezialisierungen",
     "classes": "Führerscheinklassen",
-    "branch": "Standort"
+    "branch": "Standort",
+    "noResults": "Keine Fahrlehrer für diese Filter gefunden.",
+    "filterLicense": "Lizenz:",
+    "filterLanguage": "Sprache:",
+    "filterAll": "Alle",
+    "filterPKW": "PKW",
+    "filterMotorrad": "Motorrad",
+    "filterLKW": "LKW",
+    "filterBus": "Bus",
+    "filterDeutsch": "Deutsch",
+    "filterEnglisch": "Englisch",
+    "filterArabisch": "Arabisch",
+    "filterUkrainisch": "Ukrainisch",
+    "filterFranzoesisch": "Französisch",
+    "yearsExperience": "{count} Jahre Erfahrung",
+    "bookWith": "Termin buchen",
+    "transmissionBoth": "Schalt- & Automatik",
+    "classesLabel": "Klassen: {classes}",
+    "role": {
+      "pkw": "PKW-Fahrlehrer",
+      "motorcycle": "Motorrad-Fahrlehrer",
+      "truck": "LKW-Fahrlehrer",
+      "bus": "Bus-Fahrlehrer",
+      "multi": "{types}-Fahrlehrer"
+    },
+    "ceoSection": "Geschäftsführung",
+    "directorSection": "Fahrschulleitung",
+    "instructorSection": "Unsere Fahrlehrer",
+    "instructorSubtitle": "Unsere Fahrlehrer bringen dich auf die Straße",
+    "adminSection": "Verwaltung",
+    "contactEmail": "E-Mail",
+    "contactPhone": "Telefon"
   },
   "locations": {
+    "meta": {
+      "title": "Unsere Standorte",
+      "description": "Finde deine nächste BA Fahrschule — Standorte in Erfurt, Artern, Sömmerda und Bad Frankenhausen.",
+      "branchTitle": "Fahrschule {name}",
+      "branchDescription": "BA Fahrschule in {name} — Adresse, Öffnungszeiten und Kontakt."
+    },
     "title": "Unsere Standorte",
     "subtitle": "Besuche uns an einem unserer Standorte.",
     "address": "Adresse",
@@ -103,12 +265,32 @@
     "instructorsHere": "Fahrlehrer an diesem Standort",
     "details": "Details",
     "mapPlaceholder": "Karte wird hier angezeigt",
-    "backToLocations": "Alle Standorte"
+    "backToLocations": "Alle Standorte",
+    "mainHub": "Hauptstandort",
+    "getDirections": "Route planen",
+    "bookConsultation": "Termin vereinbaren",
+    "openingHours": "Öffnungszeiten",
+    "defaultHours": "Mo-Fr: 09:00 - 18:00",
+    "defaultSatHours": "Sa: 10:00 - 14:00",
+    "mapComingSoon": "Interaktive Karte — demnächst verfügbar"
   },
   "contact": {
+    "meta": {
+      "title": "Kontakt",
+      "description": "Kontaktiere die BA Fahrschule — Telefon, E-Mail oder Kontaktformular. Wir helfen dir gerne weiter."
+    },
     "title": "Kontakt",
     "subtitle": "Wir sind für dich da. Schreib uns eine Nachricht oder ruf uns an.",
+    "hero": {
+      "title": "Kontaktiere uns",
+      "subtitle": "Wir helfen dir gerne weiter. Schreib uns eine Nachricht oder ruf uns direkt an.",
+      "faqButton": "Häufige Fragen ansehen"
+    },
     "form": {
+      "title": "Schreib uns eine Nachricht",
+      "subtitle": "Fülle das Formular aus und unser Team meldet sich innerhalb von 24 Stunden bei dir.",
+      "firstName": "Vorname",
+      "lastName": "Nachname",
       "name": "Name",
       "email": "E-Mail",
       "phone": "Telefon",
@@ -125,16 +307,40 @@
         "pricing": "Preise & Kosten",
         "lesson": "Fahrstunden",
         "other": "Sonstiges"
-      }
+      },
+      "successTitle": "Nachricht gesendet!",
+      "successMessage": "Vielen Dank für deine Nachricht. Wir melden uns so schnell wie möglich bei dir.",
+      "sendAnother": "Weitere Nachricht senden"
     },
     "info": {
       "title": "Kontaktinformationen",
       "hours": "Öffnungszeiten",
       "hoursValue": "Mo-Fr: 09:00 - 18:00 Uhr\nSa: 10:00 - 14:00 Uhr"
     },
+    "sidebar": {
+      "title": "Kontaktinformationen",
+      "registration": "Neuanmeldung",
+      "billing": "Abrechnung & Konten",
+      "general": "Allgemeine Anfragen",
+      "hours": "Öffnungszeiten",
+      "monFri": "Mo - Fr",
+      "saturday": "Samstag",
+      "sunday": "Sonntag",
+      "closed": "Geschlossen",
+      "followUs": "Folge uns",
+      "getDirections": "Route planen"
+    },
+    "faq": {
+      "title": "Schnelle Hilfe (FAQ)",
+      "viewAll": "Alle FAQ ansehen"
+    },
     "faqTitle": "Häufig gestellte Fragen"
   },
   "faq": {
+    "meta": {
+      "title": "Häufig gestellte Fragen",
+      "description": "Antworten auf die häufigsten Fragen zur Fahrausbildung, Anmeldung, Prüfung und mehr."
+    },
     "title": "Häufig gestellte Fragen",
     "subtitle": "Hier findest du Antworten auf die häufigsten Fragen rund um die Fahrausbildung.",
     "categories": {
@@ -144,52 +350,195 @@
       "theory": "Theorie",
       "practical": "Praxis"
     },
-    "all": "Alle"
+    "all": "Alle",
+    "search": {
+      "placeholder": "Suche nach Antworten (z.B. Anmeldung, Preise, Theorie...)",
+      "popular": "Beliebt:",
+      "popularLinks": {
+        "0": "Anmeldung",
+        "1": "Preise",
+        "2": "Theorieprüfung"
+      }
+    },
+    "sidebar": {
+      "title": "KATEGORIEN"
+    },
+    "categoryDescriptions": {
+      "general": "Allgemeine Fragen rund um die Fahrausbildung bei BA Fahrschule.",
+      "registration": "Alles was du über die Anmeldung und benötigte Unterlagen wissen musst.",
+      "pricing": "Informationen zu Kosten, Zahlungsmöglichkeiten und Finanzierung.",
+      "theory": "Fragen zur Theorieausbildung und Theorieprüfung.",
+      "practical": "Fragen zu Fahrstunden und praktischer Prüfung."
+    },
+    "resources": {
+      "checklist": {
+        "title": "Dokumenten-Checkliste",
+        "description": "Finde heraus, welche Unterlagen du für deine Führerscheinklasse benötigst. Interaktive Checkliste zum Abhaken.",
+        "action": "Zur Checkliste"
+      },
+      "schedule": {
+        "title": "Theorie-Stundenplan",
+        "description": "Sieh dir den aktuellen Theorie-Stundenplan an, um deine Unterrichtsstunden zu planen.",
+        "action": "Stundenplan ansehen"
+      }
+    },
+    "cta": {
+      "title": "Noch Fragen?",
+      "subtitle": "Unser Support-Team hilft dir gerne weiter. Keine Frage ist zu klein — wir sind für dich da.",
+      "phone": "+49 361 7101 4601",
+      "email": "info@ba-fahrschule.de",
+      "button": "Jetzt Kontakt aufnehmen",
+      "chatTitle": "Live Chat Support",
+      "chatDescription": "Chatte direkt mit unserem Team. Verfügbar Mo-Fr, 09:00 - 18:00 Uhr.",
+      "chatButton": "Jetzt Chat starten",
+      "chatDescriptionBase": "Chatte direkt mit unserem Team. Verfügbar"
+    },
+    "noResults": "Keine Ergebnisse für \"{query}\". Versuche einen anderen Suchbegriff."
   },
   "registration": {
+    "meta": {
+      "title": "Online-Anmeldung",
+      "description": "Melde dich jetzt online bei der BA Fahrschule an — schnell, einfach und unkompliziert."
+    },
     "title": "Online-Anmeldung",
     "subtitle": "Melde dich in wenigen Schritten für deine Fahrausbildung an.",
+    "stepper": {
+      "stepOf": "SCHRITT {current} VON {total}",
+      "complete": "Abgeschlossen"
+    },
     "steps": {
       "course": "Kursauswahl",
       "personal": "Persönliche Daten",
-      "documents": "Dokumente & Bestätigung"
+      "documents": "Dokumente",
+      "confirmation": "Bestätigung"
     },
     "step1": {
       "title": "Wähle deinen Führerschein",
-      "subtitle": "Wähle die Führerscheinklasse und den Standort.",
+      "subtitle": "Wähle den Standort und die Führerscheinklasse, die am besten zu dir passt.",
       "branch": "Standort",
       "class": "Führerscheinklasse",
       "branchPlaceholder": "Standort auswählen",
-      "classPlaceholder": "Klasse auswählen"
+      "classPlaceholder": "Klasse auswählen",
+      "filterAll": "Alle",
+      "filterPKW": "PKW",
+      "filterMotorcycle": "Motorrad",
+      "filterTruck": "LKW",
+      "filterBus": "Bus",
+      "issueType": "Antragsart",
+      "issueTypePlaceholder": "Art des Führerscheinantrags",
+      "issueTypeHint": "Hilft uns, deinen Antrag schneller zu bearbeiten.",
+      "issueTypeFirstIssue": "Ersterteilung (Erster Führerschein)",
+      "issueTypeExtension": "Erweiterung (Zusätzliche Klasse)",
+      "issueTypeSchoolTransfer": "Fahrschulwechsel",
+      "issueTypeOther": "Sonstiges",
+      "filterBoat": "Boot",
+      "filterDrone": "Drohne",
+      "filterTractor": "Traktor",
+      "filterSeminar": "Seminar",
+      "filterQualification": "Qualifikation",
+      "filterOther": "Sonstiges"
     },
     "step2": {
       "title": "Persönliche Daten",
-      "subtitle": "Gib deine persönlichen Daten ein.",
+      "subtitle": "Bitte gib deine Daten genau so ein, wie sie auf deinem Personalausweis stehen.",
+      "requiredNote": "Mit * markierte Felder sind Pflichtfelder.",
+      "salutation": "Anrede",
+      "salutationPlaceholder": "Anrede auswählen",
+      "salutationMr": "Herr",
+      "salutationMs": "Frau",
       "firstName": "Vorname",
       "lastName": "Nachname",
+      "middleName": "Zweiter Vorname",
+      "middleNameHint": "Wie auf deinem Personalausweis angegeben",
       "email": "E-Mail",
       "phone": "Telefon",
       "birthday": "Geburtsdatum",
+      "placeOfBirth": "Geburtsort",
+      "addressSection": "Adresse",
       "address": "Straße & Hausnummer",
       "city": "Stadt",
       "postcode": "PLZ",
-      "message": "Anmerkungen (optional)"
+      "country": "Land",
+      "guardianSection": "Erziehungsberechtigte/r",
+      "guardianInfo": "Da du minderjährig bist, benötigen wir die Daten eines Erziehungsberechtigten.",
+      "guardianName": "Name",
+      "guardianPhone": "Telefon",
+      "guardianEmail": "E-Mail (optional)",
+      "guardianRelationship": "Beziehung",
+      "guardianRelationshipPlaceholder": "Beziehung auswählen",
+      "guardianRelationshipMother": "Mutter",
+      "guardianRelationshipFather": "Vater",
+      "guardianRelationshipLegalGuardian": "Sorgeberechtigte/r",
+      "guardianRelationshipOther": "Sonstige",
+      "message": "Anmerkungen (optional)",
+      "guardianInfoBF17": "Für den Führerschein BF17 (Begleitetes Fahren ab 17) benötigen wir die Daten eines Erziehungsberechtigten."
     },
     "step3": {
-      "title": "Dokumente & Bestätigung",
-      "subtitle": "Lade optional Dokumente hoch und bestätige deine Anmeldung.",
-      "upload": "Dokumente hochladen (optional)",
-      "uploadHint": "z.B. Personalausweis, Sehtest, Erste-Hilfe-Bescheinigung",
-      "dropzone": "Dateien hierher ziehen oder klicken zum Auswählen",
+      "title": "Dokumente & Sprachen",
+      "subtitle": "Lade die erforderlichen Dokumente hoch und wähle deine Sprachen.",
+      "requiredNote": "Alle Dokumente sind Pflichtangaben.",
+      "documentsSection": "Erforderliche Dokumente",
+      "idCard": "Personalausweis / Reisepass",
+      "idCardHint": "Vorder- und Rückseite deines gültigen Ausweises",
+      "eyeTest": "Sehtest",
+      "eyeTestHint": "Nicht älter als 2 Jahre",
+      "firstAid": "Erste-Hilfe-Bescheinigung",
+      "firstAidHint": "Erste-Hilfe-Kurs (9 Unterrichtseinheiten)",
+      "biometricPhoto": "Biometrisches Passfoto",
+      "biometricPhotoHint": "35 x 45 mm, aktuelles Lichtbild",
+      "uploadDropzone": "Datei hierher ziehen oder klicken",
+      "uploading": "Wird hochgeladen...",
+      "uploadError": "Hochladen fehlgeschlagen. Bitte versuche es erneut.",
+      "fileTooLarge": "Datei ist zu groß. Maximal 10 MB erlaubt.",
+      "invalidFileType": "Ungültiges Dateiformat. Erlaubt: JPG, PNG, WebP, PDF",
+      "removeFile": "Entfernen",
+      "languagesSection": "Gesprochene Sprachen",
+      "languagesHint": "Hilft uns, dir den passenden Fahrlehrer zuzuteilen.",
       "privacy": "Ich habe die Datenschutzerklärung gelesen und stimme ihr zu.",
+      "privacyRich": "Ich habe die <link>Datenschutzerklärung</link> gelesen und stimme ihr zu.",
+      "termsNote": "Mit der Absendung des Formulars erklärst du dich mit der Verarbeitung deiner Daten zum Zweck der Anmeldung einverstanden.",
       "submit": "Anmeldung absenden",
       "submitting": "Wird gesendet...",
-      "summary": "Zusammenfassung"
+      "summary": "Zusammenfassung",
+      "docsOptionalTitle": "Dokumente sind optional",
+      "docsOptionalHint": "Du kannst die Dokumente jetzt hochladen oder später nachreichen. Die Fahrschule wird fehlende Unterlagen bei Bedarf bei dir anfordern, damit du deinen Führerschein abschließen kannst.",
+      "currentLicense": "Aktueller Führerschein",
+      "currentLicenseHint": "Vorder- und Rückseite deines aktuellen Führerscheins",
+      "trainingRecord": "Ausbildungsnachweis",
+      "trainingRecordHint": "Ausbildungsnachweis deiner bisherigen Fahrschule",
+      "eyeTestHintGroup2": "Augenärztliches Gutachten (Gruppe 2) – nicht älter als 2 Jahre",
+      "medicalExam": "Ärztliches Gutachten",
+      "medicalExamHint": "Ärztliche Untersuchung gemäß Anlage 5 FeV",
+      "group2EyeTest": "Augenärztliches Gutachten (Gruppe 2)",
+      "group2EyeTestHint": "Augenärztliche Untersuchung gemäß Anlage 6 Nr. 2 FeV",
+      "missingDocsModalTitle": "Fehlende Dokumente",
+      "missingDocsModalDescription": "Die folgenden Dokumente wurden noch nicht hochgeladen:",
+      "missingDocsModalNote": "Du kannst die Anmeldung trotzdem absenden. Die Fahrschule wird die fehlenden Dokumente zu einem späteren Zeitpunkt bei dir anfordern.",
+      "missingDocsModalCancel": "Zurück",
+      "missingDocsModalSubmit": "Trotzdem absenden"
     },
     "success": {
       "title": "Anmeldung eingegangen!",
-      "message": "Vielen Dank für deine Anmeldung. Wir prüfen deine Daten und melden uns in Kürze bei dir.",
+      "message": "Vielen Dank für deine Anmeldung. Unser Team prüft deine Daten und sendet dir in Kürze einen Zahlungslink zu.",
       "backHome": "Zur Startseite"
+    },
+    "sidebar": {
+      "title": "Kursübersicht",
+      "selectedClass": "Gewählte Klasse",
+      "selectedBranch": "Gewählter Standort",
+      "notSelected": "Noch nicht gewählt",
+      "includedServices": "Enthaltene Leistungen",
+      "theoryInstruction": "Theorieunterricht",
+      "learningApp": "Lern-App Zugang",
+      "adminHandling": "Verwaltungsabwicklung",
+      "pricing": "Preisübersicht",
+      "baseRegistration": "Grundgebühr",
+      "studyMaterials": "Lehrmaterial",
+      "included": "Inklusive",
+      "total": "Gesamt",
+      "drivingHoursNote": "Fahrstunden werden separat abgerechnet.",
+      "priceGuarantee": "Fester Grundpreis für 12 Monate garantiert.",
+      "registrationComplete": "Deine Anmeldung wurde erfolgreich eingereicht."
     },
     "back": "Zurück",
     "next": "Weiter",
@@ -202,41 +551,75 @@
       "emailRequired": "E-Mail ist erforderlich.",
       "emailInvalid": "Bitte gib eine gültige E-Mail-Adresse ein.",
       "phoneRequired": "Telefonnummer ist erforderlich.",
-      "privacyRequired": "Du musst der Datenschutzerklärung zustimmen."
+      "privacyRequired": "Du musst der Datenschutzerklärung zustimmen.",
+      "submitError": "Anmeldung konnte nicht gesendet werden. Bitte versuche es erneut.",
+      "networkError": "Verbindungsfehler. Bitte prüfe deine Internetverbindung und versuche es erneut.",
+      "salutationRequired": "Bitte wähle eine Anrede.",
+      "birthdayRequired": "Geburtsdatum ist erforderlich.",
+      "placeOfBirthRequired": "Geburtsort ist erforderlich.",
+      "addressRequired": "Adresse ist erforderlich.",
+      "cityRequired": "Stadt ist erforderlich.",
+      "postcodeRequired": "PLZ ist erforderlich.",
+      "countryRequired": "Land ist erforderlich.",
+      "languagesRequired": "Bitte wähle mindestens eine Sprache.",
+      "documentsRequired": "Bitte lade alle erforderlichen Dokumente hoch.",
+      "guardianNameRequired": "Name des Erziehungsberechtigten ist erforderlich.",
+      "guardianPhoneRequired": "Telefonnummer des Erziehungsberechtigten ist erforderlich.",
+      "guardianRelationshipRequired": "Beziehung ist erforderlich.",
+      "phoneInvalid": "Bitte gib eine gültige Telefonnummer ein.",
+      "postcodeInvalid": "Bitte gib eine gültige Postleitzahl ein (4-5 Ziffern)."
     }
   },
   "impressum": {
+    "meta": {
+      "title": "Impressum",
+      "description": "Impressum der BA Fahrschule — Angaben gemäß § 5 TMG."
+    },
     "title": "Impressum",
-    "companyName": "BA Fahrschule GmbH",
-    "represented": "Vertreten durch",
-    "representedValue": "Max Mustermann, Geschäftsführer",
-    "addressLabel": "Anschrift",
-    "addressValue": "Musterstraße 1\n99084 Erfurt\nDeutschland",
+    "legalBasis": "Angaben gemäß § 5 TMG",
+    "companyName": "BA Bildungsakademie GmbH",
+    "represented": "Geschäftsführer",
+    "representedValue": "Benjamin Anthony",
+    "addressLabel": "Sitz der Gesellschaft",
+    "addressValue": "Leipziger Platz 15\n10117 Berlin\nDeutschland",
     "contactLabel": "Kontakt",
-    "phone": "Telefon: +49 123 456 7890",
-    "email": "E-Mail: info@ba-fahrschule.de",
+    "phone": "Telefon: +49 361 7101 4601",
+    "fax": "Fax: +49 361 7101 4602",
+    "email": "E-Mail: service@ba-fahrschule.de",
     "registerLabel": "Handelsregister",
-    "registerValue": "Amtsgericht Erfurt, HRB 12345",
+    "registerValue": "Amtsgericht Berlin (Charlottenburg), HRB 282336",
     "vatLabel": "Umsatzsteuer-ID",
-    "vatValue": "DE 123 456 789",
+    "vatValue": "DE815748199",
     "responsibleLabel": "Verantwortlich für den Inhalt",
-    "responsibleValue": "Max Mustermann\nMusterstraße 1\n99084 Erfurt",
+    "responsibleValue": "Benjamin Anthony\nMittelhäuser Straße 70\n99089 Erfurt",
+    "trainingLabel": "Ausbildungsstandort",
+    "trainingValue": "Berliner Platz 7\n99091 Erfurt",
+    "certifierLabel": "Zertifizierung",
+    "certifierValue": "GUT Certifizierungsgesellschaft für Managementsysteme mbH\nEichenstraße 3b, 12435 Berlin",
     "disputeLabel": "Streitbeilegung",
-    "disputeValue": "Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit. Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen."
+    "disputeValue": "Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit: https://ec.europa.eu/consumers/odr\n\nWir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.",
+    "liabilityLabel": "Haftungshinweis",
+    "liabilityValue": "Trotz sorgfältiger inhaltlicher Kontrolle übernehmen wir keine Haftung für die Inhalte externer Links. Für den Inhalt der verlinkten Seiten sind ausschließlich deren Betreiber verantwortlich."
   },
   "datenschutz": {
+    "meta": {
+      "title": "Datenschutzerklärung",
+      "description": "Datenschutzerklärung der BA Fahrschule — Informationen zum Umgang mit deinen Daten."
+    },
     "title": "Datenschutzerklärung",
-    "intro": "Der Schutz Ihrer persönlichen Daten ist uns ein besonderes Anliegen. Wir verarbeiten Ihre Daten daher ausschließlich auf Grundlage der gesetzlichen Bestimmungen (DSGVO, TKG 2003).",
+    "intro": "Der Schutz deiner persönlichen Daten ist uns ein besonderes Anliegen. Diese Datenschutzerklärung gilt für die Domains ba-fahrschule.de und ba-bildungsakademie.de einschließlich aller Subdomains. Wir verarbeiten deine Daten ausschließlich auf Grundlage der gesetzlichen Bestimmungen (DSGVO).",
     "section1Title": "1. Verantwortlicher",
-    "section1Content": "Verantwortlich für die Datenverarbeitung auf dieser Website ist:\n\nBA Fahrschule GmbH\nMusterstraße 1\n99084 Erfurt\nE-Mail: info@ba-fahrschule.de\nTelefon: +49 123 456 7890",
+    "section1Content": "Verantwortlich für die Datenverarbeitung auf dieser Website ist:\n\nBA Bildungsakademie GmbH\nLeipziger Platz 15\n10117 Berlin\n\nTelefon: +49 361 7101 4601\nFax: +49 361 7101 4602\nE-Mail: service@ba-fahrschule.de",
     "section2Title": "2. Erhebung und Speicherung personenbezogener Daten",
-    "section2Content": "Beim Besuch unserer Website werden automatisch Informationen allgemeiner Natur erfasst. Diese Informationen (Server-Logfiles) beinhalten die Art des Webbrowsers, das verwendete Betriebssystem, den Domainnamen Ihres Internet-Service-Providers und Ähnliches.",
-    "section3Title": "3. Kontaktformular",
-    "section3Content": "Wenn Sie uns per Kontaktformular Anfragen zukommen lassen, werden Ihre Angaben aus dem Anfrageformular inklusive der von Ihnen dort angegebenen Kontaktdaten zwecks Bearbeitung der Anfrage und für den Fall von Anschlussfragen bei uns gespeichert.",
+    "section2Content": "Beim Besuch unserer Website werden automatisch Informationen allgemeiner Natur erfasst. Diese Informationen (Server-Logfiles) beinhalten die Art des Webbrowsers, das verwendete Betriebssystem, den Domainnamen deines Internet-Service-Providers, die Uhrzeit des Zugriffs und Ähnliches.\n\nDiese Daten sind nicht bestimmten Personen zuordbar und werden ausschließlich zur Sicherstellung eines störungsfreien Betriebs und zur Verbesserung unseres Angebots statistisch ausgewertet.",
+    "section3Title": "3. Kontaktformular & Anmeldung",
+    "section3Content": "Wenn du uns per Kontaktformular oder über das Online-Anmeldeformular Anfragen zukommen lässt, werden deine Angaben inklusive der von dir angegebenen Kontaktdaten zwecks Bearbeitung der Anfrage und für den Fall von Anschlussfragen bei uns gespeichert.\n\nDie Daten werden gespeichert, bis du uns zur Löschung aufforderst, deine Einwilligung zur Speicherung widerrufst oder der Zweck für die Datenspeicherung entfällt.",
     "section4Title": "4. Cookies",
-    "section4Content": "Unsere Website verwendet Cookies. Bei Cookies handelt es sich um Textdateien, die im Internetbrowser bzw. vom Internetbrowser auf dem Computersystem des Nutzers gespeichert werden. Sie können Ihre Browser-Einstellung entsprechend Ihren Wünschen konfigurieren.",
-    "section5Title": "5. Ihre Rechte",
-    "section5Content": "Ihnen stehen grundsätzlich die Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit, Widerruf und Widerspruch zu. Wenn Sie glauben, dass die Verarbeitung Ihrer Daten gegen das Datenschutzrecht verstößt, können Sie sich bei der Aufsichtsbehörde beschweren."
+    "section4Content": "Unsere Website verwendet Cookies. Dabei handelt es sich um Textdateien, die im Internetbrowser bzw. vom Internetbrowser auf deinem Computersystem gespeichert werden.\n\nWir verwenden Sitzungs-Cookies (Session-Cookies) für die Grundfunktionalität sowie dauerhafte Cookies zur Wiedererkennung. Du kannst deine Browser-Einstellung entsprechend deinen Wünschen konfigurieren und z.B. die Annahme von Cookies ablehnen oder einschränken.\n\nNotwendige Cookies werden auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO gesetzt. Analyse- und Marketing-Cookies werden nur mit deiner ausdrücklichen Einwilligung gesetzt.",
+    "section5Title": "5. Eingebettete Inhalte",
+    "section5Content": "Unsere Website nutzt YouTube-Plugins. Beim Besuch einer Seite mit YouTube-Plugin wird eine Verbindung zu den YouTube-Servern hergestellt. YouTube erhält dabei die Information, welche Seiten du besuchst.\n\nBist du in deinem YouTube-Konto eingeloggt, kann YouTube dein Surfverhalten deinem persönlichen Profil zuordnen. Dies kannst du verhindern, indem du dich vor dem Besuch unserer Website aus deinem YouTube-Konto ausloggst.",
+    "section6Title": "6. Deine Rechte",
+    "section6Content": "Dir stehen folgende Rechte zu:\n\n• Auskunft über deine bei uns gespeicherten Daten und deren Verarbeitung (Art. 15 DSGVO)\n• Berichtigung unrichtiger personenbezogener Daten (Art. 16 DSGVO)\n• Löschung deiner bei uns gespeicherten Daten (Art. 17 DSGVO)\n• Einschränkung der Datenverarbeitung (Art. 18 DSGVO)\n• Datenübertragbarkeit (Art. 20 DSGVO)\n• Widerspruch gegen die Verarbeitung deiner Daten (Art. 21 DSGVO)\n\nWenn du glaubst, dass die Verarbeitung deiner Daten gegen das Datenschutzrecht verstößt, kannst du dich bei der zuständigen Aufsichtsbehörde beschweren.\n\nFür Auskünfte und Anregungen zum Thema Datenschutz stehen wir dir unter service@ba-fahrschule.de gerne zur Verfügung."
   },
   "cookie": {
     "title": "Cookie-Einstellungen",
@@ -256,13 +639,229 @@
     "learnMore": "Mehr erfahren",
     "getStarted": "Loslegen",
     "from": "ab",
-    "perUnit": "pro Einheit"
+    "perUnit": "pro Einheit",
+    "mapUnavailable": "Karte nicht verfügbar",
+    "mapUnavailableNoLocations": "Karte nicht verfügbar — keine Standorte mit Koordinaten",
+    "skipToContent": "Zum Hauptinhalt springen",
+    "datePicker": {
+      "previousMonth": "Vorheriger Monat",
+      "nextMonth": "Nächster Monat",
+      "previousYears": "Vorherige Jahre",
+      "nextYears": "Nächste Jahre",
+      "calendar": "Kalender"
+    }
   },
   "validation": {
     "required": "Dieses Feld ist erforderlich.",
     "emailInvalid": "Bitte gib eine gültige E-Mail-Adresse ein.",
     "nameRequired": "Name ist erforderlich.",
+    "firstNameRequired": "Vorname ist erforderlich.",
+    "lastNameRequired": "Nachname ist erforderlich.",
     "messageRequired": "Nachricht ist erforderlich.",
-    "subjectRequired": "Bitte wähle einen Betreff."
+    "subjectRequired": "Bitte wähle einen Betreff.",
+    "phoneInvalid": "Bitte gib eine gültige Telefonnummer ein."
+  },
+  "successStories": {
+    "title": "Erfolgsgeschichten unserer Fahrschüler",
+    "subtitle": "Lies, was unsere Absolventen über ihre Erfahrung bei BA Fahrschule sagen",
+    "heroTitle": "Erfolgsgeschichten",
+    "heroSubtitle": "Echte Geschichten von echten Fahrschülern — anonym geteilt, um andere zu inspirieren",
+    "viewAll": "Alle Geschichten ansehen",
+    "classLabel": "Klasse",
+    "imageAlt": "Erfolgsgeschichte",
+    "noStories": "Noch keine Erfolgsgeschichten vorhanden.",
+    "pageTitle": "Erfolgsgeschichten | BA Fahrschule",
+    "pageDescription": "Lies die Erfolgsgeschichten unserer Fahrschüler und lass dich inspirieren"
+  },
+  "theorySchedule": {
+    "meta": {
+      "title": "Theorieplan",
+      "description": "Aktuelle Theorietermine der BA Fahrschule — Einstieg jederzeit möglich. Alle Standorte und Termine auf einen Blick."
+    },
+    "title": "Theorieunterricht",
+    "subtitle": "Unser aktueller Theorieplan — Einstieg jederzeit möglich",
+    "allBranches": "Alle Standorte",
+    "topicLabel": "Thema",
+    "grundstoff": "Grundstoff",
+    "zusatzstoffB": "Zusatzstoff B",
+    "zusatzstoffA": "Zusatzstoff A",
+    "kompaktkurs": "Kompaktkurs",
+    "infoTitle": "Wie funktioniert der Theorieunterricht?",
+    "infoText": "Die 14 Themen werden fortlaufend im Zyklus unterrichtet. Du kannst jederzeit einsteigen und die Themen in beliebiger Reihenfolge absolvieren. Für den Führerschein Klasse B brauchst du 14 Doppelstunden (je 90 Minuten).",
+    "noSessions": "Aktuell keine Theorietermine geplant.",
+    "viewFullSchedule": "Vollständigen Theorieplan ansehen",
+    "viewSchedule": "Zeitplan ansehen",
+    "upcomingSessions": "Nächste Termine",
+    "pageTitle": "Theorieplan",
+    "pageSubtitle": "Wähle deinen Kurs und sieh dir den kompletten Zeitplan an",
+    "noCourses": "Aktuell keine Theoriekurse verfügbar.",
+    "card": {
+      "nextSession": "Nächster Termin",
+      "topics": "Themen",
+      "every": "Alle",
+      "weeks": "Wochen",
+      "weekly": "Wöchentlich",
+      "biweekly": "Alle 2 Wochen",
+      "topicsPerDay": "{count} Themen pro Sitzung",
+      "sessionsInCycle": "{count} Themen im Zyklus"
+    },
+    "detail": {
+      "backToCourses": "Zurück zur Übersicht",
+      "courseSchedule": "Kursplan",
+      "fullCycleFrom": "Vollständiger Zyklus ab",
+      "topicsPerSession": "Themen pro Sitzung",
+      "totalTopics": "Themen gesamt",
+      "interval": "Wiederholung",
+      "showNextCycle": "Nächsten Zyklus anzeigen",
+      "hideNextCycle": "Nächsten Zyklus ausblenden"
+    },
+    "days": {
+      "0": "Montag",
+      "1": "Dienstag",
+      "2": "Mittwoch",
+      "3": "Donnerstag",
+      "4": "Freitag",
+      "5": "Samstag",
+      "6": "Sonntag"
+    },
+    "daysShort": {
+      "0": "Mo",
+      "1": "Di",
+      "2": "Mi",
+      "3": "Do",
+      "4": "Fr",
+      "5": "Sa",
+      "6": "So"
+    }
+  },
+  "checklist": {
+    "meta": {
+      "title": "Dokumenten-Checkliste",
+      "description": "Welche Unterlagen brauchst du für deinen Führerschein? Unsere interaktive Checkliste hilft dir."
+    },
+    "title": "Unterlagen-Checkliste",
+    "subtitle": "Welche Dokumente brauchst du für deinen Führerschein? Wähle deine Klasse und hake ab, was du schon hast.",
+    "selectClass": "Führerscheinklasse wählen",
+    "classesIncluded": "Klassen",
+    "requiredDocuments": "Pflichtunterlagen",
+    "additionalDocuments": "Zusätzliche Unterlagen",
+    "progress": "{checked} von {total} Dokumenten",
+    "complete": "Alle Unterlagen vollständig! Du kannst dich jetzt anmelden.",
+    "print": "Checkliste drucken",
+    "printTitle": "Unterlagen-Checkliste",
+    "printCreatedAt": "Erstellt am",
+    "printComplete": "vollständig",
+    "printRequired": "Pflichtunterlagen",
+    "printAdditional": "Zusätzliche Unterlagen",
+    "printNote": "Hinweis:",
+    "printNoteText": "Bitte stell sicher, dass alle Unterlagen aktuell und vollständig sind. Deine Fahrschule hilft dir gerne bei der Antragstellung.",
+    "printAdditionalLabel": "(zusätzlich)",
+    "printClasses": "Klassen:",
+    "infoTitle": "Hinweis",
+    "infoText": "Die Bearbeitungszeit beim Straßenverkehrsamt beträgt ca. 4-8 Wochen. Stelle sicher, dass alle Unterlagen aktuell und vollständig sind. Deine Fahrschule hilft dir gerne bei der Antragstellung.",
+    "categories": {
+      "pkw": "PKW (B, B197, BA)",
+      "bf17": "Begleitetes Fahren (BF17)",
+      "anhaenger": "Anhänger (BE, B96)",
+      "motorrad": "Motorrad (A, A1, A2, AM)",
+      "mofa": "Mofa",
+      "lkw": "LKW (C, C1, CE, C1E)",
+      "bus": "Bus (D, D1, DE, D1E)",
+      "traktor": "Traktor (L, T)"
+    },
+    "items": {
+      "ausweis": "Personalausweis oder Reisepass (Kopie beidseitig)",
+      "passbild": "Biometrisches Passbild (35 × 45 mm)",
+      "erstehilfe": "Nachweis Erste-Hilfe-Kurs (9 Unterrichtseinheiten)",
+      "sehtest": "Sehtest-Bescheinigung (nicht älter als 2 Jahre)",
+      "fahrschule": "Anmeldebestätigung der Fahrschule",
+      "bf17Begleitausweis": "Personalausweis der Begleitperson (Kopie)",
+      "bf17BegleitFs": "Führerschein der Begleitperson (Kopie)",
+      "bf17Einverstaendnis": "Einverständniserklärung mit Daten der Begleitperson",
+      "vorbesitzB": "Vorbesitz Führerscheinklasse B erforderlich",
+      "aerztlich": "Ärztliche Eignungsbescheinigung (nicht älter als 1 Jahr)",
+      "augenaerztlich": "Augenärztliches Gutachten (nicht älter als 2 Jahre)",
+      "vorbesitzBLkw": "Vorbesitz Führerscheinklasse B erforderlich",
+      "fqn": "Fahrerqualifizierungsnachweis (FQN) für Berufskraftfahrer",
+      "psycho": "Leistungspsychologisches Gutachten (ab 50 Jahren)"
+    },
+    "notes": {
+      "sehtestNote": "Der Sehtest kann bei jedem Optiker oder Augenarzt durchgeführt werden. Kosten: ca. 7 €.",
+      "aerztlichNote": "Die ärztliche Untersuchung muss von einem Arzt deiner Wahl durchgeführt werden. Sie umfasst eine allgemeine körperliche und geistige Eignungsprüfung.",
+      "augenaerztlichNote": "Für LKW und Bus muss der Sehtest zwingend von einem Augenarzt oder Arbeitsmediziner durchgeführt werden. Strengere Anforderungen als der Standard-Sehtest.",
+      "fqnNote": "Nur erforderlich, wenn du gewerblich als Berufskraftfahrer tätig werden möchtest. Grundqualifikation oder beschleunigte Grundqualifikation.",
+      "psychoNote": "Ab dem 50. Lebensjahr ist für Bus-Führerscheine ein zusätzliches leistungspsychologisches Gutachten erforderlich."
+    }
+  },
+  "courseDetail": {
+    "meta": {
+      "title": "{name} – Führerscheinklasse",
+      "description": "Alle Informationen zur Führerscheinklasse {name}: Preise, Pflichtstunden, Voraussetzungen und erforderliche Dokumente."
+    },
+    "backToAll": "Alle Führerscheinklassen",
+    "vehicleDescription": "Fahrzeugbeschreibung",
+    "trainingHours": "Pflichtstunden",
+    "trainingType": "Ausbildungsart",
+    "mandatoryHours": "Pflichtstunden",
+    "duration": "Dauer",
+    "minutes": "Min.",
+    "grundstoff": "Grundstoff",
+    "zusatzstoff": "Zusatzstoff",
+    "priceBreakdown": "Preisübersicht",
+    "priceItem": "Leistung",
+    "priceMain": "Preis",
+    "priceNote": "Alle Preise in Euro. Die tatsächlichen Kosten können je nach Anzahl der benötigten Fahrstunden variieren.",
+    "importantNotes": "Wichtige Hinweise",
+    "quickFacts": "Auf einen Blick",
+    "minAge": "Mindestalter",
+    "years": "Jahre",
+    "applyFrom": "Antrag ab",
+    "prerequisites": "Voraussetzung",
+    "class": "Klasse",
+    "validity": "Gültigkeit",
+    "requiredDocuments": "Erforderliche Dokumente",
+    "docEyeTest": "Sehtest",
+    "docEyeTestGroup2": "Augenärztliches Gutachten (Gruppe 2)",
+    "docFirstAid": "Erste-Hilfe-Bescheinigung",
+    "docIdCard": "Personalausweis / Reisepass",
+    "docBiometricPhoto": "Biometrisches Passfoto",
+    "docMedicalExam": "Ärztliches Gutachten",
+    "aboutThisClass": "Über diese Führerscheinklasse",
+    "registerNow": "Jetzt anmelden",
+    "trainingTypes": {
+      "THEORY": "Theorieunterricht",
+      "PRACTICAL": "Übungsfahrten",
+      "SPECIAL_RURAL": "Überlandfahrt",
+      "SPECIAL_HIGHWAY": "Autobahnfahrt",
+      "SPECIAL_NIGHT": "Nachtfahrt",
+      "SIMULATOR": "Simulatorstunde",
+      "MANUAL_TRANSMISSION": "Schaltstunde",
+      "MANUAL_COMPETENCY": "Schaltkompetenz",
+      "BASIC_DRIVING_TASK": "Grundfahraufgabe",
+      "OBSERVATION": "Beobachtungsfahrt"
+    },
+    "entryTypes": {
+      "grundbetrag": "Grundbetrag",
+      "grundbetragErweiterung": "Grundbetrag Erweiterung",
+      "grundbetragUmschreibung": "Grundbetrag Umschreibung",
+      "grundbetragAufstieg": "Grundbetrag Aufstieg",
+      "grundbetragWiedererteilung": "Grundbetrag Wiedererteilung",
+      "lehrmaterial": "Lehrmaterial",
+      "uebungsfahrt": "Übungsfahrt",
+      "ueberlandfahrt": "Überlandfahrt",
+      "autobahnfahrt": "Autobahnfahrt",
+      "nachtfahrt": "Nachtfahrt / Beleuchtungsfahrt",
+      "pruefungsfahrt": "Prüfungsfahrt",
+      "theoretischePruefung": "Theoretische Prüfung",
+      "praktischePruefung": "Praktische Prüfung",
+      "tuevTheorie": "TÜV Gebühr Theorie",
+      "tuevPraxis": "TÜV Gebühr Praxis",
+      "schaltstunde": "Schaltstunde",
+      "schaltkompetenz": "Schaltkompetenz",
+      "simulatorstunde": "Simulatorstunde",
+      "unterweisung": "Unterweisung",
+      "beobachtungsfahrt": "Beobachtungsfahrt",
+      "sonstigeFehlstunde": "Sonstige / Fehlstunde"
+    }
   }
 }

@@ -1,269 +1,859 @@
 {
-  "_note": "PLACEHOLDER: Needs French translation. Currently using German text.",
   "nav": {
-    "home": "Startseite",
-    "courses": "Führerscheine",
-    "team": "Team",
-    "locations": "Standorte",
+    "home": "Accueil",
+    "courses": "Permis",
+    "team": "Équipe",
+    "locations": "Agences",
     "faq": "FAQ",
-    "contact": "Kontakt",
-    "register": "Jetzt Anmelden",
-    "login": "Anmelden"
+    "contact": "Contact",
+    "successStories": "Témoignages",
+    "register": "S'inscrire maintenant",
+    "login": "Connexion"
   },
   "footer": {
-    "courses": "Führerscheine",
-    "quickLinks": "Schnellzugriff",
-    "contact": "Kontakt",
-    "social": "Soziale Medien",
-    "impressum": "Impressum",
-    "datenschutz": "Datenschutz",
-    "rights": "Alle Rechte vorbehalten.",
+    "courses": "Permis",
+    "quickLinks": "Liens rapides",
+    "contact": "Contact",
+    "social": "Réseaux sociaux",
+    "impressum": "Mentions légales",
+    "datenschutz": "Politique de confidentialité",
+    "rights": "Tous droits réservés.",
     "faq": "FAQ",
-    "team": "Unser Team",
-    "locations": "Standorte",
-    "description": "Ihre professionelle Fahrschule mit erfahrenen Fahrlehrern und modernen Fahrzeugen. Seit über 20 Jahren erfolgreich in der Fahrausbildung."
+    "team": "Notre équipe",
+    "locations": "Agences",
+    "successStories": "Témoignages de réussite",
+    "description": "Votre auto-école professionnelle avec des moniteurs expérimentés et des véhicules modernes. Nous vous accompagnons en toute sécurité vers votre permis de conduire.",
+    "legal": "Mentions légales",
+    "contactLink": "Contact"
   },
   "home": {
+    "meta": {
+      "title": "Your Driving School in Thuringia",
+      "description": "Professional driving school with experienced instructors and modern vehicles. Locations in Erfurt, Artern, Sömmerda and Bad Frankenhausen."
+    },
     "hero": {
-      "title": "Starte deine Fahrausbildung heute",
-      "subtitle": "Professionelle Fahrausbildung mit erfahrenen Fahrlehrern und modernen Fahrzeugen. Wir begleiten dich auf dem Weg zum Führerschein.",
-      "cta": "Jetzt Anmelden",
-      "learnMore": "Mehr erfahren"
+      "title": "Commencez votre formation à la conduite aujourd'hui",
+      "subtitle": "Formation à la conduite professionnelle avec des moniteurs expérimentés et des véhicules modernes. Nous vous accompagnons sur le chemin du permis de conduire.",
+      "cta": "S'inscrire maintenant",
+      "learnMore": "En savoir plus"
     },
     "whyUs": {
-      "title": "Warum BA Fahrschule?",
-      "subtitle": "Seit über 20 Jahren bilden wir erfolgreich Fahrschüler aus.",
+      "title": "Pourquoi BA Fahrschule ?",
+      "subtitle": "Nous vous accompagnons en toute sécurité sur la route du permis de conduire.",
       "experience": {
-        "title": "Erfahrene Fahrlehrer",
-        "description": "Unsere qualifizierten Fahrlehrer begleiten dich mit Geduld und Kompetenz zum Führerschein."
+        "title": "Moniteurs expérimentés",
+        "description": "Nos moniteurs qualifiés vous accompagnent avec patience et compétence vers le permis de conduire."
       },
       "vehicles": {
-        "title": "Moderne Fahrzeuge",
-        "description": "Trainiere in modernen Fahrzeugen mit der neuesten Sicherheitstechnik."
+        "title": "Véhicules modernes",
+        "description": "Entraînez-vous dans des véhicules modernes équipés des dernières technologies de sécurité."
       },
       "flexibility": {
-        "title": "Flexible Zeiten",
-        "description": "Wir passen uns deinem Zeitplan an — ob morgens, mittags oder abends."
+        "title": "Horaires flexibles",
+        "description": "Nous nous adaptons à votre emploi du temps — matin, midi ou soir."
       },
       "success": {
-        "title": "Hohe Bestehensquote",
-        "description": "Unsere Schüler haben eine überdurchschnittliche Bestehensquote bei der Prüfung."
+        "title": "Taux de réussite élevé",
+        "description": "Nos élèves ont un taux de réussite supérieur à la moyenne à l'examen."
+      },
+      "multilingual": {
+        "title": "Cours multilingues",
+        "description": "Théorie et pratique en allemand, anglais, arabe, ukrainien et français — la langue n'est jamais un obstacle."
+      },
+      "locations": {
+        "title": "4 agences en Thuringe",
+        "description": "Auto-écoles à Erfurt, Artern, Sömmerda et Bad Frankenhausen — toujours à proximité."
       }
     },
+    "benefits": {
+      "title": "Tes avantages chez BA Fahrschule",
+      "subtitle": "Tout ce dont tu as besoin pour une formation à la conduite réussie — en un seul endroit.",
+      "safety": {
+        "title": "La sécurité avant tout",
+        "description": "Technologies de sécurité modernes et méthodes éprouvées pour une formation sûre."
+      },
+      "practice": {
+        "title": "Formation pratique",
+        "description": "De ta première leçon à l'examen — tu apprends dans des situations de circulation réelles."
+      },
+      "teachers": {
+        "title": "Moniteurs qualifiés",
+        "description": "Des moniteurs patients et expérimentés qui s'adaptent à tes besoins individuels."
+      },
+      "certificate": {
+        "title": "Formation certifiée",
+        "description": "Formation officiellement reconnue selon les normes et directives les plus récentes."
+      },
+      "community": {
+        "title": "Communauté forte",
+        "description": "Rejoins notre communauté d'auto-école et échange avec d'autres élèves."
+      },
+      "support": {
+        "title": "Accompagnement complet",
+        "description": "Conseils personnalisés et soutien de l'inscription à la réussite de ton examen."
+      },
+      "label": "Tes avantages chez BA Fahrschule",
+      "cta": "Commencer la formation",
+      "imageAlt": "Formation auto-école"
+    },
     "courses": {
-      "title": "Unsere Führerscheinklassen",
-      "subtitle": "Wir bieten Ausbildung für alle gängigen Führerscheinklassen an.",
-      "viewAll": "Alle Führerscheine anzeigen"
+      "title": "Nos catégories de permis",
+      "subtitle": "Nous proposons la formation pour toutes les catégories courantes de permis de conduire.",
+      "viewAll": "Voir tous les permis"
     },
     "testimonials": {
-      "title": "Das sagen unsere Schüler",
-      "subtitle": "Erfahrungen von Fahrschülern, die bei uns ihren Führerschein gemacht haben."
+      "title": "Ce que disent nos élèves",
+      "subtitle": "Témoignages d'élèves qui ont obtenu leur permis de conduire chez nous."
     },
     "cta": {
-      "title": "Bereit für den Führerschein?",
-      "subtitle": "Melde dich jetzt an und starte deine Fahrausbildung bei BA Fahrschule.",
-      "button": "Jetzt Anmelden"
+      "title": "Prêt pour le permis de conduire ?",
+      "subtitle": "Inscrivez-vous maintenant et commencez votre formation à la conduite chez BA Fahrschule.",
+      "button": "S'inscrire maintenant",
+      "call": "Appelez-nous",
+      "callPhone": "+49 123 456 7890"
+    },
+    "howItWorks": {
+      "label": "C'est aussi simple que ça",
+      "title": "Ton permis en 3 étapes",
+      "subtitle": "De l'inscription à l'examen réussi — on t'accompagne à chaque étape.",
+      "choose": {
+        "title": "Choisis un cours et inscris-toi",
+        "description": "Choisis ta catégorie de permis et inscris-toi facilement en ligne."
+      },
+      "start": {
+        "title": "Apprends la théorie et la pratique",
+        "description": "Assiste aux cours de théorie et acquiers de l'expérience de conduite avec des moniteurs qualifiés."
+      },
+      "pass": {
+        "title": "Réussis l'examen et prends la route",
+        "description": "Réussis ton examen et obtiens ton permis — on te prépare au mieux."
+      }
     }
   },
   "courses": {
+    "meta": {
+      "title": "Driving License Classes",
+      "description": "Overview of all driving license classes — car, motorcycle, truck and more. Find the right class for you."
+    },
     "hero": {
-      "title": "Unsere Führerscheinklassen",
-      "subtitle": "Finde die passende Führerscheinklasse für deine Bedürfnisse."
+      "title": "Nos catégories de permis",
+      "subtitle": "Trouvez la catégorie de permis adaptée à vos besoins."
     },
     "categories": {
-      "car": "PKW",
-      "motorcycle": "Motorrad",
-      "truck": "LKW",
-      "bus": "Bus"
+      "all": "Tous",
+      "car": "Voiture",
+      "motorcycle": "Moto",
+      "truck": "Camion",
+      "bus": "Bus",
+      "boat": "Bateau",
+      "drone": "Drone",
+      "tractor": "Tracteur",
+      "seminar": "Séminaire",
+      "qualification": "Qualification",
+      "other": "Autre"
     },
-    "basePrice": "Grundgebühr",
-    "learnMore": "Mehr erfahren",
-    "register": "Jetzt Anmelden",
-    "includes": "Inklusive",
-    "minAge": "Mindestalter",
-    "years": "Jahre",
-    "description": "Beschreibung"
+    "categoryDescriptions": {
+      "car": "Du permis voiture classique au permis remorque",
+      "motorcycle": "Permis deux-roues pour chaque catégorie de puissance",
+      "truck": "Formation de conducteur professionnel pour le transport de marchandises",
+      "bus": "Transport de personnes en bus et minibus",
+      "boat": "Permis bateau pour eaux intérieures et maritimes",
+      "drone": "Certificats de pilote de drone UE",
+      "tractor": "Permis pour véhicules agricoles et forestiers",
+      "seminar": "Séminaires avancés et cours de remise à niveau",
+      "qualification": "Qualifications de conducteur professionnel et formation continue",
+      "other": "Offres supplémentaires et cours spéciaux"
+    },
+    "basePrice": "Frais de base",
+    "baseFee": "FRAIS DE BASE",
+    "perLesson": "Leçon à partir de",
+    "learnMore": "En savoir plus",
+    "register": "S'inscrire maintenant",
+    "includes": "Inclus",
+    "minAge": "Âge minimum",
+    "years": "ans",
+    "description": "Description",
+    "theoryHours": "{count} heures de théorie",
+    "highwayDrives": "{count} trajets sur autoroute",
+    "ruralDrives": "{count} trajets sur route",
+    "nightDrives": "{count} trajets de nuit",
+    "mostPopular": "Le plus populaire",
+    "transmission": {
+      "manual": "Manuelle",
+      "automatic": "Automatique",
+      "both": "Les deux"
+    },
+    "classDetails": {
+      "B": "Le permis voiture standard à partir de 18 ans. Tu peux conduire des véhicules jusqu'à 3 500 kg de poids total. Le permis B est la base de nombreuses autres catégories et le permis le plus passé en Allemagne. La formation comprend des cours théoriques, pratiques et des conduites spéciales sur autoroute, route de campagne et de nuit.",
+      "BA": "Le permis voiture avec boîte automatique. Identique au permis B, mais toute la formation et l'examen se font sur un véhicule automatique. Idéal si tu ne veux conduire qu'en automatique. Attention : ce permis ne permet de conduire que des véhicules automatiques.",
+      "B197": "La meilleure option pour un maximum de flexibilité. Tu apprends sur véhicule manuel et automatique et tu peux conduire les deux après l'examen. L'examen se passe sur automatique, mais grâce à des heures supplémentaires en manuel, tu obtiens l'autorisation complète pour tous les types de transmission.",
+      "BF17": "Conduite accompagnée à partir de 17 ans. Tu suis la même formation que pour le permis B et tu peux conduire accompagné d'une personne inscrite dès 17 ans. À 18 ans, tu peux conduire seul. Les études montrent que les conducteurs BF17 ont nettement moins d'accidents.",
+      "BE": "L'extension remorque pour le permis B. Tu peux conduire des combinaisons voiture-remorque jusqu'à 7 000 kg de poids total. Parfait pour les grandes remorques à chevaux, caravanes ou remorques à bateau. Nécessite un permis B existant.",
+      "B96": "Le code B96 étend ton permis B pour les remorques plus lourdes. Tu peux conduire des combinaisons jusqu'à 4 250 kg de poids total. La formation est plus courte que pour BE — sans examen supplémentaire au centre d'examen.",
+      "A": "Le permis moto sans restriction. Tu peux conduire des motos de toute puissance et cylindrée. Âge minimum : 24 ans (accès direct) ou 20 ans avec 2 ans d'expérience A2.",
+      "A1": "L'entrée dans le monde de la moto à partir de 16 ans. Tu peux conduire des motos légères jusqu'à 125 cm³ et 11 kW (15 ch). Après 2 ans, tu peux passer en A2 avec un examen simplifié.",
+      "A2": "Le permis moto pour motos jusqu'à 35 kW (48 ch) à partir de 18 ans. Le parfait compromis entre A1 et le permis A sans restriction. Après 2 ans, tu peux passer en classe A par un examen pratique.",
+      "AM": "Le permis scooter à partir de 15 ans. Tu peux conduire des cyclomoteurs et scooters avec une vitesse maximale de 45 km/h. Idéal pour commencer à être mobile.",
+      "MO": "Le certificat Mofa à partir de 15 ans. Tu peux conduire des Mofas avec une vitesse maximale de 25 km/h. La formation est plus courte et ne nécessite pas de rendez-vous au centre d'examen.",
+      "C": "Le permis poids lourd pour véhicules utilitaires de plus de 3 500 kg sans limite de poids. Nécessite le permis B. Âge minimum : 21 ans. Obligatoire pour le transport de marchandises professionnel.",
+      "C1": "Le permis poids lourd pour véhicules de 3 500 kg à 7 500 kg. Nécessite le permis B. Âge minimum : 18 ans. Idéal pour les artisans et les livreurs.",
+      "CE": "L'extension remorque pour le permis C. Tu peux conduire des ensembles routiers et semi-remorques sans limite de poids. Nécessite un permis C valide.",
+      "C1E": "L'extension remorque pour le permis C1. Tu peux conduire des combinaisons C1 + remorque jusqu'à 12 000 kg de poids total. Nécessite un permis C1 valide.",
+      "D": "Le permis bus pour autocars de plus de 8 places passagers. Nécessite le permis B. Âge minimum : 24 ans. La formation la plus complète avec 24 heures de théorie.",
+      "D1": "Le permis minibus pour véhicules jusqu'à 16 places et 8 mètres de long. Nécessite le permis B. Âge minimum : 21 ans.",
+      "DE": "L'extension remorque pour le permis D. Tu peux conduire des bus avec remorque. Nécessite un permis D valide."
+    }
   },
   "team": {
-    "title": "Unser Team",
-    "subtitle": "Lerne unsere erfahrenen Fahrlehrer kennen.",
-    "languages": "Sprachen",
-    "specializations": "Spezialisierungen",
-    "classes": "Führerscheinklassen",
-    "branch": "Standort"
+    "meta": {
+      "title": "Our Team",
+      "description": "Meet our experienced driving instructors and the BA Fahrschule team."
+    },
+    "title": "Notre équipe",
+    "subtitle": "Faites connaissance avec nos moniteurs de conduite expérimentés — compétents, multilingues et toujours à votre écoute.",
+    "languages": "Langues",
+    "specializations": "Spécialisations",
+    "classes": "Catégories de permis",
+    "branch": "Agence",
+    "filterLicense": "Permis :",
+    "filterLanguage": "Langue :",
+    "filterAll": "Tous",
+    "filterPKW": "Voiture",
+    "filterMotorrad": "Moto",
+    "filterLKW": "Camion",
+    "filterBus": "Bus",
+    "filterDeutsch": "Allemand",
+    "filterEnglisch": "Anglais",
+    "filterArabisch": "Arabe",
+    "filterUkrainisch": "Ukrainien",
+    "filterFranzoesisch": "Français",
+    "yearsExperience": "{count} ans d'expérience",
+    "bookWith": "Prendre rendez-vous",
+    "transmissionBoth": "Manuelle & automatique",
+    "classesLabel": "Catégories : {classes}",
+    "role": {
+      "pkw": "Moniteur auto",
+      "motorcycle": "Moniteur moto",
+      "truck": "Moniteur poids lourd",
+      "bus": "Moniteur bus",
+      "multi": "Moniteur {types}"
+    }
   },
   "locations": {
-    "title": "Unsere Standorte",
-    "subtitle": "Besuche uns an einem unserer Standorte.",
+    "meta": {
+      "title": "Our Locations",
+      "description": "Find your nearest BA Fahrschule — locations in Erfurt, Artern, Sömmerda and Bad Frankenhausen.",
+      "branchTitle": "Driving School {name}",
+      "branchDescription": "BA Fahrschule in {name} — address, opening hours and contact."
+    },
+    "title": "Nos agences",
+    "subtitle": "Rendez-nous visite dans l'une de nos agences.",
     "address": "Adresse",
-    "phone": "Telefon",
-    "email": "E-Mail",
-    "viewOnMap": "Auf Karte anzeigen",
-    "readyTitle": "Bereit loszufahren?",
-    "readySubtitle": "Besuche uns an einem unserer Standorte oder melde dich direkt online an.",
-    "instructorsHere": "Fahrlehrer an diesem Standort",
-    "details": "Details",
-    "mapPlaceholder": "Karte wird hier angezeigt",
-    "backToLocations": "Alle Standorte"
+    "phone": "Téléphone",
+    "email": "E-mail",
+    "viewOnMap": "Voir sur la carte",
+    "readyTitle": "Prêt à prendre la route ?",
+    "readySubtitle": "Rendez-nous visite dans l'une de nos agences ou inscrivez-vous directement en ligne.",
+    "instructorsHere": "Moniteurs dans cette agence",
+    "details": "Détails",
+    "mapPlaceholder": "La carte s'affichera ici",
+    "backToLocations": "Toutes les agences",
+    "mainHub": "Agence principale",
+    "getDirections": "Itinéraire",
+    "bookConsultation": "Prendre rendez-vous",
+    "openingHours": "Horaires d'ouverture",
+    "defaultHours": "Lun-Ven : 09h00 - 18h00",
+    "defaultSatHours": "Sam : 10h00 - 14h00",
+    "mapComingSoon": "Carte interactive — bientôt disponible"
   },
   "contact": {
-    "title": "Kontakt",
-    "subtitle": "Wir sind für dich da. Schreib uns eine Nachricht oder ruf uns an.",
+    "meta": {
+      "title": "Contact",
+      "description": "Contact BA Fahrschule — phone, email or contact form. We're happy to help."
+    },
+    "title": "Contact",
+    "subtitle": "Nous sommes là pour vous. Envoyez-nous un message ou appelez-nous.",
+    "hero": {
+      "title": "Contactez-nous",
+      "subtitle": "Nous sommes heureux de vous aider. Envoyez-nous un message ou appelez-nous directement.",
+      "faqButton": "Voir les FAQ"
+    },
     "form": {
-      "name": "Name",
-      "email": "E-Mail",
-      "phone": "Telefon",
-      "subject": "Betreff",
-      "message": "Nachricht",
-      "branch": "Standort auswählen",
-      "submit": "Nachricht senden",
-      "sending": "Wird gesendet...",
-      "success": "Deine Nachricht wurde gesendet. Wir melden uns schnellstmöglich bei dir.",
-      "error": "Es ist ein Fehler aufgetreten. Bitte versuche es erneut.",
+      "title": "Envoyez-nous un message",
+      "subtitle": "Remplissez le formulaire ci-dessous et notre équipe vous répondra dans les 24 heures.",
+      "firstName": "Prénom",
+      "lastName": "Nom de famille",
+      "name": "Nom",
+      "email": "E-mail",
+      "phone": "Téléphone",
+      "subject": "Objet",
+      "message": "Message",
+      "branch": "Choisir une agence",
+      "submit": "Envoyer le message",
+      "sending": "Envoi en cours...",
+      "success": "Votre message a été envoyé. Nous vous répondrons dans les plus brefs délais.",
+      "error": "Une erreur s'est produite. Veuillez réessayer.",
       "subjects": {
-        "general": "Allgemeine Anfrage",
-        "registration": "Anmeldung",
-        "pricing": "Preise & Kosten",
-        "lesson": "Fahrstunden",
-        "other": "Sonstiges"
-      }
+        "general": "Demande générale",
+        "registration": "Inscription",
+        "pricing": "Tarifs et coûts",
+        "lesson": "Leçons de conduite",
+        "other": "Autre"
+      },
+      "successTitle": "Message envoyé !",
+      "successMessage": "Merci pour votre message. Nous vous répondrons dans les plus brefs délais.",
+      "sendAnother": "Envoyer un autre message"
     },
     "info": {
-      "title": "Kontaktinformationen",
-      "hours": "Öffnungszeiten",
-      "hoursValue": "Mo-Fr: 09:00 - 18:00 Uhr\nSa: 10:00 - 14:00 Uhr"
+      "title": "Informations de contact",
+      "hours": "Heures d'ouverture",
+      "hoursValue": "Lun-Ven : 09h00 - 18h00\nSam : 10h00 - 14h00"
     },
-    "faqTitle": "Häufig gestellte Fragen"
+    "sidebar": {
+      "title": "Informations de contact",
+      "registration": "Inscription des nouveaux élèves",
+      "billing": "Facturation et comptes",
+      "general": "Demandes générales",
+      "hours": "Heures d'ouverture",
+      "monFri": "Lun - Ven",
+      "saturday": "Samedi",
+      "sunday": "Dimanche",
+      "closed": "Fermé",
+      "followUs": "Suivez-nous",
+      "getDirections": "Obtenir l'itinéraire"
+    },
+    "faq": {
+      "title": "Aide rapide (FAQ)",
+      "viewAll": "Voir toutes les FAQ"
+    },
+    "faqTitle": "Questions fréquentes"
   },
   "faq": {
-    "title": "Häufig gestellte Fragen",
-    "subtitle": "Hier findest du Antworten auf die häufigsten Fragen rund um die Fahrausbildung.",
-    "categories": {
-      "general": "Allgemein",
-      "registration": "Anmeldung",
-      "pricing": "Preise",
-      "theory": "Theorie",
-      "practical": "Praxis"
+    "meta": {
+      "title": "Frequently Asked Questions",
+      "description": "Answers to the most common questions about driving education, registration, exams and more."
     },
-    "all": "Alle"
+    "title": "Questions fréquentes",
+    "subtitle": "Retrouvez ici les réponses aux questions les plus fréquentes sur la formation à la conduite.",
+    "categories": {
+      "general": "Général",
+      "registration": "Inscription",
+      "pricing": "Tarifs",
+      "theory": "Théorie",
+      "practical": "Pratique"
+    },
+    "all": "Tous",
+    "search": {
+      "placeholder": "Rechercher des réponses (ex. Inscription, Tarifs, Théorie...)",
+      "popular": "Populaire :",
+      "popularLinks": {
+        "0": "Inscription",
+        "1": "Tarifs",
+        "2": "Examen théorique"
+      }
+    },
+    "sidebar": {
+      "title": "CATÉGORIES"
+    },
+    "categoryDescriptions": {
+      "general": "Questions générales sur la formation à la conduite chez BA Fahrschule.",
+      "registration": "Tout ce que vous devez savoir sur l'inscription et les documents requis.",
+      "pricing": "Informations sur les coûts, les options de paiement et le financement.",
+      "theory": "Questions sur la formation théorique et l'examen théorique.",
+      "practical": "Questions sur les leçons de conduite et l'examen pratique."
+    },
+    "cta": {
+      "title": "D'autres questions ?",
+      "subtitle": "Notre équipe de support est là pour vous aider.",
+      "phone": "+49 361 7101 4601",
+      "email": "info@ba-fahrschule.de",
+      "button": "Nous contacter",
+      "chatTitle": "Support par chat en direct",
+      "chatDescription": "Discutez directement avec notre équipe. Disponible du lundi au vendredi, 9h - 18h.",
+      "chatButton": "Démarrer le chat",
+      "chatDescriptionBase": "Discutez directement avec notre équipe. Disponible"
+    },
+    "noResults": "Aucun résultat pour \"{query}\". Essayez un autre terme de recherche.",
+    "resources": {
+      "checklist": {
+        "title": "Liste de contrôle des documents",
+        "description": "Découvrez les documents nécessaires pour votre catégorie de permis. Liste interactive à cocher.",
+        "action": "Voir la liste"
+      },
+      "schedule": {
+        "title": "Emploi du temps des cours théoriques",
+        "description": "Consultez le calendrier des prochains cours théoriques pour planifier vos sessions.",
+        "action": "Voir l'emploi du temps"
+      }
+    }
   },
   "registration": {
-    "title": "Online-Anmeldung",
-    "subtitle": "Melde dich in wenigen Schritten für deine Fahrausbildung an.",
+    "meta": {
+      "title": "Online Registration",
+      "description": "Register online at BA Fahrschule — quick, easy and straightforward."
+    },
+    "title": "Inscription en ligne",
+    "subtitle": "Inscrivez-vous a la formation a la conduite en quelques etapes simples.",
+    "stepper": {
+      "stepOf": "ETAPE {current} SUR {total}",
+      "complete": "Termine"
+    },
     "steps": {
-      "course": "Kursauswahl",
-      "personal": "Persönliche Daten",
-      "documents": "Dokumente & Bestätigung"
+      "course": "Choix du cours",
+      "personal": "Donnees personnelles",
+      "documents": "Documents",
+      "confirmation": "Confirmation"
     },
     "step1": {
-      "title": "Wähle deinen Führerschein",
-      "subtitle": "Wähle die Führerscheinklasse und den Standort.",
-      "branch": "Standort",
-      "class": "Führerscheinklasse",
-      "branchPlaceholder": "Standort auswählen",
-      "classPlaceholder": "Klasse auswählen"
+      "title": "Choisissez votre permis",
+      "subtitle": "Selectionnez votre agence et la categorie de permis qui vous convient le mieux.",
+      "branch": "Agence",
+      "class": "Categorie de permis",
+      "branchPlaceholder": "Selectionner une agence",
+      "classPlaceholder": "Selectionner une categorie",
+      "filterAll": "Tous",
+      "filterPKW": "Voiture",
+      "filterMotorcycle": "Moto",
+      "filterTruck": "Camion",
+      "filterBus": "Bus",
+      "issueType": "Type de demande",
+      "issueTypePlaceholder": "Type de demande de permis",
+      "issueTypeHint": "Nous aide à traiter ta demande plus rapidement.",
+      "issueTypeFirstIssue": "Première délivrance",
+      "issueTypeExtension": "Extension (classe supplémentaire)",
+      "issueTypeSchoolTransfer": "Changement d'auto-école",
+      "issueTypeOther": "Autre",
+      "filterBoat": "Bateau",
+      "filterDrone": "Drone",
+      "filterTractor": "Tracteur",
+      "filterSeminar": "Séminaire",
+      "filterQualification": "Qualification",
+      "filterOther": "Autre"
     },
     "step2": {
-      "title": "Persönliche Daten",
-      "subtitle": "Gib deine persönlichen Daten ein.",
-      "firstName": "Vorname",
-      "lastName": "Nachname",
-      "email": "E-Mail",
-      "phone": "Telefon",
-      "birthday": "Geburtsdatum",
-      "address": "Straße & Hausnummer",
-      "city": "Stadt",
-      "postcode": "PLZ",
-      "message": "Anmerkungen (optional)"
+      "title": "Données personnelles",
+      "subtitle": "Indique tes données exactement comme sur ta carte d'identité.",
+      "requiredNote": "Les champs marqués d'un * sont obligatoires.",
+      "salutation": "Civilité",
+      "salutationPlaceholder": "Sélectionner",
+      "salutationMr": "M.",
+      "salutationMs": "Mme",
+      "firstName": "Prénom",
+      "lastName": "Nom",
+      "middleName": "Deuxième prénom",
+      "middleNameHint": "Tel qu'indiqué sur ta carte d'identité",
+      "email": "E-mail",
+      "phone": "Téléphone",
+      "birthday": "Date de naissance",
+      "placeOfBirth": "Lieu de naissance",
+      "addressSection": "Adresse",
+      "address": "Rue et numéro",
+      "city": "Ville",
+      "postcode": "Code postal",
+      "country": "Pays",
+      "guardianSection": "Représentant légal",
+      "guardianInfo": "Comme tu es mineur(e), nous avons besoin des coordonnées d'un représentant légal.",
+      "guardianName": "Nom",
+      "guardianPhone": "Téléphone",
+      "guardianEmail": "E-mail (facultatif)",
+      "guardianRelationship": "Relation",
+      "guardianRelationshipPlaceholder": "Sélectionner",
+      "guardianRelationshipMother": "Mère",
+      "guardianRelationshipFather": "Père",
+      "guardianRelationshipLegalGuardian": "Tuteur légal",
+      "guardianRelationshipOther": "Autre",
+      "message": "Remarques (facultatif)",
+      "guardianInfoBF17": "Pour le permis BF17 (conduite accompagnée dès 17 ans), nous avons besoin des coordonnées d'un tuteur légal."
     },
     "step3": {
-      "title": "Dokumente & Bestätigung",
-      "subtitle": "Lade optional Dokumente hoch und bestätige deine Anmeldung.",
-      "upload": "Dokumente hochladen (optional)",
-      "uploadHint": "z.B. Personalausweis, Sehtest, Erste-Hilfe-Bescheinigung",
-      "dropzone": "Dateien hierher ziehen oder klicken zum Auswählen",
-      "privacy": "Ich habe die Datenschutzerklärung gelesen und stimme ihr zu.",
-      "submit": "Anmeldung absenden",
-      "submitting": "Wird gesendet...",
-      "summary": "Zusammenfassung"
+      "title": "Documents et langues",
+      "subtitle": "Télécharge les documents requis et sélectionne tes langues.",
+      "requiredNote": "Tous les documents sont obligatoires.",
+      "documentsSection": "Documents requis",
+      "idCard": "Carte d'identité / Passeport",
+      "idCardHint": "Recto et verso de ta pièce d'identité valide",
+      "eyeTest": "Test de vue",
+      "eyeTestHint": "Datant de moins de 2 ans",
+      "firstAid": "Attestation de premiers secours",
+      "firstAidHint": "Cours de premiers secours (9 unités)",
+      "biometricPhoto": "Photo biométrique",
+      "biometricPhotoHint": "35 x 45 mm, photo récente",
+      "uploadDropzone": "Glisse un fichier ici ou clique pour sélectionner",
+      "uploading": "Téléchargement...",
+      "uploadError": "Échec du téléchargement. Réessaye.",
+      "fileTooLarge": "Fichier trop volumineux. Maximum 10 Mo.",
+      "invalidFileType": "Format invalide. Acceptés : JPG, PNG, WebP, PDF",
+      "removeFile": "Supprimer",
+      "languagesSection": "Langues parlées",
+      "languagesHint": "Nous aide à t'attribuer le bon moniteur.",
+      "privacy": "J'ai lu et j'accepte la politique de confidentialité.",
+      "privacyRich": "J'ai lu et j'accepte la <link>politique de confidentialité</link>.",
+      "termsNote": "En soumettant ce formulaire, tu consens au traitement de tes données aux fins de l'inscription.",
+      "submit": "Envoyer l'inscription",
+      "submitting": "Envoi en cours...",
+      "summary": "Récapitulatif",
+      "docsOptionalTitle": "Les documents sont facultatifs",
+      "docsOptionalHint": "Tu peux télécharger les documents maintenant ou les soumettre plus tard. L'auto-école demandera les documents manquants si nécessaire.",
+      "currentLicense": "Permis de conduire actuel",
+      "currentLicenseHint": "Recto et verso de ton permis de conduire actuel",
+      "trainingRecord": "Attestation de formation",
+      "trainingRecordHint": "Attestation de formation de ton ancienne auto-école",
+      "eyeTestHintGroup2": "Rapport ophtalmologique (Groupe 2) – datant de moins de 2 ans",
+      "medicalExam": "Examen médical",
+      "medicalExamHint": "Examen médical selon l'annexe 5 FeV",
+      "group2EyeTest": "Rapport ophtalmologique (Groupe 2)",
+      "group2EyeTestHint": "Examen ophtalmologique selon l'annexe 6 n° 2 FeV",
+      "missingDocsModalTitle": "Documents manquants",
+      "missingDocsModalDescription": "Les documents suivants n'ont pas encore été téléchargés :",
+      "missingDocsModalNote": "Tu peux quand même soumettre ton inscription. L'auto-école te demandera les documents manquants ultérieurement.",
+      "missingDocsModalCancel": "Retour",
+      "missingDocsModalSubmit": "Soumettre quand même"
     },
     "success": {
-      "title": "Anmeldung eingegangen!",
-      "message": "Vielen Dank für deine Anmeldung. Wir prüfen deine Daten und melden uns in Kürze bei dir.",
-      "backHome": "Zur Startseite"
+      "title": "Inscription recue !",
+      "message": "Merci pour ton inscription. Notre equipe verifiera tes donnees et t'enverra un lien de paiement prochainement.",
+      "backHome": "Retour a l'accueil"
     },
-    "back": "Zurück",
-    "next": "Weiter",
-    "progress": "Fortschritt",
+    "sidebar": {
+      "title": "Resume du cours",
+      "selectedClass": "Categorie selectionnee",
+      "selectedBranch": "Agence selectionnee",
+      "notSelected": "Pas encore selectionne",
+      "includedServices": "Services inclus",
+      "theoryInstruction": "Enseignement theorique",
+      "learningApp": "Acces a l'application d'apprentissage",
+      "adminHandling": "Gestion administrative",
+      "pricing": "Detail des prix",
+      "baseRegistration": "Frais de base",
+      "studyMaterials": "Materiel pedagogique",
+      "included": "Inclus",
+      "total": "Total",
+      "drivingHoursNote": "Les heures de conduite sont facturees separement.",
+      "priceGuarantee": "Frais de base fixes garantis pendant 12 mois.",
+      "registrationComplete": "Ton inscription a ete soumise avec succes."
+    },
+    "back": "Retour",
+    "next": "Continuer",
+    "progress": "Progression",
     "validation": {
-      "branchRequired": "Bitte wähle einen Standort.",
-      "classRequired": "Bitte wähle eine Führerscheinklasse.",
-      "firstNameRequired": "Vorname ist erforderlich.",
-      "lastNameRequired": "Nachname ist erforderlich.",
-      "emailRequired": "E-Mail ist erforderlich.",
-      "emailInvalid": "Bitte gib eine gültige E-Mail-Adresse ein.",
-      "phoneRequired": "Telefonnummer ist erforderlich.",
-      "privacyRequired": "Du musst der Datenschutzerklärung zustimmen."
+      "branchRequired": "Veuillez selectionner une agence.",
+      "classRequired": "Veuillez selectionner une categorie de permis.",
+      "firstNameRequired": "Le prenom est obligatoire.",
+      "lastNameRequired": "Le nom de famille est obligatoire.",
+      "emailRequired": "L'e-mail est obligatoire.",
+      "emailInvalid": "Veuillez saisir une adresse e-mail valide.",
+      "phoneRequired": "Le numero de telephone est obligatoire.",
+      "privacyRequired": "Tu dois accepter la politique de confidentialité.",
+      "submitError": "L'inscription n'a pas pu être envoyée. Réessaye.",
+      "networkError": "Erreur de connexion. Vérifie ta connexion internet et réessaye.",
+      "salutationRequired": "Sélectionne une civilité.",
+      "birthdayRequired": "La date de naissance est obligatoire.",
+      "placeOfBirthRequired": "Le lieu de naissance est obligatoire.",
+      "addressRequired": "L'adresse est obligatoire.",
+      "cityRequired": "La ville est obligatoire.",
+      "postcodeRequired": "Le code postal est obligatoire.",
+      "countryRequired": "Le pays est obligatoire.",
+      "languagesRequired": "Sélectionne au moins une langue.",
+      "documentsRequired": "Télécharge tous les documents requis.",
+      "guardianNameRequired": "Le nom du représentant légal est obligatoire.",
+      "guardianPhoneRequired": "Le téléphone du représentant légal est obligatoire.",
+      "guardianRelationshipRequired": "La relation est obligatoire.",
+      "phoneInvalid": "Veuillez entrer un numéro de téléphone valide.",
+      "postcodeInvalid": "Veuillez entrer un code postal valide (4-5 chiffres)."
     }
   },
   "impressum": {
-    "title": "Impressum",
-    "companyName": "BA Fahrschule GmbH",
-    "represented": "Vertreten durch",
-    "representedValue": "Max Mustermann, Geschäftsführer",
-    "addressLabel": "Anschrift",
-    "addressValue": "Musterstraße 1\n99084 Erfurt\nDeutschland",
-    "contactLabel": "Kontakt",
-    "phone": "Telefon: +49 123 456 7890",
-    "email": "E-Mail: info@ba-fahrschule.de",
-    "registerLabel": "Handelsregister",
-    "registerValue": "Amtsgericht Erfurt, HRB 12345",
-    "vatLabel": "Umsatzsteuer-ID",
-    "vatValue": "DE 123 456 789",
-    "responsibleLabel": "Verantwortlich für den Inhalt",
-    "responsibleValue": "Max Mustermann\nMusterstraße 1\n99084 Erfurt",
-    "disputeLabel": "Streitbeilegung",
-    "disputeValue": "Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit. Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen."
+    "meta": {
+      "title": "Imprint",
+      "description": "Legal notice of BA Fahrschule — information according to § 5 TMG."
+    },
+    "title": "Mentions légales",
+    "legalBasis": "Informations conformément au § 5 TMG",
+    "companyName": "BA Bildungsakademie GmbH",
+    "represented": "Directeur général",
+    "representedValue": "Benjamin Anthony",
+    "addressLabel": "Siège social",
+    "addressValue": "Leipziger Platz 15\n10117 Berlin\nAllemagne",
+    "contactLabel": "Contact",
+    "phone": "Téléphone : +49 361 7101 4601",
+    "fax": "Fax : +49 361 7101 4602",
+    "email": "E-mail : service@ba-fahrschule.de",
+    "registerLabel": "Registre du commerce",
+    "registerValue": "Amtsgericht Berlin (Charlottenburg), HRB 282336",
+    "vatLabel": "Numéro de TVA intracommunautaire",
+    "vatValue": "DE815748199",
+    "responsibleLabel": "Responsable du contenu",
+    "responsibleValue": "Benjamin Anthony\nMittelhäuser Straße 70\n99089 Erfurt",
+    "trainingLabel": "Site de formation",
+    "trainingValue": "Berliner Platz 7\n99091 Erfurt",
+    "certifierLabel": "Certification",
+    "certifierValue": "GUT Certifizierungsgesellschaft für Managementsysteme mbH\nEichenstraße 3b, 12435 Berlin",
+    "disputeLabel": "Règlement des litiges",
+    "disputeValue": "La Commission européenne met à disposition une plateforme de règlement des litiges en ligne (OS) : https://ec.europa.eu/consumers/odr\n\nNous ne sommes ni disposés ni obligés de participer à une procédure de règlement des litiges devant un organisme d'arbitrage des consommateurs.",
+    "liabilityLabel": "Avis de responsabilité",
+    "liabilityValue": "Malgré un contrôle minutieux du contenu, nous déclinons toute responsabilité quant au contenu des liens externes. Les exploitants des pages liées sont seuls responsables de leur contenu."
   },
   "datenschutz": {
-    "title": "Datenschutzerklärung",
-    "intro": "Der Schutz Ihrer persönlichen Daten ist uns ein besonderes Anliegen. Wir verarbeiten Ihre Daten daher ausschließlich auf Grundlage der gesetzlichen Bestimmungen (DSGVO, TKG 2003).",
-    "section1Title": "1. Verantwortlicher",
-    "section1Content": "Verantwortlich für die Datenverarbeitung auf dieser Website ist:\n\nBA Fahrschule GmbH\nMusterstraße 1\n99084 Erfurt\nE-Mail: info@ba-fahrschule.de\nTelefon: +49 123 456 7890",
-    "section2Title": "2. Erhebung und Speicherung personenbezogener Daten",
-    "section2Content": "Beim Besuch unserer Website werden automatisch Informationen allgemeiner Natur erfasst. Diese Informationen (Server-Logfiles) beinhalten die Art des Webbrowsers, das verwendete Betriebssystem, den Domainnamen Ihres Internet-Service-Providers und Ähnliches.",
-    "section3Title": "3. Kontaktformular",
-    "section3Content": "Wenn Sie uns per Kontaktformular Anfragen zukommen lassen, werden Ihre Angaben aus dem Anfrageformular inklusive der von Ihnen dort angegebenen Kontaktdaten zwecks Bearbeitung der Anfrage und für den Fall von Anschlussfragen bei uns gespeichert.",
+    "meta": {
+      "title": "Privacy Policy",
+      "description": "Privacy policy of BA Fahrschule — information about how we handle your data."
+    },
+    "title": "Politique de confidentialité",
+    "intro": "La protection de vos données personnelles nous tient particulièrement à cœur. Cette politique de confidentialité s'applique aux domaines ba-fahrschule.de et ba-bildungsakademie.de, y compris tous les sous-domaines. Nous traitons vos données exclusivement sur la base des dispositions légales (RGPD).",
+    "section1Title": "1. Responsable du traitement",
+    "section1Content": "Le responsable du traitement des données sur ce site est :\n\nBA Bildungsakademie GmbH\nLeipziger Platz 15\n10117 Berlin\n\nTéléphone : +49 361 7101 4601\nFax : +49 361 7101 4602\nE-mail : service@ba-fahrschule.de",
+    "section2Title": "2. Collecte et stockage des données personnelles",
+    "section2Content": "Lors de la visite de notre site, des informations de nature générale sont automatiquement collectées. Ces informations (fichiers journaux du serveur) comprennent le type de navigateur web, le système d'exploitation utilisé, le nom de domaine de votre fournisseur d'accès Internet, l'heure d'accès et similaires.\n\nCes données ne sont pas attribuables à des personnes spécifiques et sont évaluées exclusivement à des fins statistiques pour garantir un fonctionnement sans interruption et améliorer notre offre.",
+    "section3Title": "3. Formulaire de contact et inscription",
+    "section3Content": "Si vous nous envoyez des demandes via le formulaire de contact ou le formulaire d'inscription en ligne, vos informations, y compris les coordonnées que vous avez fournies, seront stockées aux fins du traitement de la demande et pour d'éventuelles questions de suivi.\n\nLes données sont conservées jusqu'à ce que vous demandiez leur suppression, que vous retiriez votre consentement au stockage ou que la finalité du stockage des données cesse de s'appliquer.",
     "section4Title": "4. Cookies",
-    "section4Content": "Unsere Website verwendet Cookies. Bei Cookies handelt es sich um Textdateien, die im Internetbrowser bzw. vom Internetbrowser auf dem Computersystem des Nutzers gespeichert werden. Sie können Ihre Browser-Einstellung entsprechend Ihren Wünschen konfigurieren.",
-    "section5Title": "5. Ihre Rechte",
-    "section5Content": "Ihnen stehen grundsätzlich die Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit, Widerruf und Widerspruch zu. Wenn Sie glauben, dass die Verarbeitung Ihrer Daten gegen das Datenschutzrecht verstößt, können Sie sich bei der Aufsichtsbehörde beschweren."
+    "section4Content": "Notre site utilise des cookies. Il s'agit de fichiers texte stockés dans le navigateur Internet ou par le navigateur Internet sur votre système informatique.\n\nNous utilisons des cookies de session (Session-Cookies) pour les fonctionnalités de base ainsi que des cookies persistants pour la reconnaissance. Vous pouvez configurer les paramètres de votre navigateur selon vos préférences et, par exemple, refuser ou limiter l'acceptation des cookies.\n\nLes cookies nécessaires sont définis sur la base de l'art. 6, al. 1, let. f du RGPD. Les cookies d'analyse et de marketing ne sont définis qu'avec votre consentement explicite.",
+    "section5Title": "5. Contenu intégré",
+    "section5Content": "Notre site utilise des plugins YouTube. Lors de la visite d'une page contenant un plugin YouTube, une connexion est établie avec les serveurs de YouTube. YouTube reçoit l'information sur les pages que vous visitez.\n\nSi vous êtes connecté à votre compte YouTube, YouTube peut associer votre comportement de navigation à votre profil personnel. Vous pouvez empêcher cela en vous déconnectant de votre compte YouTube avant de visiter notre site.",
+    "section6Title": "6. Vos droits",
+    "section6Content": "Vous disposez des droits suivants :\n\n• Droit d'accès à vos données stockées chez nous et à leur traitement (art. 15 RGPD)\n• Rectification des données personnelles inexactes (art. 16 RGPD)\n• Suppression de vos données stockées chez nous (art. 17 RGPD)\n• Limitation du traitement des données (art. 18 RGPD)\n• Portabilité des données (art. 20 RGPD)\n• Opposition au traitement de vos données (art. 21 RGPD)\n\nSi vous estimez que le traitement de vos données enfreint la législation sur la protection des données, vous pouvez déposer une plainte auprès de l'autorité de contrôle compétente.\n\nPour toute information ou suggestion concernant la protection des données, n'hésitez pas à nous contacter à service@ba-fahrschule.de."
   },
   "cookie": {
-    "title": "Cookie-Einstellungen",
-    "description": "Wir verwenden Cookies, um dein Erlebnis zu verbessern.",
-    "essential": "Notwendig",
-    "essentialDesc": "Diese Cookies sind für die Grundfunktionen der Website erforderlich.",
-    "analytics": "Analyse",
-    "analyticsDesc": "Helfen uns zu verstehen, wie Besucher die Website nutzen.",
+    "title": "Paramètres des cookies",
+    "description": "Nous utilisons des cookies pour améliorer votre expérience.",
+    "essential": "Essentiels",
+    "essentialDesc": "Ces cookies sont nécessaires au fonctionnement de base du site.",
+    "analytics": "Analytiques",
+    "analyticsDesc": "Nous aident à comprendre comment les visiteurs utilisent le site.",
     "marketing": "Marketing",
-    "marketingDesc": "Werden verwendet, um relevante Werbung anzuzeigen.",
-    "acceptAll": "Alle akzeptieren",
-    "rejectAll": "Alle ablehnen",
-    "save": "Auswahl speichern",
-    "settings": "Einstellungen"
+    "marketingDesc": "Utilisés pour afficher des publicités pertinentes.",
+    "acceptAll": "Tout accepter",
+    "rejectAll": "Tout refuser",
+    "save": "Enregistrer la sélection",
+    "settings": "Paramètres"
   },
   "common": {
-    "learnMore": "Mehr erfahren",
-    "getStarted": "Loslegen",
-    "from": "ab",
-    "perUnit": "pro Einheit"
+    "learnMore": "En savoir plus",
+    "getStarted": "Commencer",
+    "from": "à partir de",
+    "perUnit": "par unité",
+    "mapUnavailable": "Carte non disponible",
+    "mapUnavailableNoLocations": "Carte non disponible — aucune agence avec coordonnées",
+    "skipToContent": "Passer au contenu principal",
+    "datePicker": {
+      "previousMonth": "Mois précédent",
+      "nextMonth": "Mois suivant",
+      "previousYears": "Années précédentes",
+      "nextYears": "Années suivantes",
+      "calendar": "Calendrier"
+    }
   },
   "validation": {
-    "required": "Dieses Feld ist erforderlich.",
-    "emailInvalid": "Bitte gib eine gültige E-Mail-Adresse ein.",
-    "nameRequired": "Name ist erforderlich.",
-    "messageRequired": "Nachricht ist erforderlich.",
-    "subjectRequired": "Bitte wähle einen Betreff."
+    "required": "Ce champ est obligatoire.",
+    "emailInvalid": "Veuillez saisir une adresse e-mail valide.",
+    "nameRequired": "Le nom est obligatoire.",
+    "firstNameRequired": "Le prénom est obligatoire.",
+    "lastNameRequired": "Le nom de famille est obligatoire.",
+    "messageRequired": "Le message est obligatoire.",
+    "subjectRequired": "Veuillez sélectionner un objet.",
+    "phoneInvalid": "Veuillez entrer un numéro de téléphone valide."
+  },
+  "successStories": {
+    "title": "Témoignages de réussite de nos élèves",
+    "subtitle": "Découvrez ce que nos diplômés disent de leur expérience chez BA Fahrschule",
+    "heroTitle": "Témoignages de réussite",
+    "heroSubtitle": "Des histoires vraies d'élèves réels — partagées anonymement pour inspirer les autres",
+    "viewAll": "Voir tous les témoignages",
+    "classLabel": "Catégorie",
+    "imageAlt": "Témoignage de réussite",
+    "noStories": "Pas encore de témoignages de réussite.",
+    "pageTitle": "Témoignages de réussite | BA Fahrschule",
+    "pageDescription": "Lisez les témoignages de réussite de nos élèves et laissez-vous inspirer"
+  },
+  "theorySchedule": {
+    "meta": {
+      "title": "Theory Schedule",
+      "description": "Current theory lesson schedule at BA Driving School — join anytime. All locations and sessions at a glance."
+    },
+    "title": "Cours théoriques",
+    "subtitle": "Notre programme théorique actuel — inscription possible à tout moment",
+    "allBranches": "Toutes les agences",
+    "topicLabel": "Sujet",
+    "grundstoff": "Matière de base",
+    "zusatzstoffB": "Spécifique catégorie B",
+    "zusatzstoffA": "Spécifique catégorie A",
+    "kompaktkurs": "Cours intensif",
+    "infoTitle": "Comment fonctionnent les cours théoriques ?",
+    "infoText": "Les 14 sujets sont enseignés en cycle continu. Tu peux rejoindre à tout moment et suivre les sujets dans n'importe quel ordre. Pour le permis catégorie B, il faut 14 leçons doubles (90 minutes chacune).",
+    "noSessions": "Aucun cours théorique prévu actuellement.",
+    "viewFullSchedule": "Voir le planning théorique complet",
+    "viewSchedule": "Voir le planning",
+    "upcomingSessions": "Prochains cours",
+    "pageTitle": "Planning théorique",
+    "pageSubtitle": "Choisissez votre cours et consultez le planning complet",
+    "noCourses": "Aucun cours de théorie disponible actuellement.",
+    "card": {
+      "nextSession": "Prochain cours",
+      "topics": "Sujets",
+      "every": "Toutes les",
+      "weeks": "semaines",
+      "weekly": "Hebdomadaire",
+      "biweekly": "Toutes les 2 semaines",
+      "topicsPerDay": "{count} sujets par session",
+      "sessionsInCycle": "{count} sujets dans le cycle"
+    },
+    "detail": {
+      "backToCourses": "Retour à la vue d'ensemble",
+      "courseSchedule": "Planning du cours",
+      "fullCycleFrom": "Cycle complet à partir du",
+      "topicsPerSession": "Sujets par session",
+      "totalTopics": "Total des sujets",
+      "interval": "Répétition",
+      "showNextCycle": "Afficher le cycle suivant",
+      "hideNextCycle": "Masquer le cycle suivant"
+    },
+    "days": {
+      "0": "Lundi",
+      "1": "Mardi",
+      "2": "Mercredi",
+      "3": "Jeudi",
+      "4": "Vendredi",
+      "5": "Samedi",
+      "6": "Dimanche"
+    },
+    "daysShort": {
+      "0": "Lun",
+      "1": "Mar",
+      "2": "Mer",
+      "3": "Jeu",
+      "4": "Ven",
+      "5": "Sam",
+      "6": "Dim"
+    }
+  },
+  "checklist": {
+    "meta": {
+      "title": "Document Checklist",
+      "description": "Which documents do you need for your driving license? Our interactive checklist helps you."
+    },
+    "title": "Liste de contrôle des documents",
+    "subtitle": "Quels documents avez-vous besoin pour votre permis de conduire ? Sélectionnez votre catégorie et cochez ce que vous avez déjà.",
+    "selectClass": "Sélectionner la catégorie",
+    "classesIncluded": "Catégories",
+    "requiredDocuments": "Documents obligatoires",
+    "additionalDocuments": "Documents supplémentaires",
+    "progress": "{checked} sur {total} documents",
+    "complete": "Tous les documents sont complets ! Vous pouvez vous inscrire maintenant.",
+    "print": "Imprimer la liste",
+    "printTitle": "Liste de contrôle des documents",
+    "printCreatedAt": "Créé le",
+    "printComplete": "complet",
+    "printRequired": "Documents obligatoires",
+    "printAdditional": "Documents supplémentaires",
+    "printNote": "Remarque :",
+    "printNoteText": "Assure-toi que tous les documents sont à jour et complets. Ton auto-école t'aide volontiers dans la demande.",
+    "printAdditionalLabel": "(supplémentaire)",
+    "printClasses": "Catégories :",
+    "infoTitle": "Remarque",
+    "infoText": "Le délai de traitement auprès de l'autorité routière est d'environ 4 à 8 semaines. Assurez-vous que tous les documents sont à jour et complets.",
+    "categories": {
+      "pkw": "Voiture (B, B197, BA)",
+      "bf17": "Conduite accompagnée (BF17)",
+      "anhaenger": "Remorque (BE, B96)",
+      "motorrad": "Moto (A, A1, A2, AM)",
+      "mofa": "Cyclomoteur",
+      "lkw": "Camion (C, C1, CE, C1E)",
+      "bus": "Bus (D, D1, DE, D1E)",
+      "traktor": "Tracteur (L, T)"
+    },
+    "items": {
+      "ausweis": "Carte d'identité ou passeport (copie recto-verso)",
+      "passbild": "Photo d'identité biométrique (35 × 45 mm)",
+      "erstehilfe": "Certificat de premiers secours (9 unités d'enseignement)",
+      "sehtest": "Certificat de test de vision (max. 2 ans)",
+      "fahrschule": "Confirmation d'inscription à l'auto-école",
+      "bf17Begleitausweis": "Carte d'identité de l'accompagnateur (copie)",
+      "bf17BegleitFs": "Permis de conduire de l'accompagnateur (copie)",
+      "bf17Einverstaendnis": "Formulaire de consentement avec les données de l'accompagnateur",
+      "vorbesitzB": "Permis de catégorie B requis au préalable",
+      "aerztlich": "Certificat d'aptitude médicale (max. 1 an)",
+      "augenaerztlich": "Avis ophtalmologique (max. 2 ans)",
+      "vorbesitzBLkw": "Permis de catégorie B requis au préalable",
+      "fqn": "Certificat de qualification du conducteur professionnel",
+      "psycho": "Évaluation psychologique (à partir de 50 ans)"
+    },
+    "notes": {
+      "sehtestNote": "Le test de vision peut être effectué chez n'importe quel opticien. Coût : env. 7 €.",
+      "aerztlichNote": "L'examen médical doit être effectué par un médecin de votre choix.",
+      "augenaerztlichNote": "Pour les permis camion et bus, le test de vision doit être effectué par un ophtalmologue.",
+      "fqnNote": "Requis uniquement pour travailler comme conducteur professionnel.",
+      "psychoNote": "À partir de 50 ans, une évaluation psychologique supplémentaire est requise pour les permis bus."
+    }
+  },
+  "courseDetail": {
+    "meta": {
+      "title": "{name} – Catégorie de permis",
+      "description": "Toutes les informations sur la catégorie de permis {name}."
+    },
+    "backToAll": "Toutes les catégories",
+    "vehicleDescription": "Description du véhicule",
+    "trainingHours": "Heures de formation obligatoires",
+    "trainingType": "Type de formation",
+    "mandatoryHours": "Heures",
+    "duration": "Durée",
+    "minutes": "min.",
+    "grundstoff": "Base",
+    "zusatzstoff": "Complémentaire",
+    "priceBreakdown": "Détail des prix",
+    "priceItem": "Prestation",
+    "priceMain": "Prix",
+    "priceNote": "Tous les prix en euros. Les coûts réels peuvent varier.",
+    "importantNotes": "Notes importantes",
+    "quickFacts": "En bref",
+    "minAge": "Âge minimum",
+    "years": "ans",
+    "applyFrom": "demande dès",
+    "prerequisites": "Prérequis",
+    "class": "Catégorie",
+    "validity": "Validité",
+    "requiredDocuments": "Documents requis",
+    "docEyeTest": "Test de vue",
+    "docEyeTestGroup2": "Rapport ophtalmologique (Groupe 2)",
+    "docFirstAid": "Certificat de premiers secours",
+    "docIdCard": "Carte d'identité / Passeport",
+    "docBiometricPhoto": "Photo biométrique",
+    "docMedicalExam": "Examen médical",
+    "aboutThisClass": "À propos de cette catégorie de permis",
+    "registerNow": "S'inscrire maintenant",
+    "trainingTypes": {
+      "THEORY": "Cours théoriques",
+      "PRACTICAL": "Conduite pratique",
+      "SPECIAL_RURAL": "Conduite de campagne",
+      "SPECIAL_HIGHWAY": "Conduite sur autoroute",
+      "SPECIAL_NIGHT": "Conduite de nuit",
+      "SIMULATOR": "Séance simulateur",
+      "MANUAL_TRANSMISSION": "Leçon boîte manuelle",
+      "MANUAL_COMPETENCY": "Test de compétence manuelle",
+      "BASIC_DRIVING_TASK": "Exercice de base",
+      "OBSERVATION": "Conduite d'observation"
+    },
+    "entryTypes": {
+      "grundbetrag": "Frais de base",
+      "grundbetragErweiterung": "Frais d'extension",
+      "grundbetragUmschreibung": "Frais de transfert",
+      "grundbetragAufstieg": "Frais de surclassement",
+      "grundbetragWiedererteilung": "Frais de réémission",
+      "lehrmaterial": "Matériel pédagogique",
+      "uebungsfahrt": "Leçon de conduite",
+      "ueberlandfahrt": "Conduite de campagne",
+      "autobahnfahrt": "Conduite sur autoroute",
+      "nachtfahrt": "Conduite de nuit",
+      "pruefungsfahrt": "Conduite d'examen",
+      "theoretischePruefung": "Frais d'examen théorique",
+      "praktischePruefung": "Frais d'examen pratique",
+      "tuevTheorie": "Frais TÜV théorique",
+      "tuevPraxis": "Frais TÜV pratique",
+      "schaltstunde": "Leçon boîte manuelle",
+      "schaltkompetenz": "Test de compétence manuelle",
+      "simulatorstunde": "Séance simulateur",
+      "unterweisung": "Instruction",
+      "beobachtungsfahrt": "Conduite d'observation",
+      "sonstigeFehlstunde": "Autre / Leçon manquée"
+    }
   }
 }

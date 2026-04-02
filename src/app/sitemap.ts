@@ -7,9 +7,11 @@ const pages = [
   "/fuehrerscheine",
   "/team",
   "/standorte",
+  "/erfolge",
   "/kontakt",
   "/faq",
   "/anmeldung",
+  "/checkliste",
   "/impressum",
   "/datenschutz",
 ];

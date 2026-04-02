@@ -15,7 +15,7 @@ import {
 } from "@/components/ui/sheet";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
-import { Settings } from "lucide-react";
+import { PiGear } from "react-icons/pi";
 
 type CookiePreferences = {
   essential: boolean;
@@ -44,20 +44,19 @@ export function CookieConsent() {
   const t = useTranslations("cookie");
   const [visible, setVisible] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
-  const [preferences, setPreferences] = useState<CookiePreferences>({
-    essential: true,
-    analytics: false,
-    marketing: false,
+  const [preferences, setPreferences] = useState<CookiePreferences>(() => {
+    if (typeof window === "undefined") {
+      return { essential: true, analytics: false, marketing: false };
+    }
+    return getStoredPreferences() ?? { essential: true, analytics: false, marketing: false };
   });
 
   useEffect(() => {
     const stored = getStoredPreferences();
     if (!stored) {
-      // Show banner after short delay for smoother experience
       const timer = setTimeout(() => setVisible(true), 1000);
       return () => clearTimeout(timer);
     }
-    setPreferences(stored);
   }, []);
 
   const handleAcceptAll = () => {
@@ -90,7 +89,7 @@ export function CookieConsent() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 100 }}
           transition={{ duration: 0.4, ease: "easeOut" }}
-          className="fixed inset-x-0 bottom-0 z-50 p-4 sm:p-6"
+          className="fixed inset-x-0 bottom-0 z-40 mb-16 p-3 sm:mb-0 sm:p-6"
         >
           <div className="mx-auto max-w-4xl rounded-xl border bg-card p-4 shadow-lg ring-1 ring-foreground/5 sm:p-6">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -102,11 +101,12 @@ export function CookieConsent() {
                   {t("description")}
                 </p>
               </div>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
                 <Button
                   variant="outline"
                   size="sm"
                   onClick={handleRejectAll}
+                  className="w-full sm:w-auto"
                 >
                   {t("rejectAll")}
                 </Button>
@@ -115,7 +115,7 @@ export function CookieConsent() {
                   <SheetTrigger
                     render={
                       <Button variant="outline" size="sm">
-                        <Settings className="mr-1.5 size-3.5" />
+                        <PiGear className="mr-1.5 size-3.5" />
                         {t("settings")}
                       </Button>
                     }
@@ -202,7 +202,7 @@ export function CookieConsent() {
                   </SheetContent>
                 </Sheet>
 
-                <Button size="sm" onClick={handleAcceptAll}>
+                <Button size="sm" onClick={handleAcceptAll} className="w-full sm:w-auto">
                   {t("acceptAll")}
                 </Button>
               </div>

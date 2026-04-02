@@ -1,269 +1,859 @@
 {
-  "_note": "PLACEHOLDER: Needs Ukrainian translation. Currently using German text.",
   "nav": {
-    "home": "Startseite",
-    "courses": "Führerscheine",
-    "team": "Team",
-    "locations": "Standorte",
+    "home": "Головна",
+    "courses": "Водійські посвідчення",
+    "team": "Команда",
+    "locations": "Філії",
     "faq": "FAQ",
-    "contact": "Kontakt",
-    "register": "Jetzt Anmelden",
-    "login": "Anmelden"
+    "contact": "Контакти",
+    "successStories": "Історії успіху",
+    "register": "Зареєструватися",
+    "login": "Увійти"
   },
   "footer": {
-    "courses": "Führerscheine",
-    "quickLinks": "Schnellzugriff",
-    "contact": "Kontakt",
-    "social": "Soziale Medien",
-    "impressum": "Impressum",
-    "datenschutz": "Datenschutz",
-    "rights": "Alle Rechte vorbehalten.",
+    "courses": "Водійські посвідчення",
+    "quickLinks": "Швидкі посилання",
+    "contact": "Контакти",
+    "social": "Соціальні мережі",
+    "impressum": "Правова інформація",
+    "datenschutz": "Політика конфіденційності",
+    "rights": "Усі права захищені.",
     "faq": "FAQ",
-    "team": "Unser Team",
-    "locations": "Standorte",
-    "description": "Ihre professionelle Fahrschule mit erfahrenen Fahrlehrern und modernen Fahrzeugen. Seit über 20 Jahren erfolgreich in der Fahrausbildung."
+    "team": "Наша команда",
+    "locations": "Філії",
+    "successStories": "Історії успіху",
+    "description": "Ваша професійна автошкола з досвідченими інструкторами та сучасними автомобілями. Ми безпечно супроводжуємо вас на шляху до водійського посвідчення.",
+    "legal": "Правова інформація",
+    "contactLink": "Контакти"
   },
   "home": {
+    "meta": {
+      "title": "Your Driving School in Thuringia",
+      "description": "Professional driving school with experienced instructors and modern vehicles. Locations in Erfurt, Artern, Sömmerda and Bad Frankenhausen."
+    },
     "hero": {
-      "title": "Starte deine Fahrausbildung heute",
-      "subtitle": "Professionelle Fahrausbildung mit erfahrenen Fahrlehrern und modernen Fahrzeugen. Wir begleiten dich auf dem Weg zum Führerschein.",
-      "cta": "Jetzt Anmelden",
-      "learnMore": "Mehr erfahren"
+      "title": "Розпочніть навчання водінню сьогодні",
+      "subtitle": "Професійне навчання водінню з досвідченими інструкторами та сучасними автомобілями. Ми супроводжуємо вас на шляху до водійського посвідчення.",
+      "cta": "Зареєструватися",
+      "learnMore": "Дізнатися більше"
     },
     "whyUs": {
-      "title": "Warum BA Fahrschule?",
-      "subtitle": "Seit über 20 Jahren bilden wir erfolgreich Fahrschüler aus.",
+      "title": "Чому BA Fahrschule?",
+      "subtitle": "Ми безпечно супроводжуємо вас на шляху до водійського посвідчення.",
       "experience": {
-        "title": "Erfahrene Fahrlehrer",
-        "description": "Unsere qualifizierten Fahrlehrer begleiten dich mit Geduld und Kompetenz zum Führerschein."
+        "title": "Досвідчені інструктори",
+        "description": "Наші кваліфіковані інструктори супроводжують вас з терпінням та компетентністю до отримання водійського посвідчення."
       },
       "vehicles": {
-        "title": "Moderne Fahrzeuge",
-        "description": "Trainiere in modernen Fahrzeugen mit der neuesten Sicherheitstechnik."
+        "title": "Сучасні автомобілі",
+        "description": "Тренуйтесь на сучасних автомобілях з найновішими технологіями безпеки."
       },
       "flexibility": {
-        "title": "Flexible Zeiten",
-        "description": "Wir passen uns deinem Zeitplan an — ob morgens, mittags oder abends."
+        "title": "Гнучкий графік",
+        "description": "Ми підлаштовуємося під ваш розклад — вранці, вдень або ввечері."
       },
       "success": {
-        "title": "Hohe Bestehensquote",
-        "description": "Unsere Schüler haben eine überdurchschnittliche Bestehensquote bei der Prüfung."
+        "title": "Високий відсоток складання",
+        "description": "Наші учні мають вищий за середній відсоток складання іспиту."
+      },
+      "multilingual": {
+        "title": "Багатомовне навчання",
+        "description": "Теорія та практика німецькою, англійською, арабською, українською та французькою — мова не буде перешкодою."
+      },
+      "locations": {
+        "title": "4 філії у Тюрингії",
+        "description": "Автошколи в Ерфурті, Артерні, Зоммерді та Бад-Франкенхаузені — завжди поруч."
       }
     },
+    "benefits": {
+      "title": "Твої переваги в BA Fahrschule",
+      "subtitle": "Все, що потрібно для успішного навчання водінню — в одному місці.",
+      "safety": {
+        "title": "Безпека передусім",
+        "description": "Сучасні технології безпеки та перевірені методи навчання для безпечного водіння."
+      },
+      "practice": {
+        "title": "Практичне навчання",
+        "description": "Від першого уроку до іспиту — ти навчаєшся в реальних дорожніх ситуаціях."
+      },
+      "teachers": {
+        "title": "Кваліфіковані інструктори",
+        "description": "Терплячі та досвідчені інструктори, які враховують твої індивідуальні потреби."
+      },
+      "certificate": {
+        "title": "Сертифіковане навчання",
+        "description": "Офіційно визнане навчання за найновішими стандартами та вимогами."
+      },
+      "community": {
+        "title": "Сильна спільнота",
+        "description": "Приєднуйся до нашої спільноти автошколи та спілкуйся з іншими учнями."
+      },
+      "support": {
+        "title": "Повна підтримка",
+        "description": "Персональні консультації та підтримка від реєстрації до складання іспиту."
+      },
+      "label": "Твої переваги в BA Fahrschule",
+      "cta": "Розпочати навчання водінню",
+      "imageAlt": "Навчання в автошколі"
+    },
     "courses": {
-      "title": "Unsere Führerscheinklassen",
-      "subtitle": "Wir bieten Ausbildung für alle gängigen Führerscheinklassen an.",
-      "viewAll": "Alle Führerscheine anzeigen"
+      "title": "Наші категорії водійських посвідчень",
+      "subtitle": "Ми пропонуємо навчання для всіх поширених категорій водійських посвідчень.",
+      "viewAll": "Переглянути всі посвідчення"
     },
     "testimonials": {
-      "title": "Das sagen unsere Schüler",
-      "subtitle": "Erfahrungen von Fahrschülern, die bei uns ihren Führerschein gemacht haben."
+      "title": "Що кажуть наші учні",
+      "subtitle": "Досвід учнів, які отримали водійське посвідчення у нас."
     },
     "cta": {
-      "title": "Bereit für den Führerschein?",
-      "subtitle": "Melde dich jetzt an und starte deine Fahrausbildung bei BA Fahrschule.",
-      "button": "Jetzt Anmelden"
+      "title": "Готові до отримання посвідчення?",
+      "subtitle": "Зареєструйтесь зараз і розпочніть навчання водінню в BA Fahrschule.",
+      "button": "Зареєструватися",
+      "call": "Зателефонувати",
+      "callPhone": "+49 123 456 7890"
+    },
+    "howItWorks": {
+      "label": "Це просто",
+      "title": "Твої права за 3 кроки",
+      "subtitle": "Від реєстрації до складання іспиту — ми супроводжуємо тебе на кожному кроці.",
+      "choose": {
+        "title": "Обери курс і зареєструйся",
+        "description": "Обери категорію прав і зареєструйся легко онлайн."
+      },
+      "start": {
+        "title": "Вивчай теорію та практику",
+        "description": "Відвідуй теоретичні заняття та набирай досвід водіння з досвідченими інструкторами."
+      },
+      "pass": {
+        "title": "Склади іспит і їдь",
+        "description": "Склади іспит та отримай посвідчення — ми підготуємо тебе якнайкраще."
+      }
     }
   },
   "courses": {
+    "meta": {
+      "title": "Driving License Classes",
+      "description": "Overview of all driving license classes — car, motorcycle, truck and more. Find the right class for you."
+    },
     "hero": {
-      "title": "Unsere Führerscheinklassen",
-      "subtitle": "Finde die passende Führerscheinklasse für deine Bedürfnisse."
+      "title": "Наші категорії водійських посвідчень",
+      "subtitle": "Знайдіть відповідну категорію водійського посвідчення для ваших потреб."
     },
     "categories": {
-      "car": "PKW",
-      "motorcycle": "Motorrad",
-      "truck": "LKW",
-      "bus": "Bus"
+      "all": "Усі",
+      "car": "Легковий автомобіль",
+      "motorcycle": "Мотоцикл",
+      "truck": "Вантажівка",
+      "bus": "Автобус",
+      "boat": "Човен",
+      "drone": "Дрон",
+      "tractor": "Трактор",
+      "seminar": "Семінар",
+      "qualification": "Кваліфікація",
+      "other": "Інше"
     },
-    "basePrice": "Grundgebühr",
-    "learnMore": "Mehr erfahren",
-    "register": "Jetzt Anmelden",
-    "includes": "Inklusive",
-    "minAge": "Mindestalter",
-    "years": "Jahre",
-    "description": "Beschreibung"
+    "categoryDescriptions": {
+      "car": "Від класичного посвідчення на легковий автомобіль до посвідчення на причіп",
+      "motorcycle": "Посвідчення на двоколісний транспорт для кожної категорії потужності",
+      "truck": "Підготовка професійних водіїв для вантажних перевезень",
+      "bus": "Перевезення пасажирів автобусами та мікроавтобусами",
+      "boat": "Ліцензії на човни для внутрішніх і морських вод",
+      "drone": "Сертифікати пілота дронів ЄС",
+      "tractor": "Посвідчення для сільськогосподарської техніки",
+      "seminar": "Семінари підвищення кваліфікації та курси",
+      "qualification": "Кваліфікації професійних водіїв та підвищення кваліфікації",
+      "other": "Додаткові пропозиції та спеціальні курси"
+    },
+    "basePrice": "Базова плата",
+    "baseFee": "БАЗОВА ПЛАТА",
+    "perLesson": "Урок від",
+    "learnMore": "Дізнатися більше",
+    "register": "Зареєструватися",
+    "includes": "Включає",
+    "minAge": "Мінімальний вік",
+    "years": "років",
+    "description": "Опис",
+    "theoryHours": "{count} годин теорії",
+    "highwayDrives": "{count} поїздок по автобану",
+    "ruralDrives": "{count} заміських поїздок",
+    "nightDrives": "{count} нічних поїздок",
+    "mostPopular": "Найпопулярніше",
+    "transmission": {
+      "manual": "Механіка",
+      "automatic": "Автомат",
+      "both": "Обидва"
+    },
+    "classDetails": {
+      "B": "Стандартне водійське посвідчення на легковий автомобіль з 18 років. Дозволяє керувати транспортними засобами до 3 500 кг повної маси. Клас B — основа для багатьох інших категорій та найпопулярніше посвідчення в Німеччині. Навчання включає теорію, практику та спеціальні поїздки по автобану, заміських дорогах і в нічний час.",
+      "BA": "Водійське посвідчення на автомобіль з автоматичною коробкою передач. Ідентичне класу B, але все навчання та іспит проходять на автоматичному автомобілі. Увага: дозволяє керувати лише автомобілями з автоматом.",
+      "B197": "Найкращий варіант для максимальної гнучкості. Ти навчаєшся на механіці та автоматі і після іспиту можеш керувати обома типами. Іспит складається на автоматі, але завдяки додатковим годинам на механіці ти отримуєш повний допуск.",
+      "BF17": "Супроводжуване водіння з 17 років. Ти проходиш таке ж навчання як для класу B і після іспиту можеш їздити з 17 років у супроводі зареєстрованої особи. З 18 років можна їздити самостійно.",
+      "BE": "Розширення класу B для причепів. Дозволяє керувати комбінаціями автомобіль-причеп до 7 000 кг повної маси. Потрібен наявний клас B.",
+      "B96": "Ключовий номер B96 розширює твій клас B для важчих причепів до 4 250 кг повної маси. Навчання коротше ніж BE — без окремого іспиту.",
+      "A": "Необмежене мотоциклетне посвідчення. Дозволяє керувати мотоциклами будь-якої потужності. Мінімальний вік: 24 роки (прямий вступ) або 20 років з 2-річним досвідом A2.",
+      "A1": "Вхід у світ мотоциклів з 16 років. Дозволяє керувати легкими мотоциклами до 125 см³ та 11 кВт (15 к.с.). Через 2 роки можна підвищити до A2.",
+      "A2": "Мотоциклетне посвідчення для мотоциклів до 35 кВт (48 к.с.) з 18 років. Ідеальний компроміс між A1 та необмеженим класом A. Через 2 роки можна підвищити до класу A.",
+      "AM": "Посвідчення на скутер з 15 років. Дозволяє керувати мопедами та скутерами зі швидкістю до 45 км/год.",
+      "MO": "Сертифікат Mofa з 15 років. Дозволяє керувати мофами зі швидкістю до 25 км/год. Навчання коротше, без іспиту в центрі тестування.",
+      "C": "Посвідчення на вантажівку для важких транспортних засобів понад 3 500 кг без обмеження маси. Потрібен клас B. Мінімальний вік: 21 рік.",
+      "C1": "Посвідчення на вантажівку для транспортних засобів від 3 500 до 7 500 кг. Потрібен клас B. Мінімальний вік: 18 років.",
+      "CE": "Розширення класу C для причепів. Дозволяє керувати автопоїздами без обмеження маси. Потрібен дійсний клас C.",
+      "C1E": "Розширення класу C1 для причепів до 12 000 кг повної маси. Потрібен дійсний клас C1.",
+      "D": "Посвідчення на автобус для транспортних засобів з більш ніж 8 пасажирськими місцями. Потрібен клас B. Мінімальний вік: 24 роки. Найбільш обширне навчання.",
+      "D1": "Посвідчення на мінібус до 16 пасажирських місць та довжиною до 8 метрів. Потрібен клас B. Мінімальний вік: 21 рік.",
+      "DE": "Розширення класу D для причепів. Дозволяє керувати автобусами з причепом. Потрібен дійсний клас D."
+    }
   },
   "team": {
-    "title": "Unser Team",
-    "subtitle": "Lerne unsere erfahrenen Fahrlehrer kennen.",
-    "languages": "Sprachen",
-    "specializations": "Spezialisierungen",
-    "classes": "Führerscheinklassen",
-    "branch": "Standort"
+    "meta": {
+      "title": "Our Team",
+      "description": "Meet our experienced driving instructors and the BA Fahrschule team."
+    },
+    "title": "Наша команда",
+    "subtitle": "Познайомтеся з нашими досвідченими інструкторами з водіння — кваліфіковані, багатомовні та завжди поруч.",
+    "languages": "Мови",
+    "specializations": "Спеціалізації",
+    "classes": "Категорії посвідчень",
+    "branch": "Філія",
+    "filterLicense": "Ліцензія:",
+    "filterLanguage": "Мова:",
+    "filterAll": "Всі",
+    "filterPKW": "Легкове авто",
+    "filterMotorrad": "Мотоцикл",
+    "filterLKW": "Вантажівка",
+    "filterBus": "Автобус",
+    "filterDeutsch": "Німецька",
+    "filterEnglisch": "Англійська",
+    "filterArabisch": "Арабська",
+    "filterUkrainisch": "Українська",
+    "filterFranzoesisch": "Французька",
+    "yearsExperience": "{count} років досвіду",
+    "bookWith": "Записатися",
+    "transmissionBoth": "Механіка та автомат",
+    "classesLabel": "Категорії: {classes}",
+    "role": {
+      "pkw": "Інструктор з водіння авто",
+      "motorcycle": "Інструктор з водіння мотоцикла",
+      "truck": "Інструктор з водіння вантажівки",
+      "bus": "Інструктор з водіння автобуса",
+      "multi": "Інструктор {types}"
+    }
   },
   "locations": {
-    "title": "Unsere Standorte",
-    "subtitle": "Besuche uns an einem unserer Standorte.",
-    "address": "Adresse",
-    "phone": "Telefon",
-    "email": "E-Mail",
-    "viewOnMap": "Auf Karte anzeigen",
-    "readyTitle": "Bereit loszufahren?",
-    "readySubtitle": "Besuche uns an einem unserer Standorte oder melde dich direkt online an.",
-    "instructorsHere": "Fahrlehrer an diesem Standort",
-    "details": "Details",
-    "mapPlaceholder": "Karte wird hier angezeigt",
-    "backToLocations": "Alle Standorte"
+    "meta": {
+      "title": "Our Locations",
+      "description": "Find your nearest BA Fahrschule — locations in Erfurt, Artern, Sömmerda and Bad Frankenhausen.",
+      "branchTitle": "Driving School {name}",
+      "branchDescription": "BA Fahrschule in {name} — address, opening hours and contact."
+    },
+    "title": "Наші філії",
+    "subtitle": "Відвідайте нас в одній з наших філій.",
+    "address": "Адреса",
+    "phone": "Телефон",
+    "email": "Електронна пошта",
+    "viewOnMap": "Показати на карті",
+    "readyTitle": "Готові вирушати?",
+    "readySubtitle": "Відвідайте нас в одній з наших філій або зареєструйтесь безпосередньо онлайн.",
+    "instructorsHere": "Інструктори в цій філії",
+    "details": "Деталі",
+    "mapPlaceholder": "Тут буде показано карту",
+    "backToLocations": "Усі філії",
+    "mainHub": "Головний офіс",
+    "getDirections": "Прокласти маршрут",
+    "bookConsultation": "Записатися на консультацію",
+    "openingHours": "Години роботи",
+    "defaultHours": "Пн-Пт: 09:00 - 18:00",
+    "defaultSatHours": "Сб: 10:00 - 14:00",
+    "mapComingSoon": "Інтерактивна карта — незабаром"
   },
   "contact": {
-    "title": "Kontakt",
-    "subtitle": "Wir sind für dich da. Schreib uns eine Nachricht oder ruf uns an.",
+    "meta": {
+      "title": "Contact",
+      "description": "Contact BA Fahrschule — phone, email or contact form. We're happy to help."
+    },
+    "title": "Контакти",
+    "subtitle": "Ми тут для вас. Напишіть нам повідомлення або зателефонуйте.",
+    "hero": {
+      "title": "Зв'яжіться з нами",
+      "subtitle": "Ми з радістю допоможемо. Напишіть нам або зателефонуйте.",
+      "faqButton": "Переглянути FAQ"
+    },
     "form": {
-      "name": "Name",
-      "email": "E-Mail",
-      "phone": "Telefon",
-      "subject": "Betreff",
-      "message": "Nachricht",
-      "branch": "Standort auswählen",
-      "submit": "Nachricht senden",
-      "sending": "Wird gesendet...",
-      "success": "Deine Nachricht wurde gesendet. Wir melden uns schnellstmöglich bei dir.",
-      "error": "Es ist ein Fehler aufgetreten. Bitte versuche es erneut.",
+      "title": "Напишіть нам",
+      "subtitle": "Заповніть форму, і наша команда відповість вам протягом 24 годин.",
+      "firstName": "Ім'я",
+      "lastName": "Прізвище",
+      "name": "Ім'я",
+      "email": "Електронна пошта",
+      "phone": "Телефон",
+      "subject": "Тема",
+      "message": "Повідомлення",
+      "branch": "Оберіть філію",
+      "submit": "Надіслати повідомлення",
+      "sending": "Надсилання...",
+      "success": "Ваше повідомлення надіслано. Ми зв'яжемося з вами якомога швидше.",
+      "error": "Сталася помилка. Будь ласка, спробуйте ще раз.",
       "subjects": {
-        "general": "Allgemeine Anfrage",
-        "registration": "Anmeldung",
-        "pricing": "Preise & Kosten",
-        "lesson": "Fahrstunden",
-        "other": "Sonstiges"
-      }
+        "general": "Загальний запит",
+        "registration": "Реєстрація",
+        "pricing": "Ціни та вартість",
+        "lesson": "Уроки водіння",
+        "other": "Інше"
+      },
+      "successTitle": "Повідомлення надіслано!",
+      "successMessage": "Дякуємо за ваше повідомлення. Ми зв'яжемося з вами якнайшвидше.",
+      "sendAnother": "Надіслати ще одне повідомлення"
     },
     "info": {
-      "title": "Kontaktinformationen",
-      "hours": "Öffnungszeiten",
-      "hoursValue": "Mo-Fr: 09:00 - 18:00 Uhr\nSa: 10:00 - 14:00 Uhr"
+      "title": "Контактна інформація",
+      "hours": "Години роботи",
+      "hoursValue": "Пн-Пт: 09:00 - 18:00\nСб: 10:00 - 14:00"
     },
-    "faqTitle": "Häufig gestellte Fragen"
+    "sidebar": {
+      "title": "Контактна інформація",
+      "registration": "Реєстрація нових учнів",
+      "billing": "Розрахунки та рахунки",
+      "general": "Загальні запити",
+      "hours": "Години роботи",
+      "monFri": "Пн - Пт",
+      "saturday": "Субота",
+      "sunday": "Неділя",
+      "closed": "Зачинено",
+      "followUs": "Слідкуйте за нами",
+      "getDirections": "Прокласти маршрут"
+    },
+    "faq": {
+      "title": "Швидка допомога (FAQ)",
+      "viewAll": "Переглянути всі FAQ"
+    },
+    "faqTitle": "Часті запитання"
   },
   "faq": {
-    "title": "Häufig gestellte Fragen",
-    "subtitle": "Hier findest du Antworten auf die häufigsten Fragen rund um die Fahrausbildung.",
-    "categories": {
-      "general": "Allgemein",
-      "registration": "Anmeldung",
-      "pricing": "Preise",
-      "theory": "Theorie",
-      "practical": "Praxis"
+    "meta": {
+      "title": "Frequently Asked Questions",
+      "description": "Answers to the most common questions about driving education, registration, exams and more."
     },
-    "all": "Alle"
+    "title": "Часті запитання",
+    "subtitle": "Тут ви знайдете відповіді на найпоширеніші питання про навчання водінню.",
+    "categories": {
+      "general": "Загальне",
+      "registration": "Реєстрація",
+      "pricing": "Ціни",
+      "theory": "Теорія",
+      "practical": "Практика"
+    },
+    "all": "Усі",
+    "search": {
+      "placeholder": "Шукати відповіді (напр. Реєстрація, Ціни, Теорія...)",
+      "popular": "Популярне:",
+      "popularLinks": {
+        "0": "Реєстрація",
+        "1": "Ціни",
+        "2": "Теоретичний іспит"
+      }
+    },
+    "sidebar": {
+      "title": "КАТЕГОРІЇ"
+    },
+    "categoryDescriptions": {
+      "general": "Загальні питання про навчання водінню в BA Fahrschule.",
+      "registration": "Все, що потрібно знати про реєстрацію та необхідні документи.",
+      "pricing": "Інформація про вартість, варіанти оплати та фінансування.",
+      "theory": "Питання про теоретичне навчання та теоретичний іспит.",
+      "practical": "Питання про уроки водіння та практичний іспит."
+    },
+    "cta": {
+      "title": "Залишились питання?",
+      "subtitle": "Наша команда підтримки з радістю допоможе вам.",
+      "phone": "+49 361 7101 4601",
+      "email": "info@ba-fahrschule.de",
+      "button": "Зв'язатися з нами",
+      "chatTitle": "Підтримка в чаті",
+      "chatDescription": "Спілкуйтеся безпосередньо з нашою командою. Доступно Пн-Пт, 09:00 - 18:00.",
+      "chatButton": "Почати чат зараз",
+      "chatDescriptionBase": "Спілкуйтеся безпосередньо з нашою командою. Доступно"
+    },
+    "noResults": "Немає результатів для \"{query}\". Спробуйте інший пошуковий запит.",
+    "resources": {
+      "checklist": {
+        "title": "Контрольний список документів",
+        "description": "Дізнайтеся, які документи потрібні для вашої категорії прав. Інтерактивний список для перевірки.",
+        "action": "До контрольного списку"
+      },
+      "schedule": {
+        "title": "Розклад теоретичних занять",
+        "description": "Перегляньте розклад майбутніх теоретичних занять для планування ваших сесій.",
+        "action": "Переглянути розклад"
+      }
+    }
   },
   "registration": {
-    "title": "Online-Anmeldung",
-    "subtitle": "Melde dich in wenigen Schritten für deine Fahrausbildung an.",
+    "meta": {
+      "title": "Online Registration",
+      "description": "Register online at BA Fahrschule — quick, easy and straightforward."
+    },
+    "title": "Онлайн-реєстрація",
+    "subtitle": "Зареєструйтесь на навчання водінню за кілька простих кроків.",
+    "stepper": {
+      "stepOf": "КРОК {current} З {total}",
+      "complete": "Завершено"
+    },
     "steps": {
-      "course": "Kursauswahl",
-      "personal": "Persönliche Daten",
-      "documents": "Dokumente & Bestätigung"
+      "course": "Вибір курсу",
+      "personal": "Особисті дані",
+      "documents": "Документи",
+      "confirmation": "Підтвердження"
     },
     "step1": {
-      "title": "Wähle deinen Führerschein",
-      "subtitle": "Wähle die Führerscheinklasse und den Standort.",
-      "branch": "Standort",
-      "class": "Führerscheinklasse",
-      "branchPlaceholder": "Standort auswählen",
-      "classPlaceholder": "Klasse auswählen"
+      "title": "Оберіть водійське посвідчення",
+      "subtitle": "Оберіть філію та категорію посвідчення, яка вам найбільше підходить.",
+      "branch": "Філія",
+      "class": "Категорія посвідчення",
+      "branchPlaceholder": "Оберіть філію",
+      "classPlaceholder": "Оберіть категорію",
+      "filterAll": "Усі",
+      "filterPKW": "Автомобіль",
+      "filterMotorcycle": "Мотоцикл",
+      "filterTruck": "Вантажівка",
+      "filterBus": "Автобус",
+      "issueType": "Тип заявки",
+      "issueTypePlaceholder": "Тип заявки на посвідчення",
+      "issueTypeHint": "Допомагає нам швидше обробити твою заявку.",
+      "issueTypeFirstIssue": "Первинна видача",
+      "issueTypeExtension": "Розширення (додаткова категорія)",
+      "issueTypeSchoolTransfer": "Зміна автошколи",
+      "issueTypeOther": "Інше",
+      "filterBoat": "Човен",
+      "filterDrone": "Дрон",
+      "filterTractor": "Трактор",
+      "filterSeminar": "Семінар",
+      "filterQualification": "Кваліфікація",
+      "filterOther": "Інше"
     },
     "step2": {
-      "title": "Persönliche Daten",
-      "subtitle": "Gib deine persönlichen Daten ein.",
-      "firstName": "Vorname",
-      "lastName": "Nachname",
-      "email": "E-Mail",
-      "phone": "Telefon",
-      "birthday": "Geburtsdatum",
-      "address": "Straße & Hausnummer",
-      "city": "Stadt",
-      "postcode": "PLZ",
-      "message": "Anmerkungen (optional)"
+      "title": "Особисті дані",
+      "subtitle": "Вкажи свої дані точно так, як у посвідченні особи.",
+      "requiredNote": "Поля, позначені *, є обов'язковими.",
+      "salutation": "Звертання",
+      "salutationPlaceholder": "Обрати",
+      "salutationMr": "Пан",
+      "salutationMs": "Пані",
+      "firstName": "Ім'я",
+      "lastName": "Прізвище",
+      "middleName": "По батькові",
+      "middleNameHint": "Як зазначено у посвідченні особи",
+      "email": "Електронна пошта",
+      "phone": "Телефон",
+      "birthday": "Дата народження",
+      "placeOfBirth": "Місце народження",
+      "addressSection": "Адреса",
+      "address": "Вулиця та номер будинку",
+      "city": "Місто",
+      "postcode": "Поштовий індекс",
+      "country": "Країна",
+      "guardianSection": "Законний представник",
+      "guardianInfo": "Оскільки ти неповнолітній/неповнолітня, нам потрібні дані законного представника.",
+      "guardianName": "Ім'я",
+      "guardianPhone": "Телефон",
+      "guardianEmail": "Електронна пошта (необов'язково)",
+      "guardianRelationship": "Родинний зв'язок",
+      "guardianRelationshipPlaceholder": "Обрати",
+      "guardianRelationshipMother": "Мати",
+      "guardianRelationshipFather": "Батько",
+      "guardianRelationshipLegalGuardian": "Законний опікун",
+      "guardianRelationshipOther": "Інше",
+      "message": "Примітки (необов'язково)",
+      "guardianInfoBF17": "Для отримання посвідчення BF17 (супроводжуване водіння з 17 років) нам потрібні дані законного опікуна."
     },
     "step3": {
-      "title": "Dokumente & Bestätigung",
-      "subtitle": "Lade optional Dokumente hoch und bestätige deine Anmeldung.",
-      "upload": "Dokumente hochladen (optional)",
-      "uploadHint": "z.B. Personalausweis, Sehtest, Erste-Hilfe-Bescheinigung",
-      "dropzone": "Dateien hierher ziehen oder klicken zum Auswählen",
-      "privacy": "Ich habe die Datenschutzerklärung gelesen und stimme ihr zu.",
-      "submit": "Anmeldung absenden",
-      "submitting": "Wird gesendet...",
-      "summary": "Zusammenfassung"
+      "title": "Документи та мови",
+      "subtitle": "Завантаж необхідні документи та обери свої мови.",
+      "requiredNote": "Усі документи є обов'язковими.",
+      "documentsSection": "Необхідні документи",
+      "idCard": "Посвідчення особи / Паспорт",
+      "idCardHint": "Лицьовий та зворотний бік дійсного посвідчення",
+      "eyeTest": "Перевірка зору",
+      "eyeTestHint": "Не старше 2 років",
+      "firstAid": "Довідка про першу допомогу",
+      "firstAidHint": "Курс першої допомоги (9 занять)",
+      "biometricPhoto": "Біометричне фото",
+      "biometricPhotoHint": "35 x 45 мм, актуальне фото",
+      "uploadDropzone": "Перетягни файл сюди або натисни для вибору",
+      "uploading": "Завантаження...",
+      "uploadError": "Помилка завантаження. Спробуй ще раз.",
+      "fileTooLarge": "Файл завеликий. Максимум 10 МБ.",
+      "invalidFileType": "Невірний формат. Дозволені: JPG, PNG, WebP, PDF",
+      "removeFile": "Видалити",
+      "languagesSection": "Розмовні мови",
+      "languagesHint": "Допомагає нам підібрати тобі відповідного інструктора.",
+      "privacy": "Я прочитав/прочитала політику конфіденційності та погоджуюся з нею.",
+      "privacyRich": "Я прочитав/прочитала <link>політику конфіденційності</link> та погоджуюся з нею.",
+      "termsNote": "Надсилаючи цю форму, ти погоджуєшся на обробку своїх даних з метою реєстрації.",
+      "submit": "Надіслати реєстрацію",
+      "submitting": "Надсилання...",
+      "summary": "Підсумок",
+      "docsOptionalTitle": "Документи необов'язкові",
+      "docsOptionalHint": "Ти можеш завантажити документи зараз або надати їх пізніше. Автошкола запросить відсутні документи за потреби.",
+      "currentLicense": "Поточне водійське посвідчення",
+      "currentLicenseHint": "Лицьова та зворотна сторона твого поточного посвідчення",
+      "trainingRecord": "Свідоцтво про навчання",
+      "trainingRecordHint": "Свідоцтво про навчання з попередньої автошколи",
+      "eyeTestHintGroup2": "Офтальмологічний висновок (Група 2) – не старіший 2 років",
+      "medicalExam": "Медичний огляд",
+      "medicalExamHint": "Медичний огляд відповідно до Додатку 5 FeV",
+      "group2EyeTest": "Офтальмологічний висновок (Група 2)",
+      "group2EyeTestHint": "Офтальмологічне обстеження відповідно до Додатку 6 Nr. 2 FeV",
+      "missingDocsModalTitle": "Відсутні документи",
+      "missingDocsModalDescription": "Наступні документи ще не завантажені:",
+      "missingDocsModalNote": "Ти все одно можеш надіслати реєстрацію. Автошкола запросить відсутні документи пізніше.",
+      "missingDocsModalCancel": "Назад",
+      "missingDocsModalSubmit": "Надіслати все одно"
     },
     "success": {
-      "title": "Anmeldung eingegangen!",
-      "message": "Vielen Dank für deine Anmeldung. Wir prüfen deine Daten und melden uns in Kürze bei dir.",
-      "backHome": "Zur Startseite"
+      "title": "Реєстрацію отримано!",
+      "message": "Дякуємо за реєстрацію. Наша команда перевірить твої дані та незабаром надішле тобі посилання для оплати.",
+      "backHome": "На головну сторінку"
     },
-    "back": "Zurück",
-    "next": "Weiter",
-    "progress": "Fortschritt",
+    "sidebar": {
+      "title": "Огляд курсу",
+      "selectedClass": "Обрана категорія",
+      "selectedBranch": "Обрана філія",
+      "notSelected": "Ще не обрано",
+      "includedServices": "Включені послуги",
+      "theoryInstruction": "Теоретичне навчання",
+      "learningApp": "Доступ до навчального додатку",
+      "adminHandling": "Адміністративне оформлення",
+      "pricing": "Деталі цін",
+      "baseRegistration": "Базова плата",
+      "studyMaterials": "Навчальні матеріали",
+      "included": "Включено",
+      "total": "Разом",
+      "drivingHoursNote": "Години водіння оплачуються окремо.",
+      "priceGuarantee": "Фіксована базова плата гарантована на 12 місяців.",
+      "registrationComplete": "Твою реєстрацію успішно подано."
+    },
+    "back": "Назад",
+    "next": "Далі",
+    "progress": "Прогрес",
     "validation": {
-      "branchRequired": "Bitte wähle einen Standort.",
-      "classRequired": "Bitte wähle eine Führerscheinklasse.",
-      "firstNameRequired": "Vorname ist erforderlich.",
-      "lastNameRequired": "Nachname ist erforderlich.",
-      "emailRequired": "E-Mail ist erforderlich.",
-      "emailInvalid": "Bitte gib eine gültige E-Mail-Adresse ein.",
-      "phoneRequired": "Telefonnummer ist erforderlich.",
-      "privacyRequired": "Du musst der Datenschutzerklärung zustimmen."
+      "branchRequired": "Будь ласка, оберіть філію.",
+      "classRequired": "Будь ласка, оберіть категорію водійського посвідчення.",
+      "firstNameRequired": "Ім'я є обов'язковим.",
+      "lastNameRequired": "Прізвище є обов'язковим.",
+      "emailRequired": "Електронна пошта є обов'язковою.",
+      "emailInvalid": "Будь ласка, введіть дійсну адресу електронної пошти.",
+      "phoneRequired": "Номер телефону є обов'язковим.",
+      "privacyRequired": "Ти маєш погодитися з політикою конфіденційності.",
+      "submitError": "Не вдалося надіслати реєстрацію. Спробуй ще раз.",
+      "networkError": "Помилка з'єднання. Перевір підключення до інтернету та спробуй ще раз.",
+      "salutationRequired": "Обери звертання.",
+      "birthdayRequired": "Дата народження є обов'язковою.",
+      "placeOfBirthRequired": "Місце народження є обов'язковим.",
+      "addressRequired": "Адреса є обов'язковою.",
+      "cityRequired": "Місто є обов'язковим.",
+      "postcodeRequired": "Поштовий індекс є обов'язковим.",
+      "countryRequired": "Країна є обов'язковою.",
+      "languagesRequired": "Обери принаймні одну мову.",
+      "documentsRequired": "Завантаж усі необхідні документи.",
+      "guardianNameRequired": "Ім'я законного представника є обов'язковим.",
+      "guardianPhoneRequired": "Телефон законного представника є обов'язковим.",
+      "guardianRelationshipRequired": "Родинний зв'язок є обов'язковим.",
+      "phoneInvalid": "Будь ласка, введіть дійсний номер телефону.",
+      "postcodeInvalid": "Будь ласка, введіть дійсний поштовий індекс (4-5 цифр)."
     }
   },
   "impressum": {
-    "title": "Impressum",
-    "companyName": "BA Fahrschule GmbH",
-    "represented": "Vertreten durch",
-    "representedValue": "Max Mustermann, Geschäftsführer",
-    "addressLabel": "Anschrift",
-    "addressValue": "Musterstraße 1\n99084 Erfurt\nDeutschland",
-    "contactLabel": "Kontakt",
-    "phone": "Telefon: +49 123 456 7890",
-    "email": "E-Mail: info@ba-fahrschule.de",
-    "registerLabel": "Handelsregister",
-    "registerValue": "Amtsgericht Erfurt, HRB 12345",
-    "vatLabel": "Umsatzsteuer-ID",
-    "vatValue": "DE 123 456 789",
-    "responsibleLabel": "Verantwortlich für den Inhalt",
-    "responsibleValue": "Max Mustermann\nMusterstraße 1\n99084 Erfurt",
-    "disputeLabel": "Streitbeilegung",
-    "disputeValue": "Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit. Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen."
+    "meta": {
+      "title": "Imprint",
+      "description": "Legal notice of BA Fahrschule — information according to § 5 TMG."
+    },
+    "title": "Правова інформація",
+    "legalBasis": "Відомості відповідно до § 5 TMG",
+    "companyName": "BA Bildungsakademie GmbH",
+    "represented": "Генеральний директор",
+    "representedValue": "Benjamin Anthony",
+    "addressLabel": "Юридична адреса",
+    "addressValue": "Leipziger Platz 15\n10117 Berlin\nНімеччина",
+    "contactLabel": "Контакти",
+    "phone": "Телефон: +49 361 7101 4601",
+    "fax": "Факс: +49 361 7101 4602",
+    "email": "Електронна пошта: service@ba-fahrschule.de",
+    "registerLabel": "Торговий реєстр",
+    "registerValue": "Amtsgericht Berlin (Charlottenburg), HRB 282336",
+    "vatLabel": "Ідентифікаційний номер ПДВ",
+    "vatValue": "DE815748199",
+    "responsibleLabel": "Відповідальний за зміст",
+    "responsibleValue": "Benjamin Anthony\nMittelhäuser Straße 70\n99089 Erfurt",
+    "trainingLabel": "Навчальний майданчик",
+    "trainingValue": "Berliner Platz 7\n99091 Erfurt",
+    "certifierLabel": "Сертифікація",
+    "certifierValue": "GUT Certifizierungsgesellschaft für Managementsysteme mbH\nEichenstraße 3b, 12435 Berlin",
+    "disputeLabel": "Вирішення спорів",
+    "disputeValue": "Європейська комісія надає платформу для онлайн-вирішення спорів (OS): https://ec.europa.eu/consumers/odr\n\nМи не готові та не зобов'язані брати участь у процедурах вирішення спорів перед органом споживчого арбітражу.",
+    "liabilityLabel": "Застереження щодо відповідальності",
+    "liabilityValue": "Незважаючи на ретельний контроль змісту, ми не несемо відповідальності за зміст зовнішніх посилань. За зміст пов'язаних сторінок відповідальність несуть виключно їх оператори."
   },
   "datenschutz": {
-    "title": "Datenschutzerklärung",
-    "intro": "Der Schutz Ihrer persönlichen Daten ist uns ein besonderes Anliegen. Wir verarbeiten Ihre Daten daher ausschließlich auf Grundlage der gesetzlichen Bestimmungen (DSGVO, TKG 2003).",
-    "section1Title": "1. Verantwortlicher",
-    "section1Content": "Verantwortlich für die Datenverarbeitung auf dieser Website ist:\n\nBA Fahrschule GmbH\nMusterstraße 1\n99084 Erfurt\nE-Mail: info@ba-fahrschule.de\nTelefon: +49 123 456 7890",
-    "section2Title": "2. Erhebung und Speicherung personenbezogener Daten",
-    "section2Content": "Beim Besuch unserer Website werden automatisch Informationen allgemeiner Natur erfasst. Diese Informationen (Server-Logfiles) beinhalten die Art des Webbrowsers, das verwendete Betriebssystem, den Domainnamen Ihres Internet-Service-Providers und Ähnliches.",
-    "section3Title": "3. Kontaktformular",
-    "section3Content": "Wenn Sie uns per Kontaktformular Anfragen zukommen lassen, werden Ihre Angaben aus dem Anfrageformular inklusive der von Ihnen dort angegebenen Kontaktdaten zwecks Bearbeitung der Anfrage und für den Fall von Anschlussfragen bei uns gespeichert.",
-    "section4Title": "4. Cookies",
-    "section4Content": "Unsere Website verwendet Cookies. Bei Cookies handelt es sich um Textdateien, die im Internetbrowser bzw. vom Internetbrowser auf dem Computersystem des Nutzers gespeichert werden. Sie können Ihre Browser-Einstellung entsprechend Ihren Wünschen konfigurieren.",
-    "section5Title": "5. Ihre Rechte",
-    "section5Content": "Ihnen stehen grundsätzlich die Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit, Widerruf und Widerspruch zu. Wenn Sie glauben, dass die Verarbeitung Ihrer Daten gegen das Datenschutzrecht verstößt, können Sie sich bei der Aufsichtsbehörde beschweren."
+    "meta": {
+      "title": "Privacy Policy",
+      "description": "Privacy policy of BA Fahrschule — information about how we handle your data."
+    },
+    "title": "Політика конфіденційності",
+    "intro": "Захист ваших персональних даних є для нас особливо важливим. Ця політика конфіденційності поширюється на домени ba-fahrschule.de та ba-bildungsakademie.de, включаючи всі піддомени. Ми обробляємо ваші дані виключно на підставі законодавчих положень (GDPR).",
+    "section1Title": "1. Відповідальна особа",
+    "section1Content": "Відповідальним за обробку даних на цьому веб-сайті є:\n\nBA Bildungsakademie GmbH\nLeipziger Platz 15\n10117 Berlin\n\nТелефон: +49 361 7101 4601\nФакс: +49 361 7101 4602\nЕлектронна пошта: service@ba-fahrschule.de",
+    "section2Title": "2. Збір та зберігання персональних даних",
+    "section2Content": "При відвідуванні нашого веб-сайту автоматично збирається інформація загального характеру. Ця інформація (файли журналу сервера) включає тип веб-браузера, використовувану операційну систему, доменне ім'я вашого інтернет-провайдера, час доступу тощо.\n\nЦі дані не можуть бути віднесені до конкретних осіб і оцінюються виключно в статистичних цілях для забезпечення безперебійної роботи та покращення наших пропозицій.",
+    "section3Title": "3. Контактна форма та реєстрація",
+    "section3Content": "Якщо ви надсилаєте нам запити через контактну форму або форму онлайн-реєстрації, ваші дані, включаючи надані вами контактні дані, зберігаються з метою обробки запиту та для подальших питань.\n\nДані зберігаються до тих пір, поки ви не вимагатимете їх видалення, не відкличете свою згоду на зберігання або не зникне мета зберігання даних.",
+    "section4Title": "4. Файли cookie",
+    "section4Content": "Наш веб-сайт використовує файли cookie. Це текстові файли, які зберігаються в інтернет-браузері або інтернет-браузером у вашій комп'ютерній системі.\n\nМи використовуємо сесійні файли cookie (Session-Cookies) для базової функціональності та постійні файли cookie для розпізнавання. Ви можете налаштувати параметри браузера відповідно до своїх уподобань та, наприклад, відхилити або обмежити прийом файлів cookie.\n\nНеобхідні файли cookie встановлюються на підставі ст. 6 абз. 1 літ. f GDPR. Аналітичні та маркетингові файли cookie встановлюються лише за вашою явною згодою.",
+    "section5Title": "5. Вбудований контент",
+    "section5Content": "Наш веб-сайт використовує плагіни YouTube. При відвідуванні сторінки з плагіном YouTube встановлюється з'єднання з серверами YouTube. YouTube отримує інформацію про те, які сторінки ви відвідуєте.\n\nЯкщо ви увійшли у свій акаунт YouTube, YouTube може пов'язати вашу поведінку при перегляді з вашим особистим профілем. Ви можете запобігти цьому, вийшовши зі свого акаунту YouTube перед відвідуванням нашого веб-сайту.",
+    "section6Title": "6. Ваші права",
+    "section6Content": "Ви маєте наступні права:\n\n• Інформація про ваші дані, що зберігаються у нас, та їх обробку (ст. 15 GDPR)\n• Виправлення неточних персональних даних (ст. 16 GDPR)\n• Видалення ваших даних, що зберігаються у нас (ст. 17 GDPR)\n• Обмеження обробки даних (ст. 18 GDPR)\n• Перенесення даних (ст. 20 GDPR)\n• Заперечення проти обробки ваших даних (ст. 21 GDPR)\n\nЯкщо ви вважаєте, що обробка ваших даних порушує законодавство про захист даних, ви можете подати скаргу до компетентного наглядового органу.\n\nДля отримання інформації та пропозицій щодо захисту даних, будь ласка, звертайтеся до нас за адресою service@ba-fahrschule.de."
   },
   "cookie": {
-    "title": "Cookie-Einstellungen",
-    "description": "Wir verwenden Cookies, um dein Erlebnis zu verbessern.",
-    "essential": "Notwendig",
-    "essentialDesc": "Diese Cookies sind für die Grundfunktionen der Website erforderlich.",
-    "analytics": "Analyse",
-    "analyticsDesc": "Helfen uns zu verstehen, wie Besucher die Website nutzen.",
-    "marketing": "Marketing",
-    "marketingDesc": "Werden verwendet, um relevante Werbung anzuzeigen.",
-    "acceptAll": "Alle akzeptieren",
-    "rejectAll": "Alle ablehnen",
-    "save": "Auswahl speichern",
-    "settings": "Einstellungen"
+    "title": "Налаштування файлів cookie",
+    "description": "Ми використовуємо файли cookie для покращення вашого досвіду.",
+    "essential": "Необхідні",
+    "essentialDesc": "Ці файли cookie необхідні для базових функцій веб-сайту.",
+    "analytics": "Аналітика",
+    "analyticsDesc": "Допомагають нам зрозуміти, як відвідувачі використовують веб-сайт.",
+    "marketing": "Маркетинг",
+    "marketingDesc": "Використовуються для показу релевантної реклами.",
+    "acceptAll": "Прийняти все",
+    "rejectAll": "Відхилити все",
+    "save": "Зберегти вибір",
+    "settings": "Налаштування"
   },
   "common": {
-    "learnMore": "Mehr erfahren",
-    "getStarted": "Loslegen",
-    "from": "ab",
-    "perUnit": "pro Einheit"
+    "learnMore": "Дізнатися більше",
+    "getStarted": "Розпочати",
+    "from": "від",
+    "perUnit": "за одиницю",
+    "mapUnavailable": "Карта недоступна",
+    "mapUnavailableNoLocations": "Карта недоступна — немає місць з координатами",
+    "skipToContent": "Перейти до основного вмісту",
+    "datePicker": {
+      "previousMonth": "Попередній місяць",
+      "nextMonth": "Наступний місяць",
+      "previousYears": "Попередні роки",
+      "nextYears": "Наступні роки",
+      "calendar": "Календар"
+    }
   },
   "validation": {
-    "required": "Dieses Feld ist erforderlich.",
-    "emailInvalid": "Bitte gib eine gültige E-Mail-Adresse ein.",
-    "nameRequired": "Name ist erforderlich.",
-    "messageRequired": "Nachricht ist erforderlich.",
-    "subjectRequired": "Bitte wähle einen Betreff."
+    "required": "Це поле є обов'язковим.",
+    "emailInvalid": "Будь ласка, введіть дійсну адресу електронної пошти.",
+    "nameRequired": "Ім'я є обов'язковим.",
+    "firstNameRequired": "Ім'я є обов'язковим.",
+    "lastNameRequired": "Прізвище є обов'язковим.",
+    "messageRequired": "Повідомлення є обов'язковим.",
+    "subjectRequired": "Будь ласка, оберіть тему.",
+    "phoneInvalid": "Будь ласка, введіть дійсний номер телефону."
+  },
+  "successStories": {
+    "title": "Історії успіху наших учнів",
+    "subtitle": "Прочитайте, що кажуть наші випускники про свій досвід у автошколі BA",
+    "heroTitle": "Історії успіху",
+    "heroSubtitle": "Реальні історії від реальних учнів — поділені анонімно, щоб надихнути інших",
+    "viewAll": "Переглянути всі історії",
+    "classLabel": "Клас",
+    "imageAlt": "Історія успіху",
+    "noStories": "Ще немає історій успіху.",
+    "pageTitle": "Історії успіху | Автошкола BA",
+    "pageDescription": "Прочитайте історії успіху наших учнів автошколи та надихніться"
+  },
+  "theorySchedule": {
+    "meta": {
+      "title": "Theory Schedule",
+      "description": "Current theory lesson schedule at BA Driving School — join anytime. All locations and sessions at a glance."
+    },
+    "title": "Теоретичні заняття",
+    "subtitle": "Наш актуальний розклад теорії — приєднуйся будь-коли",
+    "allBranches": "Усі філії",
+    "topicLabel": "Тема",
+    "grundstoff": "Основний матеріал",
+    "zusatzstoffB": "Додатковий клас B",
+    "zusatzstoffA": "Додатковий клас A",
+    "kompaktkurs": "Інтенсивний курс",
+    "infoTitle": "Як проходять теоретичні заняття?",
+    "infoText": "14 тем викладаються в безперервному циклі. Ти можеш приєднатися будь-коли та проходити теми в довільному порядку. Для прав категорії B потрібно 14 подвійних занять (по 90 хвилин).",
+    "noSessions": "Наразі немає запланованих занять.",
+    "viewFullSchedule": "Переглянути повний розклад теорії",
+    "viewSchedule": "Переглянути розклад",
+    "upcomingSessions": "Найближчі заняття",
+    "pageTitle": "Розклад теорії",
+    "pageSubtitle": "Оберіть курс і перегляньте повний розклад",
+    "noCourses": "Наразі немає доступних курсів теорії.",
+    "card": {
+      "nextSession": "Наступне заняття",
+      "topics": "Теми",
+      "every": "Кожні",
+      "weeks": "тижні",
+      "weekly": "Щотижня",
+      "biweekly": "Кожні 2 тижні",
+      "topicsPerDay": "{count} тем за заняття",
+      "sessionsInCycle": "{count} тем у циклі"
+    },
+    "detail": {
+      "backToCourses": "Назад до огляду",
+      "courseSchedule": "Розклад курсу",
+      "fullCycleFrom": "Повний цикл з",
+      "topicsPerSession": "Тем за заняття",
+      "totalTopics": "Усього тем",
+      "interval": "Повторення",
+      "showNextCycle": "Показати наступний цикл",
+      "hideNextCycle": "Приховати наступний цикл"
+    },
+    "days": {
+      "0": "Понеділок",
+      "1": "Вівторок",
+      "2": "Середа",
+      "3": "Четвер",
+      "4": "П'ятниця",
+      "5": "Субота",
+      "6": "Неділя"
+    },
+    "daysShort": {
+      "0": "Пн",
+      "1": "Вт",
+      "2": "Ср",
+      "3": "Чт",
+      "4": "Пт",
+      "5": "Сб",
+      "6": "Нд"
+    }
+  },
+  "checklist": {
+    "meta": {
+      "title": "Document Checklist",
+      "description": "Which documents do you need for your driving license? Our interactive checklist helps you."
+    },
+    "title": "Контрольний список документів",
+    "subtitle": "Які документи потрібні для отримання водійських прав? Оберіть категорію та відмітьте, що вже маєте.",
+    "selectClass": "Оберіть категорію прав",
+    "classesIncluded": "Категорії",
+    "requiredDocuments": "Обов'язкові документи",
+    "additionalDocuments": "Додаткові документи",
+    "progress": "{checked} з {total} документів",
+    "complete": "Всі документи зібрані! Можете реєструватися.",
+    "print": "Роздрукувати список",
+    "printTitle": "Контрольний список документів",
+    "printCreatedAt": "Створено",
+    "printComplete": "завершено",
+    "printRequired": "Обов'язкові документи",
+    "printAdditional": "Додаткові документи",
+    "printNote": "Примітка:",
+    "printNoteText": "Переконайся, що всі документи актуальні та повні. Твоя автошкола із задоволенням допоможе з подачею заяви.",
+    "printAdditionalLabel": "(додатково)",
+    "printClasses": "Категорії:",
+    "infoTitle": "Примітка",
+    "infoText": "Час обробки у відділі дорожнього руху — приблизно 4-8 тижнів. Переконайтеся, що всі документи актуальні та повні.",
+    "categories": {
+      "pkw": "Легковий автомобіль (B, B197, BA)",
+      "bf17": "Супроводжуване водіння (BF17)",
+      "anhaenger": "Причіп (BE, B96)",
+      "motorrad": "Мотоцикл (A, A1, A2, AM)",
+      "mofa": "Мопед",
+      "lkw": "Вантажівка (C, C1, CE, C1E)",
+      "bus": "Автобус (D, D1, DE, D1E)",
+      "traktor": "Трактор (L, T)"
+    },
+    "items": {
+      "ausweis": "Посвідчення особи або паспорт (копія з обох сторін)",
+      "passbild": "Біометричне фото (35 × 45 мм)",
+      "erstehilfe": "Сертифікат курсу першої допомоги (9 навчальних одиниць)",
+      "sehtest": "Довідка про перевірку зору (не старше 2 років)",
+      "fahrschule": "Підтвердження реєстрації в автошколі",
+      "bf17Begleitausweis": "Посвідчення супроводжуючої особи (копія)",
+      "bf17BegleitFs": "Водійські права супроводжуючої особи (копія)",
+      "bf17Einverstaendnis": "Згода з даними супроводжуючої особи",
+      "vorbesitzB": "Потрібна наявність прав категорії B",
+      "aerztlich": "Медична довідка про придатність (не старше 1 року)",
+      "augenaerztlich": "Висновок офтальмолога (не старше 2 років)",
+      "vorbesitzBLkw": "Потрібна наявність прав категорії B",
+      "fqn": "Свідоцтво кваліфікації водія для професійних водіїв",
+      "psycho": "Психологічний висновок (від 50 років)"
+    },
+    "notes": {
+      "sehtestNote": "Перевірку зору можна пройти у будь-якого оптика. Вартість: прибл. 7 €.",
+      "aerztlichNote": "Медичний огляд повинен бути проведений лікарем на ваш вибір.",
+      "augenaerztlichNote": "Для вантажівок та автобусів перевірка зору повинна бути проведена офтальмологом.",
+      "fqnNote": "Потрібно лише для роботи професійним водієм.",
+      "psychoNote": "Від 50 років потрібен додатковий психологічний висновок для автобусних прав."
+    }
+  },
+  "courseDetail": {
+    "meta": {
+      "title": "{name} – Категорія посвідчення",
+      "description": "Вся інформація про категорію посвідчення {name}."
+    },
+    "backToAll": "Усі категорії",
+    "vehicleDescription": "Опис транспортного засобу",
+    "trainingHours": "Обов'язкові години навчання",
+    "trainingType": "Тип навчання",
+    "mandatoryHours": "Години",
+    "duration": "Тривалість",
+    "minutes": "хв.",
+    "grundstoff": "Основний",
+    "zusatzstoff": "Додатковий",
+    "priceBreakdown": "Розбивка цін",
+    "priceItem": "Послуга",
+    "priceMain": "Ціна",
+    "priceNote": "Усі ціни в євро. Фактичні витрати можуть відрізнятися.",
+    "importantNotes": "Важливі примітки",
+    "quickFacts": "Коротко",
+    "minAge": "Мінімальний вік",
+    "years": "років",
+    "applyFrom": "подання від",
+    "prerequisites": "Передумова",
+    "class": "Категорія",
+    "validity": "Термін дії",
+    "requiredDocuments": "Необхідні документи",
+    "docEyeTest": "Перевірка зору",
+    "docEyeTestGroup2": "Офтальмологічний висновок (Група 2)",
+    "docFirstAid": "Свідоцтво про першу допомогу",
+    "docIdCard": "Посвідчення особи / Паспорт",
+    "docBiometricPhoto": "Біометричне фото",
+    "docMedicalExam": "Медичний огляд",
+    "aboutThisClass": "Про цю категорію посвідчення",
+    "registerNow": "Зареєструватися",
+    "trainingTypes": {
+      "THEORY": "Теоретичні заняття",
+      "PRACTICAL": "Практичне водіння",
+      "SPECIAL_RURAL": "Заміська поїздка",
+      "SPECIAL_HIGHWAY": "Автобан",
+      "SPECIAL_NIGHT": "Нічна поїздка",
+      "SIMULATOR": "Симулятор",
+      "MANUAL_TRANSMISSION": "Механічна коробка",
+      "MANUAL_COMPETENCY": "Тест на механічну компетентність",
+      "BASIC_DRIVING_TASK": "Базове завдання",
+      "OBSERVATION": "Спостережна поїздка"
+    },
+    "entryTypes": {
+      "grundbetrag": "Базовий збір",
+      "grundbetragErweiterung": "Збір за розширення",
+      "grundbetragUmschreibung": "Збір за переоформлення",
+      "grundbetragAufstieg": "Збір за підвищення",
+      "grundbetragWiedererteilung": "Збір за повторну видачу",
+      "lehrmaterial": "Навчальні матеріали",
+      "uebungsfahrt": "Практичне водіння",
+      "ueberlandfahrt": "Заміська поїздка",
+      "autobahnfahrt": "Поїздка автобаном",
+      "nachtfahrt": "Нічна поїздка",
+      "pruefungsfahrt": "Екзаменаційна поїздка",
+      "theoretischePruefung": "Збір за теоретичний іспит",
+      "praktischePruefung": "Збір за практичний іспит",
+      "tuevTheorie": "Збір TÜV за теорію",
+      "tuevPraxis": "Збір TÜV за практику",
+      "schaltstunde": "Урок механічної коробки",
+      "schaltkompetenz": "Тест на механічну компетентність",
+      "simulatorstunde": "Заняття на симуляторі",
+      "unterweisung": "Інструктаж",
+      "beobachtungsfahrt": "Спостережна поїздка",
+      "sonstigeFehlstunde": "Інше / Пропущений урок"
+    }
   }
 }

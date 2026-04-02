@@ -2,9 +2,10 @@
 
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { motion } from "motion/react";
 import { AnimatedSection } from "@/components/shared/animated-section";
 import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
+import { PiArrowRight, PiPhone } from "react-icons/pi";
 
 export function CtaSection() {
   const t = useTranslations("home.cta");
@@ -13,10 +14,18 @@ export function CtaSection() {
     <section className="py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <AnimatedSection>
-          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand-500 via-brand-600 to-brand-700 px-6 py-16 text-center sm:px-12 sm:py-20 lg:px-20">
+          <div className="relative overflow-hidden rounded-2xl bg-primary px-6 py-16 text-center sm:px-12 sm:py-20 lg:px-20">
             {/* Decorative elements */}
-            <div className="absolute -top-12 -right-12 size-48 rounded-full bg-white/5" />
-            <div className="absolute -bottom-16 -left-16 size-64 rounded-full bg-white/5" />
+            <motion.div
+              className="absolute -top-12 -right-12 size-48 rounded-full bg-white/5"
+              animate={{ scale: [1, 1.1, 1], opacity: [0.05, 0.08, 0.05] }}
+              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+            />
+            <motion.div
+              className="absolute -bottom-16 -left-16 size-64 rounded-full bg-white/5"
+              animate={{ scale: [1, 1.15, 1], opacity: [0.05, 0.1, 0.05] }}
+              transition={{ duration: 8, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+            />
 
             <div className="relative">
               <h2 className="text-2xl font-bold text-white sm:text-3xl lg:text-4xl">
@@ -25,16 +34,38 @@ export function CtaSection() {
               <p className="mx-auto mt-4 max-w-xl text-base text-white/80 sm:text-lg">
                 {t("subtitle")}
               </p>
-              <div className="mt-8">
-                <Link href="/anmeldung">
-                  <Button
-                    size="lg"
-                    className="h-12 bg-white px-8 text-base font-semibold text-brand-700 hover:bg-white/90"
-                  >
-                    {t("button")}
-                    <ArrowRight className="ml-2 size-4" data-icon="inline-end" />
-                  </Button>
-                </Link>
+              <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+                <motion.div
+                  whileHover={{ y: -2, scale: 1.02 }}
+                  transition={{ type: "spring", stiffness: 400, damping: 25 }}
+                  className="w-full sm:w-auto"
+                >
+                  <Link href="/anmeldung" className="block">
+                    <Button
+                      size="lg"
+                      className="h-12 w-full rounded-lg bg-white px-8 text-base font-bold text-primary shadow-lg transition-all hover:bg-gray-100 sm:w-auto"
+                    >
+                      {t("button")}
+                      <PiArrowRight className="ml-2 size-4" data-icon="inline-end" />
+                    </Button>
+                  </Link>
+                </motion.div>
+                <motion.div
+                  whileHover={{ y: -2, scale: 1.02 }}
+                  transition={{ type: "spring", stiffness: 400, damping: 25 }}
+                  className="w-full sm:w-auto"
+                >
+                  <a href={`tel:${t("callPhone")}`} className="block">
+                    <Button
+                      size="lg"
+                      variant="outline"
+                      className="h-12 w-full rounded-lg border-2 border-white bg-transparent px-8 text-base font-bold text-white hover:bg-white/10 sm:w-auto"
+                    >
+                      <PiPhone className="mr-2 size-4" />
+                      {t("call")}
+                    </Button>
+                  </a>
+                </motion.div>
               </div>
             </div>
           </div>

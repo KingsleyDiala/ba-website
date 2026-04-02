@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { MessageCircle } from "lucide-react";
+import { PiWhatsappLogo } from "react-icons/pi";
 import { cn } from "@/lib/utils";
 
 interface WhatsAppButtonProps {
@@ -27,7 +27,7 @@ export function WhatsAppButton({
       rel="noopener noreferrer"
       aria-label="WhatsApp"
       className={cn(
-        "fixed bottom-6 right-6 z-50 flex size-14 items-center justify-center rounded-full shadow-lg transition-shadow hover:shadow-xl",
+        "fixed bottom-4 right-4 z-50 flex size-14 items-center justify-center rounded-full shadow-lg transition-shadow hover:shadow-xl sm:bottom-6 sm:right-6",
         "bg-[#25D366] text-white"
       )}
       initial={{ scale: 0, opacity: 0 }}
@@ -36,7 +36,7 @@ export function WhatsAppButton({
       whileHover={{ scale: 1.1 }}
       whileTap={{ scale: 0.95 }}
     >
-      <MessageCircle className="size-6" />
+      <PiWhatsappLogo className="size-6" />
       {/* Pulse ring animation */}
       <motion.span
         className="absolute inset-0 rounded-full bg-[#25D366]"
