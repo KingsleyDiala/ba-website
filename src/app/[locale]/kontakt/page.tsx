@@ -191,12 +191,12 @@ export default async function ContactPage({
   ]);
 
   const branchOptions: BranchOption[] =
-    apiBranches && apiBranches.length > 0
+    Array.isArray(apiBranches) && apiBranches.length > 0
       ? apiBranches.map(mapBranchOption)
       : FALLBACK_BRANCH_OPTIONS;
 
   const faqs: FaqItem[] =
-    apiFaqs && apiFaqs.length > 0
+    Array.isArray(apiFaqs) && apiFaqs.length > 0
       ? apiFaqs.filter((f) => f.is_active).map(mapFaq)
       : FALLBACK_FAQ_ITEMS;
 
