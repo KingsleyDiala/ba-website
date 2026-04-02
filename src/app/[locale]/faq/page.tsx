@@ -1,5 +1,5 @@
 import { setRequestLocale, getTranslations } from "next-intl/server";
-import { type FaqItem, FALLBACK_FAQ_ITEMS } from "@/components/sections/faq-content";
+import { type FaqItem, FALLBACK_FAQ_ITEMS } from "@/lib/faq-data";
 import { FaqHeroWithContent } from "@/components/sections/faq-hero-with-content";
 import { StructuredData } from "@/components/shared/structured-data";
 import { fetchPublic } from "@/lib/api";

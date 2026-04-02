@@ -3,7 +3,7 @@ import Image from "next/image";
 import { AnimatedSection } from "@/components/shared/animated-section";
 import { ContactForm } from "@/components/forms/contact-form";
 import { ContactSidebarMap } from "@/components/sections/contact-sidebar-map";
-import { type FaqItem, FALLBACK_FAQ_ITEMS } from "@/components/sections/faq-content";
+import { type FaqItem, FALLBACK_FAQ_ITEMS } from "@/lib/faq-data";
 import {
   PiPhone,
   PiEnvelope,
