@@ -9,6 +9,7 @@ import { TopBar } from "@/components/layout/top-bar";
 import { Footer } from "@/components/layout/footer";
 import { WhatsAppButton } from "@/components/layout/whatsapp-button";
 import { CookieConsent } from "@/components/shared/cookie-consent";
+import { Analytics } from "@/components/shared/analytics";
 import { StructuredData } from "@/components/shared/structured-data";
 import { fetchPublic } from "@/lib/api";
 import { OG_LOCALE_MAP } from "@/lib/seo";
@@ -188,6 +189,9 @@ export default async function LocaleLayout({
           <main id="main-content" className="flex-1">{children}</main>
           <Footer settings={settings} branches={branches || []} />
           <CookieConsent />
+          {settings?.ga4_measurement_id && (
+            <Analytics measurementId={settings.ga4_measurement_id} />
+          )}
           <WhatsAppButton
             number={whatsappNumber}
             message={whatsappMessage}
