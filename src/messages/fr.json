@@ -237,6 +237,29 @@
       "truck": "Moniteur poids lourd",
       "bus": "Moniteur bus",
       "multi": "Moniteur {types}"
+    },
+    "ceoSection": "Direction",
+    "directorSection": "Direction de l'école",
+    "instructorSection": "Nos moniteurs",
+    "instructorSubtitle": "Nos moniteurs vous mettent sur la route",
+    "adminSection": "Administration",
+    "contactEmail": "E-mail",
+    "contactPhone": "Téléphone",
+    "memberRoles": {
+      "Geschäftsführer": "Directeur général",
+      "Geschäftsführerin": "Directrice générale",
+      "Fahrschulleiter": "Directeur d'école",
+      "Fahrschulleiterin": "Directrice d'école",
+      "Büroassistentin": "Assistante de bureau",
+      "Büroassistent": "Assistant de bureau",
+      "Sekretärin": "Secrétaire",
+      "Sekretär": "Secrétaire",
+      "Buchhaltung": "Comptabilité",
+      "Verwaltung": "Administration",
+      "Mitgründer": "Co-fondateur",
+      "Mitgründerin": "Co-fondatrice",
+      "Assistentin der Geschäftsführung": "Assistante de direction",
+      "Assistent der Geschäftsführung": "Assistant de direction"
     }
   },
   "locations": {

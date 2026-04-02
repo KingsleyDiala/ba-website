@@ -245,7 +245,23 @@
     "instructorSubtitle": "Our instructors get you on the road",
     "adminSection": "Administration",
     "contactEmail": "Email",
-    "contactPhone": "Phone"
+    "contactPhone": "Phone",
+    "memberRoles": {
+      "Geschäftsführer": "CEO",
+      "Geschäftsführerin": "CEO",
+      "Fahrschulleiter": "School Director",
+      "Fahrschulleiterin": "School Director",
+      "Büroassistentin": "Office Assistant",
+      "Büroassistent": "Office Assistant",
+      "Sekretärin": "Secretary",
+      "Sekretär": "Secretary",
+      "Buchhaltung": "Accounting",
+      "Verwaltung": "Administration",
+      "Mitgründer": "Co-Founder",
+      "Mitgründerin": "Co-Founder",
+      "Assistentin der Geschäftsführung": "Executive Assistant",
+      "Assistent der Geschäftsführung": "Executive Assistant"
+    }
   },
   "locations": {
     "meta": {

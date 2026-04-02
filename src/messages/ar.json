@@ -237,6 +237,29 @@
       "truck": "مدرب شاحنات",
       "bus": "مدرب حافلات",
       "multi": "مدرب {types}"
+    },
+    "ceoSection": "الإدارة",
+    "directorSection": "مدير المدرسة",
+    "instructorSection": "المدربون",
+    "instructorSubtitle": "مدربونا يوصلونك إلى الطريق",
+    "adminSection": "الإدارة",
+    "contactEmail": "البريد الإلكتروني",
+    "contactPhone": "الهاتف",
+    "memberRoles": {
+      "Geschäftsführer": "المدير التنفيذي",
+      "Geschäftsführerin": "المديرة التنفيذية",
+      "Fahrschulleiter": "مدير المدرسة",
+      "Fahrschulleiterin": "مديرة المدرسة",
+      "Büroassistentin": "مساعدة مكتب",
+      "Büroassistent": "مساعد مكتب",
+      "Sekretärin": "سكرتيرة",
+      "Sekretär": "سكرتير",
+      "Buchhaltung": "المحاسبة",
+      "Verwaltung": "الإدارة",
+      "Mitgründer": "شريك مؤسس",
+      "Mitgründerin": "شريكة مؤسسة",
+      "Assistentin der Geschäftsführung": "مساعدة المدير التنفيذي",
+      "Assistent der Geschäftsführung": "مساعد المدير التنفيذي"
     }
   },
   "locations": {

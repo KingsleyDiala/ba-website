@@ -43,7 +43,7 @@ export function CtaSection() {
                   <Link href="/anmeldung" className="block">
                     <Button
                       size="lg"
-                      className="h-12 w-full rounded-lg bg-white px-8 text-base font-bold text-primary shadow-lg transition-all hover:bg-gray-100 sm:w-auto"
+                      className="h-12 w-full rounded-lg border-2 border-transparent bg-white px-8 text-base font-bold text-secondary shadow-lg transition-all hover:border-white hover:bg-secondary hover:text-secondary-foreground sm:w-auto"
                     >
                       {t("button")}
                       <PiArrowRight className="ml-2 size-4" data-icon="inline-end" />

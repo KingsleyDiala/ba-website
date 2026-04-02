@@ -52,29 +52,40 @@ export function FaqHeroWithContent({
   officeHours?: string;
 }) {
   const t = useTranslations("faq");
-  const [activeCategory, setActiveCategory] = useState<FaqCategory>("general");
   const [searchQuery, setSearchQuery] = useState("");
 
   const items = faqs && faqs.length > 0 ? faqs : FALLBACK_FAQ_ITEMS;
 
-  // Derive available categories from the FAQ data
-  const availableCategories = useMemo(
-    () => FAQ_CATEGORIES.filter((cat) => items.some((item) => item.category === cat)),
+  // Normalize categories: lowercase + trim to handle DB inconsistencies
+  const normalizedItems = useMemo(
+    () => items.map((item) => ({ ...item, category: item.category.toLowerCase().trim() })),
     [items]
   );
+
+  // Derive available categories from the FAQ data
+  const availableCategories = useMemo(
+    () => FAQ_CATEGORIES.filter((cat) => normalizedItems.some((item) => item.category === cat)),
+    [normalizedItems]
+  );
+
+  // Default to first available category (fall back from "general" if it has no items)
+  const defaultCategory = availableCategories.includes("general")
+    ? "general"
+    : availableCategories[0] || "general";
+  const [activeCategory, setActiveCategory] = useState<FaqCategory>(defaultCategory);
 
   // Filter FAQ items based on search or category
   const filteredItems = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
     if (query.length > 0) {
-      return items.filter(
+      return normalizedItems.filter(
         (item) =>
           item.question.toLowerCase().includes(query) ||
           item.answer.toLowerCase().includes(query)
       );
     }
-    return items.filter((item) => item.category === activeCategory);
-  }, [items, searchQuery, activeCategory]);
+    return normalizedItems.filter((item) => item.category === activeCategory);
+  }, [normalizedItems, searchQuery, activeCategory]);
 
   const isSearchActive = searchQuery.trim().length > 0;
 
