@@ -96,7 +96,7 @@ export async function generateMetadata({
     `/courses/${encodeURIComponent(classId)}`,
     { tags: ["courses"] },
   );
-  const name = course ? `Klasse ${course.name}` : `Klasse ${classId}`;
+  const name = course ? t("classLabel", { name: course.name }) : t("classLabel", { name: classId });
   return buildMetadata({
     title: t("meta.title", { name }),
     description: course?.description || t("meta.description", { name }),
@@ -162,8 +162,8 @@ export default async function CourseDetailPage({
   const schema = {
     "@context": "https://schema.org",
     "@type": "Course",
-    name: `Klasse ${course.name}`,
-    description: course.description,
+    name: t("classLabel", { name: course.name }),
+    description: tCourses.has(`classDetails.${course.name}`) ? tCourses(`classDetails.${course.name}`) : course.description,
     provider: {
       "@type": "DrivingSchool",
       name: "BA Fahrschule",
@@ -192,10 +192,12 @@ export default async function CourseDetailPage({
               </div>
               <div className="min-w-0">
                 <h1 className="text-2xl font-black text-white sm:text-3xl lg:text-5xl">
-                  Klasse {course.name}
+                  {t("classLabel", { name: course.name })}
                 </h1>
                 <p className="mt-1 text-sm font-medium text-white/80 sm:mt-2 sm:text-base lg:text-lg">
-                  {course.description}
+                  {tCourses.has(`classDetails.${course.name}`)
+                    ? tCourses(`classDetails.${course.name}`).split(".")[0] + "."
+                    : course.description}
                 </p>
               </div>
             </div>

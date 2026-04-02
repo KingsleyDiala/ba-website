@@ -546,6 +546,7 @@
     "validation": {
       "branchRequired": "Bitte wähle einen Standort.",
       "classRequired": "Bitte wähle eine Führerscheinklasse.",
+      "issueTypeRequired": "Bitte wähle einen Antragstyp.",
       "firstNameRequired": "Vorname ist erforderlich.",
       "lastNameRequired": "Nachname ist erforderlich.",
       "emailRequired": "E-Mail ist erforderlich.",
@@ -798,6 +799,7 @@
       "title": "{name} – Führerscheinklasse",
       "description": "Alle Informationen zur Führerscheinklasse {name}: Preise, Pflichtstunden, Voraussetzungen und erforderliche Dokumente."
     },
+    "classLabel": "Klasse {name}",
     "backToAll": "Alle Führerscheinklassen",
     "vehicleDescription": "Fahrzeugbeschreibung",
     "trainingHours": "Pflichtstunden",

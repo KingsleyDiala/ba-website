@@ -546,6 +546,7 @@
     "validation": {
       "branchRequired": "Please select a location.",
       "classRequired": "Please select a license class.",
+      "issueTypeRequired": "Please select an application type.",
       "firstNameRequired": "First name is required.",
       "lastNameRequired": "Last name is required.",
       "emailRequired": "Email is required.",
@@ -798,6 +799,7 @@
       "title": "{name} – License Class",
       "description": "All information about license class {name}: prices, mandatory hours, requirements, and required documents."
     },
+    "classLabel": "Class {name}",
     "backToAll": "All License Classes",
     "vehicleDescription": "Vehicle Description",
     "trainingHours": "Mandatory Training Hours",

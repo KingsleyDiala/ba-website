@@ -538,6 +538,7 @@
     "validation": {
       "branchRequired": "Veuillez selectionner une agence.",
       "classRequired": "Veuillez selectionner une categorie de permis.",
+      "issueTypeRequired": "Veuillez selectionner un type de demande.",
       "firstNameRequired": "Le prenom est obligatoire.",
       "lastNameRequired": "Le nom de famille est obligatoire.",
       "emailRequired": "L'e-mail est obligatoire.",
@@ -790,6 +791,7 @@
       "title": "{name} – Catégorie de permis",
       "description": "Toutes les informations sur la catégorie de permis {name}."
     },
+    "classLabel": "Catégorie {name}",
     "backToAll": "Toutes les catégories",
     "vehicleDescription": "Description du véhicule",
     "trainingHours": "Heures de formation obligatoires",

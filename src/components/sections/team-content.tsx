@@ -167,10 +167,7 @@ function InstructorCard({
           </div>
         )}
 
-        {/* Experience badge */}
-        <div className="absolute right-3 top-3 rounded-full bg-background/90 px-3 py-1 text-xs font-bold text-primary shadow-sm backdrop-blur-sm">
-          {t("yearsExperience", { count: instructor.experience })}
-        </div>
+
       </div>
 
       {/* Content area */}
