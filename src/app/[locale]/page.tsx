@@ -61,6 +61,7 @@ export default async function HomePage({
       tags: ["content"],
     }),
     fetchPublic<CarouselSlide[]>(`/carousel-slides/${locale}`, {
+      revalidate: 0,
       tags: ["carousel-slides"],
     }),
   ]);
