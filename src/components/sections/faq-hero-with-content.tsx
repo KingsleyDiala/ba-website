@@ -358,7 +358,7 @@ export function FaqHeroWithContent({
                     </p>
                     <Link
                       href="/theorieplan"
-                      className="mt-1 inline-flex min-h-11 items-center gap-1 font-bold text-secondary-foreground transition-all duration-200 hover:gap-2 sm:mt-2"
+                      className="mt-1 inline-flex min-h-11 items-center gap-1 font-bold text-primary transition-all duration-200 hover:gap-2 sm:mt-2"
                     >
                       {t("resources.schedule.action")}
                       <PiArrowRight className="size-4" />

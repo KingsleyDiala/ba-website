@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState, useMemo } from "react";
-import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 import "mapbox-gl/dist/mapbox-gl.css";
 
@@ -40,7 +39,6 @@ export function MapboxMap({
   fitBounds = true,
   markerColor = "#32508f",
 }: MapboxMapProps) {
-  const t = useTranslations("common");
   const mapContainer = useRef<HTMLDivElement>(null);
   const mapRef = useRef<{ remove: () => void } | null>(null);
   const [loaded, setLoaded] = useState(false);
@@ -223,18 +221,7 @@ export function MapboxMap({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [token, markersKey, zoom, interactive, fitBounds, markerColor]);
 
-  if (!token) {
-    return (
-      <div
-        className={cn(
-          "flex items-center justify-center rounded-xl bg-muted text-muted-foreground",
-          className
-        )}
-      >
-        <p className="text-sm">{t("mapUnavailable")}</p>
-      </div>
-    );
-  }
+  if (!token) return null;
 
   return (
     <div className={cn("relative overflow-hidden rounded-xl", className)}>
