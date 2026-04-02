@@ -818,6 +818,7 @@ export function RegistrationWizard({
     (nextStep: number) => {
       setDirection(1);
       setStep(nextStep);
+      window.scrollTo({ top: 0, behavior: "smooth" });
     },
     []
   );
@@ -826,16 +827,19 @@ export function RegistrationWizard({
     (prevStep: number) => {
       setDirection(-1);
       setStep(prevStep);
+      window.scrollTo({ top: 0, behavior: "smooth" });
     },
     []
   );
 
   const handleStep1Next = () => {
-    if (!branch || !licenseClass) {
+    if (!branch || !licenseClass || !issueType) {
       setStep1Error(
         !branch
           ? t("validation.branchRequired")
-          : t("validation.classRequired")
+          : !licenseClass
+            ? t("validation.classRequired")
+            : t("validation.issueTypeRequired")
       );
       return;
     }

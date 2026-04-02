@@ -237,6 +237,29 @@
       "truck": "Інструктор з водіння вантажівки",
       "bus": "Інструктор з водіння автобуса",
       "multi": "Інструктор {types}"
+    },
+    "ceoSection": "Керівництво",
+    "directorSection": "Директор школи",
+    "instructorSection": "Наші інструктори",
+    "instructorSubtitle": "Наші інструктори виведуть вас на дорогу",
+    "adminSection": "Адміністрація",
+    "contactEmail": "Електронна пошта",
+    "contactPhone": "Телефон",
+    "memberRoles": {
+      "Geschäftsführer": "Генеральний директор",
+      "Geschäftsführerin": "Генеральна директорка",
+      "Fahrschulleiter": "Директор школи",
+      "Fahrschulleiterin": "Директорка школи",
+      "Büroassistentin": "Офісна асистентка",
+      "Büroassistent": "Офісний асистент",
+      "Sekretärin": "Секретарка",
+      "Sekretär": "Секретар",
+      "Buchhaltung": "Бухгалтерія",
+      "Verwaltung": "Адміністрація",
+      "Mitgründer": "Співзасновник",
+      "Mitgründerin": "Співзасновниця",
+      "Assistentin der Geschäftsführung": "Асистентка директора",
+      "Assistent der Geschäftsführung": "Асистент директора"
     }
   },
   "locations": {
@@ -538,6 +561,7 @@
     "validation": {
       "branchRequired": "Будь ласка, оберіть філію.",
       "classRequired": "Будь ласка, оберіть категорію водійського посвідчення.",
+      "issueTypeRequired": "Будь ласка, оберіть тип заявки.",
       "firstNameRequired": "Ім'я є обов'язковим.",
       "lastNameRequired": "Прізвище є обов'язковим.",
       "emailRequired": "Електронна пошта є обов'язковою.",
@@ -790,6 +814,7 @@
       "title": "{name} – Категорія посвідчення",
       "description": "Вся інформація про категорію посвідчення {name}."
     },
+    "classLabel": "Категорія {name}",
     "backToAll": "Усі категорії",
     "vehicleDescription": "Опис транспортного засобу",
     "trainingHours": "Обов'язкові години навчання",

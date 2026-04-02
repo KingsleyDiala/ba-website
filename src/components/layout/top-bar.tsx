@@ -86,10 +86,10 @@ export function TopBar({ settings = null, branches = [] }: TopBarProps) {
   if (!phone && !email && !address && socialLinks.length === 0) return null;
 
   return (
-    <div className="hidden border-b border-border/40 bg-muted/50 lg:block">
+    <div className="hidden border-b border-secondary-foreground/10 bg-secondary lg:block">
       <div className="mx-auto flex h-9 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Left — Contact info */}
-        <div className="flex items-center text-xs text-muted-foreground">
+        <div className="flex items-center text-xs text-secondary-foreground/70">
           {address && (
             <span className="flex items-center gap-1.5">
               <PiMapPin className="size-3.5 shrink-0" />
@@ -98,10 +98,10 @@ export function TopBar({ settings = null, branches = [] }: TopBarProps) {
           )}
           {phone && (
             <>
-              <span className="mx-3 text-border">|</span>
+              <span className="mx-3 text-secondary-foreground/30">|</span>
               <a
                 href={`tel:${phone.replace(/\s/g, "")}`}
-                className="flex items-center gap-1.5 transition-colors hover:text-foreground"
+                className="flex items-center gap-1.5 transition-colors hover:text-secondary-foreground"
               >
                 <PiPhone className="size-3.5 shrink-0" />
                 {phone}
@@ -110,10 +110,10 @@ export function TopBar({ settings = null, branches = [] }: TopBarProps) {
           )}
           {email && (
             <>
-              <span className="mx-3 text-border">|</span>
+              <span className="mx-3 text-secondary-foreground/30">|</span>
               <a
                 href={`mailto:${email}`}
-                className="flex items-center gap-1.5 transition-colors hover:text-foreground"
+                className="flex items-center gap-1.5 transition-colors hover:text-secondary-foreground"
               >
                 <PiEnvelope className="size-3.5 shrink-0" />
                 {email}
@@ -132,7 +132,7 @@ export function TopBar({ settings = null, branches = [] }: TopBarProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={social.name}
-                className="text-muted-foreground transition-colors hover:text-foreground"
+                className="text-secondary-foreground/70 transition-colors hover:text-secondary-foreground"
               >
                 {social.icon}
               </a>

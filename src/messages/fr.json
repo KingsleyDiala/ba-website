@@ -237,6 +237,29 @@
       "truck": "Moniteur poids lourd",
       "bus": "Moniteur bus",
       "multi": "Moniteur {types}"
+    },
+    "ceoSection": "Direction",
+    "directorSection": "Direction de l'école",
+    "instructorSection": "Nos moniteurs",
+    "instructorSubtitle": "Nos moniteurs vous mettent sur la route",
+    "adminSection": "Administration",
+    "contactEmail": "E-mail",
+    "contactPhone": "Téléphone",
+    "memberRoles": {
+      "Geschäftsführer": "Directeur général",
+      "Geschäftsführerin": "Directrice générale",
+      "Fahrschulleiter": "Directeur d'école",
+      "Fahrschulleiterin": "Directrice d'école",
+      "Büroassistentin": "Assistante de bureau",
+      "Büroassistent": "Assistant de bureau",
+      "Sekretärin": "Secrétaire",
+      "Sekretär": "Secrétaire",
+      "Buchhaltung": "Comptabilité",
+      "Verwaltung": "Administration",
+      "Mitgründer": "Co-fondateur",
+      "Mitgründerin": "Co-fondatrice",
+      "Assistentin der Geschäftsführung": "Assistante de direction",
+      "Assistent der Geschäftsführung": "Assistant de direction"
     }
   },
   "locations": {
@@ -538,6 +561,7 @@
     "validation": {
       "branchRequired": "Veuillez selectionner une agence.",
       "classRequired": "Veuillez selectionner une categorie de permis.",
+      "issueTypeRequired": "Veuillez selectionner un type de demande.",
       "firstNameRequired": "Le prenom est obligatoire.",
       "lastNameRequired": "Le nom de famille est obligatoire.",
       "emailRequired": "L'e-mail est obligatoire.",
@@ -790,6 +814,7 @@
       "title": "{name} – Catégorie de permis",
       "description": "Toutes les informations sur la catégorie de permis {name}."
     },
+    "classLabel": "Catégorie {name}",
     "backToAll": "Toutes les catégories",
     "vehicleDescription": "Description du véhicule",
     "trainingHours": "Heures de formation obligatoires",

@@ -103,6 +103,14 @@ function getBio(member: TeamMember, locale: string): string | null {
   return member.bio_de || member.bio_en || null;
 }
 
+function getTranslatedRole(
+  role: string,
+  t: Awaited<ReturnType<typeof getTranslations>>
+): string {
+  const key = `memberRoles.${role}`;
+  return t.has(key) ? t(key) : role;
+}
+
 /* ------------------------------------------------------------------ */
 /* Section components                                                  */
 /* ------------------------------------------------------------------ */
@@ -110,15 +118,17 @@ function getBio(member: TeamMember, locale: string): string | null {
 function FeaturedMemberCard({
   member,
   locale,
+  t,
   reversed,
 }: {
   member: TeamMember;
   locale: string;
-  t?: Awaited<ReturnType<typeof getTranslations>>;
+  t: Awaited<ReturnType<typeof getTranslations>>;
   reversed?: boolean;
 }) {
   const initials = getInitials(member.name);
   const bio = getBio(member, locale);
+  const role = getTranslatedRole(member.role, t);
 
   return (
     <div
@@ -152,7 +162,7 @@ function FeaturedMemberCard({
         <h3 className="text-3xl font-black tracking-tight text-foreground">
           {member.name}
         </h3>
-        <p className="mt-2 text-lg font-medium text-primary">{member.role}</p>
+        <p className="mt-2 text-lg font-medium text-primary">{role}</p>
 
         {bio && (
           <p className="mt-4 text-base leading-relaxed text-muted-foreground">
@@ -192,8 +202,9 @@ function FeaturedMemberCard({
   );
 }
 
-function AdminCard({ member }: { member: TeamMember }) {
+function AdminCard({ member, t }: { member: TeamMember; t: Awaited<ReturnType<typeof getTranslations>> }) {
   const initials = getInitials(member.name);
+  const role = getTranslatedRole(member.role, t);
 
   return (
     <div className="flex items-center gap-4 rounded-xl border border-border bg-card p-4 shadow-sm transition-all hover:shadow-md">
@@ -222,7 +233,7 @@ function AdminCard({ member }: { member: TeamMember }) {
           {member.name}
         </h4>
         <p className="mt-0.5 truncate text-sm font-medium text-primary">
-          {member.role}
+          {role}
         </p>
         {(member.email || member.phone) && (
           <div className="mt-2 space-y-1">
@@ -386,7 +397,7 @@ export default async function TeamPage({
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {adminMembers.map((member, index) => (
                 <AnimatedSection key={member.id} delay={index * 0.05}>
-                  <AdminCard member={member} />
+                  <AdminCard member={member} t={t} />
                 </AnimatedSection>
               ))}
             </div>

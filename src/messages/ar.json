@@ -237,6 +237,29 @@
       "truck": "مدرب شاحنات",
       "bus": "مدرب حافلات",
       "multi": "مدرب {types}"
+    },
+    "ceoSection": "الإدارة",
+    "directorSection": "مدير المدرسة",
+    "instructorSection": "المدربون",
+    "instructorSubtitle": "مدربونا يوصلونك إلى الطريق",
+    "adminSection": "الإدارة",
+    "contactEmail": "البريد الإلكتروني",
+    "contactPhone": "الهاتف",
+    "memberRoles": {
+      "Geschäftsführer": "المدير التنفيذي",
+      "Geschäftsführerin": "المديرة التنفيذية",
+      "Fahrschulleiter": "مدير المدرسة",
+      "Fahrschulleiterin": "مديرة المدرسة",
+      "Büroassistentin": "مساعدة مكتب",
+      "Büroassistent": "مساعد مكتب",
+      "Sekretärin": "سكرتيرة",
+      "Sekretär": "سكرتير",
+      "Buchhaltung": "المحاسبة",
+      "Verwaltung": "الإدارة",
+      "Mitgründer": "شريك مؤسس",
+      "Mitgründerin": "شريكة مؤسسة",
+      "Assistentin der Geschäftsführung": "مساعدة المدير التنفيذي",
+      "Assistent der Geschäftsführung": "مساعد المدير التنفيذي"
     }
   },
   "locations": {
@@ -538,6 +561,7 @@
     "validation": {
       "branchRequired": "يرجى اختيار موقع.",
       "classRequired": "يرجى اختيار فئة رخصة القيادة.",
+      "issueTypeRequired": "يرجى اختيار نوع الطلب.",
       "firstNameRequired": "الاسم الأول مطلوب.",
       "lastNameRequired": "اسم العائلة مطلوب.",
       "emailRequired": "البريد الإلكتروني مطلوب.",
@@ -790,6 +814,7 @@
       "title": "{name} – فئة الرخصة",
       "description": "جميع المعلومات حول فئة الرخصة {name}."
     },
+    "classLabel": "الفئة {name}",
     "backToAll": "جميع فئات الرخص",
     "vehicleDescription": "وصف المركبة",
     "trainingHours": "ساعات التدريب الإلزامية",
