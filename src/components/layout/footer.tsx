@@ -111,6 +111,7 @@ export function Footer({ settings = null, branches = [] }: FooterProps) {
                 alt="BA Fahrschule"
                 width={200}
                 height={60}
+                loading="lazy"
               />
             </Link>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">

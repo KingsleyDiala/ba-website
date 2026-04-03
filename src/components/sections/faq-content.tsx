@@ -19,10 +19,9 @@ import {
 } from "react-icons/pi";
 import type { IconType } from "react-icons";
 
-export type { FaqItem } from "@/lib/faq-data";
-export { FALLBACK_FAQ_ITEMS } from "@/lib/faq-data";
-import type { FaqItem } from "@/lib/faq-data";
-import { FALLBACK_FAQ_ITEMS } from "@/lib/faq-data";
+import { FALLBACK_FAQ_ITEMS, type FaqItem } from "@/lib/faq-data";
+export type { FaqItem };
+export { FALLBACK_FAQ_ITEMS };
 
 const categories = [
   "all",

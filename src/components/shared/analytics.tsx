@@ -25,14 +25,12 @@ interface AnalyticsProps {
 }
 
 export function Analytics({ measurementId }: AnalyticsProps) {
-  const [consent, setConsent] = useState(false);
+  const [consent, setConsent] = useState(getAnalyticsConsent);
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
-  // Check consent on mount and listen for storage changes (e.g. user updates preferences)
+  // Listen for storage changes (e.g. user updates preferences in another tab)
   useEffect(() => {
-    setConsent(getAnalyticsConsent());
-
     function onStorage(e: StorageEvent) {
       if (e.key === STORAGE_KEY) {
         setConsent(getAnalyticsConsent());

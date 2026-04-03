@@ -48,17 +48,13 @@ export function CookieConsent() {
   const t = useTranslations("cookie");
   const [visible, setVisible] = useState(false);
   const [dialogOpen, setDialogOpen] = useState(false);
-  const [preferences, setPreferences] = useState<CookiePreferences>({
-    essential: true,
-    analytics: false,
-    marketing: false,
+  const [preferences, setPreferences] = useState<CookiePreferences>(() => {
+    if (typeof window === "undefined") return { essential: true, analytics: false, marketing: false };
+    return getStoredPreferences() ?? { essential: true, analytics: false, marketing: false };
   });
 
   useEffect(() => {
-    const stored = getStoredPreferences();
-    if (stored) {
-      setPreferences(stored);
-    } else {
+    if (!getStoredPreferences()) {
       const timer = setTimeout(() => setVisible(true), 1000);
       return () => clearTimeout(timer);
     }

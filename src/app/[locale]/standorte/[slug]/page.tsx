@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { PiMapPin, PiPhone, PiEnvelope, PiArrowLeft, PiArrowRight } from "react-icons/pi";
 import { fetchPublic } from "@/lib/api";
-import { buildMetadata } from "@/lib/seo";
+import { buildMetadata, buildOgImageUrl } from "@/lib/seo";
 import { BranchMap } from "@/components/sections/branch-map";
 import { StructuredData } from "@/components/shared/structured-data";
 import type { Branch, Instructor as ApiInstructor } from "@/types/api";
@@ -17,11 +17,19 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const t = await getTranslations({ locale, namespace: "locations" });
   const branch = await fetchPublic<Branch>(`/branches/${slug}`);
   const branchName = branch?.name || slug;
+  const address = branch
+    ? `${branch.address}, ${branch.postcode} ${branch.city}`
+    : undefined;
   return buildMetadata({
     title: t("meta.branchTitle", { name: branchName }),
     description: t("meta.branchDescription", { name: branchName }),
     locale,
     path: `/standorte/${slug}`,
+    ogImage: buildOgImageUrl({
+      title: branchName,
+      subtitle: address,
+      type: "location",
+    }),
   });
 }
 
@@ -193,6 +201,7 @@ export default async function LocationDetailPage({
 
   const t = await getTranslations("locations");
   const tTeam = await getTranslations("team");
+  const tNav = await getTranslations("nav");
 
   const branchSchema = {
     "@context": "https://schema.org",
@@ -224,6 +233,7 @@ export default async function LocationDetailPage({
     },
   };
 
+  const localePath = locale === "de" ? "" : `/${locale}`;
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -231,20 +241,19 @@ export default async function LocationDetailPage({
       {
         "@type": "ListItem",
         position: 1,
-        name: "Startseite",
-        item: `https://ba-fahrschule.de/${locale}`,
+        name: tNav("home"),
+        item: `https://ba-fahrschule.de${localePath}`,
       },
       {
         "@type": "ListItem",
         position: 2,
-        name: "Standorte",
-        item: `https://ba-fahrschule.de/${locale}/standorte`,
+        name: tNav("locations"),
+        item: `https://ba-fahrschule.de${localePath}/standorte`,
       },
       {
         "@type": "ListItem",
         position: 3,
         name: branch.name,
-        item: `https://ba-fahrschule.de/${locale}/standorte/${slug}`,
       },
     ],
   };
