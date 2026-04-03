@@ -35,6 +35,27 @@ type SeoOptions = {
  * Respects `localePrefix: "as-needed"` — the default locale (`de`) has no
  * prefix in URLs while all other locales are prefixed.
  */
+/** Default OG image used when no page-specific image is provided. */
+const DEFAULT_OG_IMAGE = `${BASE_URL}/favicon/android-chrome-512x512.png`;
+
+/**
+ * Build a dynamic OG image URL using the /api/og route.
+ * Accepts title, subtitle, type (course/location/faq/team), and optional category.
+ */
+export function buildOgImageUrl(params: {
+  title: string;
+  subtitle?: string;
+  type?: string;
+  category?: string;
+}): string {
+  const url = new URL(`${BASE_URL}/api/og`);
+  url.searchParams.set("title", params.title);
+  if (params.subtitle) url.searchParams.set("subtitle", params.subtitle);
+  if (params.type) url.searchParams.set("type", params.type);
+  if (params.category) url.searchParams.set("category", params.category);
+  return url.toString();
+}
+
 export function buildMetadata({
   title,
   description,
@@ -57,6 +78,8 @@ export function buildMetadata({
   const ogLocale =
     OG_LOCALE_MAP[locale as Locale] ?? OG_LOCALE_MAP[defaultLocale];
 
+  const image = ogImage || DEFAULT_OG_IMAGE;
+
   return {
     title,
     description,
@@ -70,15 +93,14 @@ export function buildMetadata({
       url,
       locale: ogLocale,
       type: "website",
-      ...(ogImage && {
-        images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
-      }),
+      siteName: "BA Fahrschule",
+      images: [{ url: image, width: 1200, height: 630, alt: title }],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      ...(ogImage && { images: [ogImage] }),
+      images: [image],
     },
   };
 }

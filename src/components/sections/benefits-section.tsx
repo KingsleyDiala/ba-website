@@ -66,6 +66,7 @@ export function BenefitsSection({ title, subtitle }: BenefitsSectionProps) {
                 src="/images/benefits-driving.jpg"
                 alt={t("imageAlt")}
                 fill
+                loading="lazy"
                 className="object-contain"
                 sizes="(max-width: 1024px) 100vw, 50vw"
               />
@@ -156,6 +157,7 @@ export function BenefitsSection({ title, subtitle }: BenefitsSectionProps) {
                   alt=""
                   width={340}
                   height={300}
+                  loading="lazy"
                   className="h-auto w-auto"
                 />
               </motion.div>

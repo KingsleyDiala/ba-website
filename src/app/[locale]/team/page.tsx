@@ -6,7 +6,7 @@ import {
   type Instructor,
 } from "@/components/sections/team-content";
 import { fetchPublic } from "@/lib/api";
-import { buildMetadata } from "@/lib/seo";
+import { buildMetadata, buildOgImageUrl } from "@/lib/seo";
 import type { Instructor as ApiInstructor, TeamMember, ContentBlock } from "@/types/api";
 import { PiEnvelope, PiPhone } from "react-icons/pi";
 
@@ -18,6 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     description: t("meta.description"),
     locale,
     path: "/team",
+    ogImage: buildOgImageUrl({ title: t("meta.title"), subtitle: t("meta.description"), type: "team" }),
   });
 }
 
@@ -144,6 +145,7 @@ function FeaturedMemberCard({
               src={member.image.url}
               alt={member.name}
               fill
+              loading="lazy"
               className="object-cover"
               sizes="(max-width: 640px) 100vw, 340px"
             />
@@ -215,6 +217,7 @@ function AdminCard({ member, t }: { member: TeamMember; t: Awaited<ReturnType<ty
             src={member.image.url}
             alt={member.name}
             fill
+            loading="lazy"
             className="object-cover"
             sizes="96px"
           />

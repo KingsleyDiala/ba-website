@@ -2,8 +2,8 @@ import { setRequestLocale, getTranslations } from "next-intl/server";
 import { CourseTabs } from "@/components/sections/course-tabs";
 import { mergeApiCourses, FALLBACK_COURSES } from "@/lib/course-mapper";
 import { fetchPublic } from "@/lib/api";
-import { buildMetadata } from "@/lib/seo";
-import { StructuredData } from "@/components/shared/structured-data";
+import { buildMetadata, buildOgImageUrl } from "@/lib/seo";
+import { StructuredData, BreadcrumbStructuredData } from "@/components/shared/structured-data";
 import type { ContentBlock, Course } from "@/types/api";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -14,6 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     description: t("meta.description"),
     locale,
     path: "/fuehrerscheine",
+    ogImage: buildOgImageUrl({ title: t("meta.title"), subtitle: t("meta.description"), type: "course" }),
   });
 }
 
@@ -27,6 +28,7 @@ export default async function CoursesPage({
   const { locale } = await params;
   const { category } = await searchParams;
   setRequestLocale(locale);
+  const t = await getTranslations({ locale, namespace: "courses" });
 
   // Fetch courses and content blocks in parallel
   const [apiCourses, contentBlocks] = await Promise.all([
@@ -67,6 +69,12 @@ export default async function CoursesPage({
   return (
     <>
       <StructuredData data={coursesSchema} />
+      <BreadcrumbStructuredData
+        items={[
+          { name: "Home", href: "/" },
+          { name: t("hero.title") },
+        ]}
+      />
       <CourseTabs courses={courses} heroImageUrl={heroImageUrl} initialCategory={category} />
     </>
   );

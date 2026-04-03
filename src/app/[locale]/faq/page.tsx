@@ -1,9 +1,9 @@
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { type FaqItem, FALLBACK_FAQ_ITEMS } from "@/lib/faq-data";
 import { FaqHeroWithContent } from "@/components/sections/faq-hero-with-content";
-import { StructuredData } from "@/components/shared/structured-data";
+import { StructuredData, BreadcrumbStructuredData } from "@/components/shared/structured-data";
 import { fetchPublic } from "@/lib/api";
-import { buildMetadata } from "@/lib/seo";
+import { buildMetadata, buildOgImageUrl } from "@/lib/seo";
 import type { FAQ, ContentBlock, WebsiteSettings } from "@/types/api";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -14,6 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     description: t("meta.description"),
     locale,
     path: "/faq",
+    ogImage: buildOgImageUrl({ title: t("meta.title"), subtitle: t("meta.description"), type: "faq" }),
   });
 }
 
@@ -49,6 +50,7 @@ export default async function FaqPage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const t = await getTranslations({ locale, namespace: "faq" });
 
   // Fetch FAQs, content blocks, and settings in parallel
   const [apiFaqs, contentBlocks, settings] = await Promise.all([
@@ -78,6 +80,12 @@ export default async function FaqPage({
   return (
     <>
       <StructuredData data={faqStructuredData} />
+      <BreadcrumbStructuredData
+        items={[
+          { name: "Home", href: "/" },
+          { name: t("meta.title") },
+        ]}
+      />
       <FaqHeroWithContent
         faqs={faqs}
         heroImageUrl={heroImageUrl}

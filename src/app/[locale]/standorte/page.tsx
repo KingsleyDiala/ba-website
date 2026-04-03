@@ -13,7 +13,7 @@ import {
 } from "react-icons/pi";
 import { cn } from "@/lib/utils";
 import { fetchPublic } from "@/lib/api";
-import { buildMetadata } from "@/lib/seo";
+import { buildMetadata, buildOgImageUrl } from "@/lib/seo";
 import { LocationsMap } from "@/components/sections/locations-map";
 import type { Branch, ContentBlock } from "@/types/api";
 
@@ -25,6 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     description: t("meta.description"),
     locale,
     path: "/standorte",
+    ogImage: buildOgImageUrl({ title: t("meta.title"), subtitle: t("meta.description"), type: "location" }),
   });
 }
 

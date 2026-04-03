@@ -14,7 +14,7 @@ import {
   PiChatCircle,
 } from "react-icons/pi";
 import { fetchPublic } from "@/lib/api";
-import { buildMetadata } from "@/lib/seo";
+import { buildMetadata, buildOgImageUrl } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
 import type { Branch, FAQ, WebsiteSettings, ContentBlock } from "@/types/api";
@@ -27,6 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     description: t("meta.description"),
     locale,
     path: "/kontakt",
+    ogImage: buildOgImageUrl({ title: t("meta.title"), subtitle: t("meta.description") }),
   });
 }
 
@@ -246,7 +247,7 @@ export default async function ContactPage({
         <AnimatedSection>
           <div className="relative mb-12 overflow-hidden rounded-xl">
             {heroImageUrl && (
-              <Image src={heroImageUrl} alt="BA Fahrschule Kontakt Hintergrundbild" fill className="object-cover" priority />
+              <Image src={heroImageUrl} alt="BA Fahrschule Kontakt Hintergrundbild" fill sizes="100vw" className="object-cover" priority />
             )}
             {heroImageUrl && (
               <div className="absolute inset-0 bg-linear-to-br from-primary/75 to-primary/85" />

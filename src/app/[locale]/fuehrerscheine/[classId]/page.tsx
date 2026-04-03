@@ -4,8 +4,8 @@ import { Link } from "@/i18n/navigation";
 import { AnimatedSection } from "@/components/shared/animated-section";
 import { Button } from "@/components/ui/button";
 import { fetchPublic } from "@/lib/api";
-import { buildMetadata } from "@/lib/seo";
-import { StructuredData } from "@/components/shared/structured-data";
+import { buildMetadata, buildOgImageUrl } from "@/lib/seo";
+import { StructuredData, BreadcrumbStructuredData } from "@/components/shared/structured-data";
 import { getRequirements } from "@/lib/license-requirements";
 import { formatPrice } from "@/lib/utils";
 import {
@@ -102,6 +102,12 @@ export async function generateMetadata({
     description: course?.description || t("meta.description", { name }),
     locale,
     path: `/fuehrerscheine/${encodeURIComponent(classId)}`,
+    ogImage: buildOgImageUrl({
+      title: name,
+      subtitle: course?.description,
+      type: "course",
+      category: course?.category,
+    }),
   });
 }
 
@@ -174,6 +180,13 @@ export default async function CourseDetailPage({
   return (
     <>
       <StructuredData data={schema} />
+      <BreadcrumbStructuredData
+        items={[
+          { name: "Home", href: "/" },
+          { name: t("backToAll"), href: "/fuehrerscheine" },
+          { name: t("classLabel", { name: course.name }) },
+        ]}
+      />
 
       {/* Hero */}
       <section className="bg-linear-to-br from-foreground/90 to-primary/80 py-12 sm:py-16 lg:py-20">

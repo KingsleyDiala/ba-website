@@ -46,6 +46,7 @@ function StoryCard({
             src={story.image.url}
             alt={story.class_name ? `${classLabel} ${story.class_name}` : imageAlt}
             fill
+            loading="lazy"
             className="object-cover transition-transform duration-500 group-hover:scale-105"
             sizes="(max-width: 640px) 280px, 380px"
           />
